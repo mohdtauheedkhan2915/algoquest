@@ -159,14 +159,14 @@ export function MarkdownView({ content }: { content: string }) {
           key={`q-${i}`}
           className={`my-4 flex gap-3 rounded-lg border px-4 py-3 text-sm leading-relaxed text-ink-muted ${
             isWarn
-              ? 'border-amber-700/25 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-950/25'
-              : 'border-line bg-surface-elevated'
+              ? 'border-amber-200 bg-amber-50/70 dark:border-amber-900 dark:bg-amber-950/30'
+              : 'border-brand-line bg-brand-soft'
           }`}
         >
           {isWarn ? (
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           ) : (
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
           )}
           <div className="space-y-1">
             {body.map((b, idx) => (

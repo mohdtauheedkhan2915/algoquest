@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ProblemFocusDrawer } from './components/ProblemFocusDrawer';
-import { Sidebar } from './components/Sidebar';
+import { TopNav } from './components/TopNav';
 import { LevelGuide } from './components/screens/LevelGuide';
 import { ProgressBackup } from './components/screens/ProgressBackup';
 import { SkillTree } from './components/screens/SkillTree';
 import { TodaysQuest } from './components/screens/TodaysQuest';
-import { allProblems, levelBySlug, problemById } from './lib/content';
+import { problemById } from './lib/content';
 import { computeSm2Lite, computeXpGain, isDueForReview, RATING_META, toLocalDateKey } from './lib/sm2';
 import { createDefaultState, loadState, saveState } from './lib/storage';
 import type { LoadedProblem } from './types/content';
@@ -58,22 +58,6 @@ export function App() {
     [state.problems, todayKey]
   );
 
-  const pathProblems = useMemo(
-    () =>
-      allProblems.filter((p) =>
-        state.preferences.pathMode === 'core' ? p.path === 'core' : true
-      ),
-    [state.preferences.pathMode]
-  );
-  const masteredCount = useMemo(
-    () =>
-      pathProblems.filter((p) => {
-        const pr = state.problems[p.id];
-        return pr && RATING_META[pr.rating].grantsMasteryCredit;
-      }).length,
-    [pathProblems, state.problems]
-  );
-
   const focusedProblem = focusedProblemId ? problemById.get(focusedProblemId) ?? null : null;
 
   const handleOpenProblem = (problem: LoadedProblem) => {
@@ -86,13 +70,6 @@ export function App() {
       preferences: { ...prev.preferences, activeLevelSlug: slug },
     }));
     setActiveScreen('guide');
-  };
-
-  const handleOpenBossFight = (levelSlug: string) => {
-    const level = levelBySlug.get(levelSlug);
-    if (!level) return;
-    const boss = level.problems.find((p) => p.id === level.bossProblemId);
-    if (boss) setFocusedProblemId(boss.id);
   };
 
   const handleRateProblem = (
@@ -130,7 +107,7 @@ export function App() {
 
       showToast(
         bossClearedNow
-          ? `Boss Fight cleared · Next level unlocked`
+          ? 'Boss Fight cleared · Next level unlocked'
           : `Saved · Next review in ${sm2.intervalDays}d`
       );
 
@@ -170,8 +147,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-ink lg:flex">
-      <Sidebar
+    <div className="min-h-screen bg-canvas text-ink">
+      <TopNav
         activeScreen={activeScreen}
         onSelectScreen={setActiveScreen}
         pathMode={state.preferences.pathMode}
@@ -179,11 +156,9 @@ export function App() {
         theme={state.preferences.theme}
         onToggleTheme={handleToggleTheme}
         dueCount={dueCount}
-        masteredCount={masteredCount}
-        totalOnPath={pathProblems.length}
       />
 
-      <main className="w-full flex-1 px-5 pb-24 pt-8 sm:px-8 lg:px-12 lg:pb-16 lg:pt-12">
+      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-7 sm:px-6 md:pb-16 md:pt-9">
         {activeScreen === 'quest' && (
           <TodaysQuest
             progressMap={state.problems}
@@ -220,7 +195,7 @@ export function App() {
               }))
             }
             onOpenLevel={handleOpenLevelGuide}
-            onOpenBossFight={handleOpenBossFight}
+            onOpenProblem={handleOpenProblem}
           />
         )}
 
@@ -265,7 +240,7 @@ export function App() {
       />
 
       {toast && (
-        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] max-w-[92vw] -translate-x-1/2 rounded-lg border border-line-strong bg-ink px-3.5 py-2 text-center text-xs font-medium text-canvas shadow-lg">
+        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] max-w-[92vw] -translate-x-1/2 rounded-lg border border-brand-line bg-brand px-4 py-2 text-center text-xs font-semibold text-white shadow-lg dark:text-black">
           {toast}
         </div>
       )}

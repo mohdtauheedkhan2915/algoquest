@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, Pause, Play, RotateCcw, X } from 'lucide-react';
 import { manifest } from '../lib/content';
 import { previewIntervals, RATING_META, RATING_ORDER } from '../lib/sm2';
+import { getDifficultyBadgeClass, getPlatformDotClass } from '../lib/styles';
 import type { LoadedProblem } from '../types/content';
 import type { MasteryRating, ProblemProgress } from '../types/progress';
 
@@ -109,12 +110,25 @@ export function ProblemFocusDrawer({
 
       <aside className="animate-drawer relative z-10 flex h-full w-full max-w-xl flex-col overflow-hidden border-l border-line bg-surface">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
-          <div className="min-w-0 space-y-1">
-            <p className="text-xs text-ink-subtle">
-              {problem.isBoss ? 'Untagged Boss Fight' : problem.levelTitle} · {problem.platform} · {problem.difficulty}
-            </p>
-            <h2 className="text-lg font-semibold tracking-tight text-ink">{problem.title}</h2>
+        <div className="flex items-start justify-between gap-4 border-b border-line bg-surface-elevated px-6 py-5">
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${getDifficultyBadgeClass(problem.difficulty)}`}
+              >
+                {problem.difficulty}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                <span className={`h-2 w-2 rounded-full ${getPlatformDotClass(problem.platform)}`} />
+                {problem.platform} · Free
+              </span>
+              {problem.isBoss && (
+                <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                  Untagged Boss Fight
+                </span>
+              )}
+            </div>
+            <h2 className="text-lg font-bold tracking-tight text-ink">{problem.title}</h2>
           </div>
 
           <button
@@ -135,21 +149,21 @@ export function ProblemFocusDrawer({
               href={problem.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-medium text-canvas transition hover:opacity-85"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover dark:text-black"
             >
               Open on {problem.platform}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
 
             {problem.isBoss && (
-              <div className="flex items-center gap-2 rounded-lg border border-line px-3 py-1.5">
-                <span className="font-mono text-xs font-medium tabular-nums text-ink">
+              <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 dark:border-amber-900 dark:bg-amber-950/40">
+                <span className="font-mono text-xs font-semibold tabular-nums text-amber-900 dark:text-amber-200">
                   {timerFormatted}
                 </span>
                 <button
                   type="button"
                   onClick={() => setTimerRunning((r) => !r)}
-                  className="text-ink-muted hover:text-ink"
+                  className="text-amber-700 hover:text-amber-900 dark:text-amber-300"
                   title={timerRunning ? 'Pause timer' : 'Start timer'}
                 >
                   {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -160,7 +174,7 @@ export function ProblemFocusDrawer({
                     setTimerRunning(false);
                     setTimerSecondsLeft(problem.bossTimeLimitMinutes * 60);
                   }}
-                  className="text-ink-muted hover:text-ink"
+                  className="text-amber-700 hover:text-amber-900 dark:text-amber-300"
                   title="Reset timer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -172,14 +186,14 @@ export function ProblemFocusDrawer({
           {/* Why this problem */}
           <div className="space-y-2 border-t border-line pt-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Why this problem
               </h3>
               {problem.isBoss && !progress && (
                 <button
                   type="button"
                   onClick={() => setTagsRevealed((v) => !v)}
-                  className="text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
+                  className="text-xs font-medium text-brand hover:underline"
                 >
                   {tagsRevealed ? 'Hide tags' : 'Reveal tags'}
                 </button>
@@ -187,7 +201,7 @@ export function ProblemFocusDrawer({
             </div>
 
             {hideSpoilers ? (
-              <p className="text-sm text-ink-muted">
+              <p className="rounded-lg border border-dashed border-amber-300 bg-amber-50/50 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/25 dark:text-amber-200">
                 Pattern tags and rationale are hidden until you rate your attempt.
               </p>
             ) : (
@@ -197,7 +211,7 @@ export function ProblemFocusDrawer({
                   {problem.patterns.map((pat) => (
                     <span
                       key={pat}
-                      className="rounded border border-line bg-surface-elevated px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                      className="rounded-md border border-purple-200 bg-purple-50 px-2 py-0.5 font-mono text-[11px] text-purple-800 dark:border-purple-900 dark:bg-purple-950/40 dark:text-purple-300"
                     >
                       {pat}
                     </span>
@@ -210,10 +224,12 @@ export function ProblemFocusDrawer({
           {/* 3-Step Hint Ladder */}
           <section className="space-y-2.5 border-t border-line pt-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Hints
               </h3>
-              <span className="font-mono text-xs text-ink-subtle">{hintsRevealed}/3</span>
+              <span className="font-mono text-xs text-amber-700 dark:text-amber-300">
+                {hintsRevealed}/3
+              </span>
             </div>
 
             <div className="divide-y divide-line overflow-hidden rounded-xl border border-line">
@@ -221,8 +237,13 @@ export function ProblemFocusDrawer({
                 const isRevealed = idx < hintsRevealed;
                 const isNext = idx === hintsRevealed;
                 return isRevealed ? (
-                  <div key={step.key} className="space-y-1 bg-surface-elevated px-4 py-3">
-                    <p className="text-xs font-medium text-ink">{step.label}</p>
+                  <div
+                    key={step.key}
+                    className="space-y-1 bg-amber-50/60 px-4 py-3 dark:bg-amber-950/25"
+                  >
+                    <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
+                      {step.label}
+                    </p>
                     <p className="text-sm leading-relaxed text-ink-muted">
                       {problem.hints[step.key]}
                     </p>
@@ -236,7 +257,9 @@ export function ProblemFocusDrawer({
                     className="flex w-full items-center justify-between px-4 py-3 text-left text-xs transition hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span className="font-medium text-ink">{step.label}</span>
-                    <span className="text-ink-subtle">{isNext ? 'Reveal' : 'Locked'}</span>
+                    <span className={isNext ? 'font-semibold text-brand' : 'text-ink-subtle'}>
+                      {isNext ? 'Reveal' : 'Locked'}
+                    </span>
                   </button>
                 );
               })}
@@ -246,7 +269,7 @@ export function ProblemFocusDrawer({
           {/* Reference Solution */}
           <section className="space-y-2.5 border-t border-line pt-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Solution ({activeLangSpec?.label ?? 'Python 3'})
               </h3>
               {manifest.languages.length > 1 && (
@@ -261,7 +284,7 @@ export function ProblemFocusDrawer({
                         onClick={() => onChangeLanguage(lang.id)}
                         className={
                           activeLangId === lang.id
-                            ? 'font-medium text-ink'
+                            ? 'font-semibold text-teal-ink'
                             : 'text-ink-subtle disabled:opacity-50'
                         }
                       >
@@ -277,20 +300,20 @@ export function ProblemFocusDrawer({
               <button
                 type="button"
                 onClick={() => setSolutionUnlocked(true)}
-                className="w-full rounded-xl border border-dashed border-line-strong px-4 py-3.5 text-center text-xs font-medium text-ink-muted transition hover:bg-surface-elevated hover:text-ink"
+                className="w-full rounded-xl border border-dashed border-line-strong bg-surface-elevated px-4 py-3.5 text-center text-xs font-medium text-ink-muted transition hover:border-teal-400 hover:text-teal-ink"
               >
                 Click to reveal Python 3 solution
               </button>
             ) : (
-              <div className="overflow-hidden rounded-xl border border-line">
-                <div className="flex items-center justify-between border-b border-line bg-surface-elevated px-3.5 py-2 text-xs text-ink-subtle">
-                  <span className="font-mono">
+              <div className="overflow-hidden rounded-xl border border-teal-200 dark:border-teal-900">
+                <div className="flex items-center justify-between border-b border-teal-200 bg-teal-50 px-3.5 py-2 text-xs dark:border-teal-900 dark:bg-teal-950/45">
+                  <span className="font-mono font-medium text-teal-800 dark:text-teal-300">
                     {solutionRef?.time} time · {solutionRef?.space} space
                   </span>
                   <button
                     type="button"
                     onClick={handleCopySolution}
-                    className="inline-flex items-center gap-1 hover:text-ink"
+                    className="inline-flex items-center gap-1 text-teal-700 hover:underline dark:text-teal-300"
                   >
                     {copiedSol ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copiedSol ? 'Copied' : 'Copy'}
@@ -310,15 +333,16 @@ export function ProblemFocusDrawer({
 
           {progress && (
             <p className="border-t border-line pt-4 font-mono text-xs text-ink-subtle">
-              Last rated: {RATING_META[progress.rating].label} · Due {progress.dueAt} · ease{' '}
-              {progress.ease.toFixed(2)}
+              Last rated:{' '}
+              <span className="font-semibold text-ink">{RATING_META[progress.rating].label}</span> ·
+              Due {progress.dueAt} · ease {progress.ease.toFixed(2)}
             </p>
           )}
         </div>
 
         {/* Footer: 4-state SM-2 rating */}
-        <div className="border-t border-line bg-surface px-6 py-4">
-          <p className="mb-2.5 text-xs font-medium text-ink-subtle">
+        <div className="border-t border-line bg-surface-elevated px-6 py-4">
+          <p className="mb-2.5 text-xs font-medium text-ink-muted">
             Rate recall
             {problem.isBoss ? ' (Alone or w/ Hint unlocks next level)' : ''}
           </p>
@@ -338,8 +362,8 @@ export function ProblemFocusDrawer({
                   }
                   className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition ${meta.toneClass}`}
                 >
-                  <span className="text-xs font-medium">{meta.label}</span>
-                  <span className="font-mono text-[11px] opacity-80">
+                  <span className="text-xs font-semibold">{meta.label}</span>
+                  <span className="font-mono text-[11px] opacity-85">
                     {days}d{!meta.grantsMasteryCredit && ratingId === 'read_editorial' ? ' · 0cr' : ''}
                   </span>
                 </button>

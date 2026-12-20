@@ -3,8 +3,10 @@ import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { canonicalPythonGotchas } from '../../lib/content';
 import { buildDailyQuest } from '../../lib/quest';
 import { daysBetween, RATING_META, toLocalDateKey } from '../../lib/sm2';
+import { getDifficultyBadgeClass, getPlatformDotClass } from '../../lib/styles';
 import type { LoadedProblem } from '../../types/content';
 import type { PathMode, ProblemProgress } from '../../types/progress';
+import { ProgressStrip } from '../ProgressStrip';
 
 interface TodaysQuestProps {
   progressMap: Record<string, ProblemProgress>;
@@ -28,64 +30,90 @@ export function TodaysQuest({
   const quest = buildDailyQuest(progressMap, pathMode, mentorOverride, todayKey);
 
   return (
-    <div className="animate-fade-up mx-auto max-w-3xl space-y-10">
+    <div className="animate-fade-up mx-auto max-w-4xl space-y-7">
       {/* Header */}
-      <header className="space-y-1.5 border-b border-line pb-6">
+      <header className="space-y-1">
         <p className="font-mono text-xs text-ink-subtle">{todayKey}</p>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">
+        <h1 className="text-2xl font-bold tracking-tight text-ink">
           Today's Quest
         </h1>
         <p className="text-sm text-ink-muted">
-          {pathMode === 'core' ? 'Core path (~82)' : 'Full path (140)'} · Free external problems only.
+          Free-only curated DSA sheet with Python 3 mental models and spaced repetition.
         </p>
       </header>
+
+      {/* Apna College–inspired Overall + Easy/Medium/Hard Progress Strip */}
+      <ProgressStrip progressMap={progressMap} pathMode={pathMode} />
 
       {/* New Problems */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
-            New today
-          </h2>
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-brand" />
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              New today
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onOpenSkillTree}
-            className="text-xs text-ink-muted transition hover:text-ink"
+            className="text-xs font-semibold text-brand hover:underline"
           >
-            View Skill Tree →
+            Open full DSA Sheet →
           </button>
         </div>
 
         {quest.newProblems.length === 0 ? (
-          <div className="rounded-xl border border-line bg-surface-elevated px-5 py-4 text-sm text-ink-muted">
+          <div className="rounded-xl border border-teal-200 bg-teal-50/60 px-5 py-4 text-sm text-teal-900 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
             {quest.allPublishedDone
-              ? 'All currently published vertical-slice problems have been attempted.'
-              : 'Pass the active end-of-level Boss Fight in Skill Tree to unlock the next level.'}
+              ? 'All published vertical-slice problems have been attempted.'
+              : 'Pass the active untagged Boss Fight in Skill Tree to unlock the next topic.'}
           </div>
         ) : (
-          <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+          <div className="grid gap-3 md:grid-cols-2">
             {quest.newProblems.map((prob) => (
               <button
                 key={prob.id}
                 type="button"
                 onClick={() => onOpenProblem(prob)}
-                className="group flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition hover:bg-surface-elevated"
+                className={`group flex h-full flex-col justify-between rounded-xl border border-l-4 border-line bg-surface p-5 text-left transition hover:border-brand-line hover:bg-surface-elevated ${
+                  prob.isBoss ? 'border-l-amber-500' : 'border-l-brand'
+                }`}
               >
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-ink-subtle">
-                    <span>{prob.isBoss ? 'Untagged Boss Fight' : prob.levelTitle}</span>
-                    <span>·</span>
-                    <span>{prob.platform}</span>
-                    <span>·</span>
-                    <span>{prob.difficulty}</span>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${getDifficultyBadgeClass(prob.difficulty)}`}
+                    >
+                      {prob.difficulty}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                      <span className={`h-2 w-2 rounded-full ${getPlatformDotClass(prob.platform)}`} />
+                      {prob.platform}
+                    </span>
+                    {prob.isBoss && (
+                      <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                        Boss Fight
+                      </span>
+                    )}
                   </div>
-                  <p className="text-base font-medium text-ink">{prob.title}</p>
+
+                  <p className="text-base font-semibold text-ink group-hover:text-brand">
+                    {prob.title}
+                  </p>
                   <p className="text-xs leading-relaxed text-ink-muted">
                     {prob.isBoss
                       ? 'Pattern tags stay hidden until attempted.'
                       : prob.whyThisProblem}
                   </p>
                 </div>
-                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-ink-subtle transition group-hover:translate-x-0.5 group-hover:text-ink" />
+
+                <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs">
+                  <span className="text-ink-subtle">{prob.levelTitle}</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-brand">
+                    Solve <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+                  </span>
+                </div>
               </button>
             ))}
           </div>
@@ -95,14 +123,17 @@ export function TodaysQuest({
       {/* Due Reviews */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-ink-subtle">
-            Due reviews ({quest.dueReviews.length})
-          </h2>
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-rose-500" />
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              Due reviews ({quest.dueReviews.length})
+            </h2>
+          </div>
           <span className="font-mono text-[11px] text-ink-subtle">SM-2 lite</span>
         </div>
 
         {quest.dueReviews.length === 0 ? (
-          <p className="rounded-xl border border-line px-5 py-4 text-sm text-ink-muted">
+          <p className="rounded-xl border border-line bg-surface-elevated px-5 py-4 text-sm text-ink-muted">
             No reviews due today.
           </p>
         ) : (
@@ -117,13 +148,20 @@ export function TodaysQuest({
                   onClick={() => onOpenProblem(prob)}
                   className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left transition hover:bg-surface-elevated"
                 >
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="truncate text-sm font-medium text-ink">{prob.title}</p>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="truncate text-sm font-medium text-ink">{prob.title}</p>
+                      <span
+                        className={`rounded border px-1.5 py-0.5 text-[10px] font-medium ${RATING_META[prog.rating].badgeClass}`}
+                      >
+                        {RATING_META[prog.rating].shortLabel}
+                      </span>
+                    </div>
                     <p className="text-xs text-ink-subtle">
-                      {prob.levelTitle} · {RATING_META[prog.rating].label}
+                      {prob.levelTitle} · {prob.platform}
                     </p>
                   </div>
-                  <span className="shrink-0 font-mono text-xs text-ink-subtle">
+                  <span className="shrink-0 rounded-md bg-rose-50 px-2 py-0.5 font-mono text-xs font-medium text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">
                     {overdueDays > 0 ? `${overdueDays}d late` : 'Today'}
                   </span>
                 </button>
@@ -133,41 +171,43 @@ export function TodaysQuest({
         )}
       </section>
 
-      {/* Optional Concept & Gotcha (quiet, out of the way) */}
-      <section className="grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
+      {/* Optional Concept & Gotcha */}
+      <section className="grid gap-4 sm:grid-cols-2">
         {quest.conceptLevel && (
-          <div className="space-y-2 rounded-xl border border-line bg-surface-elevated p-4">
-            <p className="text-xs text-ink-subtle">Optional concept</p>
-            <p className="text-sm font-medium text-ink">{quest.conceptLevel.dailyConcept.title}</p>
+          <div className="space-y-2 rounded-xl border border-purple-200 bg-purple-50/40 p-4 dark:border-purple-900/70 dark:bg-purple-950/20">
+            <p className="text-xs font-semibold text-purple-700 dark:text-purple-300">
+              Optional concept
+            </p>
+            <p className="text-sm font-semibold text-ink">{quest.conceptLevel.dailyConcept.title}</p>
             <p className="text-xs leading-relaxed text-ink-muted">
               {quest.conceptLevel.dailyConcept.summary}
             </p>
             <button
               type="button"
               onClick={() => onOpenLevelGuide(quest.conceptLevel!.slug)}
-              className="pt-1 text-xs font-medium text-ink underline underline-offset-4 hover:text-ink-muted"
+              className="pt-1 text-xs font-semibold text-purple-700 hover:underline dark:text-purple-300"
             >
-              Open {quest.conceptLevel.title} guide
+              Open {quest.conceptLevel.title} guide →
             </button>
           </div>
         )}
 
-        <div className="space-y-2 rounded-xl border border-line bg-surface-elevated p-4">
+        <div className="space-y-2 rounded-xl border border-rose-200 bg-rose-50/35 p-4 dark:border-rose-900/70 dark:bg-rose-950/20">
           <button
             type="button"
             onClick={() => setShowGotcha((v) => !v)}
             className="flex w-full items-center justify-between text-left"
           >
             <div>
-              <p className="text-xs text-ink-subtle">
+              <p className="text-xs font-semibold text-rose-700 dark:text-rose-300">
                 Python gotcha ({canonicalPythonGotchas.length} total)
               </p>
-              <p className="mt-0.5 text-sm font-medium text-ink">{quest.dailyGotcha.title}</p>
+              <p className="mt-0.5 text-sm font-semibold text-ink">{quest.dailyGotcha.title}</p>
             </div>
             {showGotcha ? (
-              <ChevronDown className="h-4 w-4 shrink-0 text-ink-subtle" />
+              <ChevronDown className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-300" />
             ) : (
-              <ChevronRight className="h-4 w-4 shrink-0 text-ink-subtle" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-300" />
             )}
           </button>
           {showGotcha && (

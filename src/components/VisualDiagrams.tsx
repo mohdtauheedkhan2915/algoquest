@@ -10,16 +10,16 @@ export function VisualDiagram({ id }: { id: string }) {
 
 function LogicBudgetDiagram() {
   const tiers = [
-    { n: 'N ≤ 20', target: 'O(2ⁿ)', note: 'Backtracking' },
-    { n: 'N ≤ 300', target: 'O(N³)', note: '3 nested loops' },
-    { n: 'N ≤ 5×10³', target: 'O(N²)', note: 'Pairs / 2D DP' },
-    { n: 'N ≤ 10⁵', target: 'O(N log N)', note: 'Sort / hash / BS' },
-    { n: 'N ≤ 10⁹+', target: 'O(log N)', note: 'Math / BS answer' },
+    { n: 'N ≤ 20', target: 'O(2ⁿ)', note: 'Backtracking', cls: 'border-rose-200 bg-rose-50/70 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300' },
+    { n: 'N ≤ 300', target: 'O(N³)', note: '3 nested loops', cls: 'border-amber-200 bg-amber-50/70 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300' },
+    { n: 'N ≤ 5×10³', target: 'O(N²)', note: 'Pairs / 2D DP', cls: 'border-purple-200 bg-purple-50/70 text-purple-800 dark:border-purple-900 dark:bg-purple-950/40 dark:text-purple-300' },
+    { n: 'N ≤ 10⁵', target: 'O(N log N)', note: 'Sort / hash / BS', cls: 'border-teal-200 bg-teal-50/70 text-teal-800 dark:border-teal-900 dark:bg-teal-950/40 dark:text-teal-300' },
+    { n: 'N ≤ 10⁹+', target: 'O(log N)', note: 'Math / BS answer', cls: 'border-sky-200 bg-sky-50/70 text-sky-800 dark:border-sky-900 dark:bg-sky-950/40 dark:text-sky-300' },
   ];
 
   return (
     <div className="my-6 rounded-xl border border-line bg-surface-elevated p-5">
-      <p className="mb-1 text-xs font-medium text-ink-subtle">Mental model</p>
+      <p className="mb-1 text-xs font-semibold text-brand">Mental model</p>
       <h3 className="mb-4 text-sm font-semibold text-ink">
         Pipeline & Python 3 constraint budget (~10⁷ ops/sec)
       </h3>
@@ -35,7 +35,7 @@ function LogicBudgetDiagram() {
             key={item.step}
             className="flex items-center gap-2.5 rounded-lg border border-line bg-surface px-3 py-2.5"
           >
-            <span className="font-mono text-xs text-ink-subtle">{item.step}</span>
+            <span className="font-mono text-xs font-bold text-brand">{item.step}</span>
             <div>
               <p className="text-xs font-semibold text-ink">{item.label}</p>
               <p className="text-[11px] text-ink-subtle">{item.sub}</p>
@@ -47,10 +47,10 @@ function LogicBudgetDiagram() {
 
       <div className="grid gap-2 sm:grid-cols-5">
         {tiers.map((tier) => (
-          <div key={tier.n} className="rounded-lg border border-line bg-surface px-2.5 py-2 text-center">
-            <p className="font-mono text-[11px] text-ink-subtle">{tier.n}</p>
-            <p className="mt-0.5 font-mono text-xs font-semibold text-ink">{tier.target}</p>
-            <p className="mt-0.5 text-[10px] text-ink-subtle">{tier.note}</p>
+          <div key={tier.n} className={`rounded-lg border px-2.5 py-2 text-center ${tier.cls}`}>
+            <p className="font-mono text-[11px] opacity-80">{tier.n}</p>
+            <p className="mt-0.5 font-mono text-xs font-bold">{tier.target}</p>
+            <p className="mt-0.5 text-[10px] opacity-75">{tier.note}</p>
           </div>
         ))}
       </div>
@@ -82,12 +82,12 @@ function PrefixSumDiagram() {
     <div className="my-6 rounded-xl border border-line bg-surface-elevated p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-medium text-ink-subtle">Interactive mental model</p>
+          <p className="text-xs font-semibold text-brand">Interactive mental model</p>
           <h3 className="text-sm font-semibold text-ink">
             Click any two cells to compute sum(l..r) in O(1)
           </h3>
         </div>
-        <div className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs text-ink">
+        <div className="rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono text-xs font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-300">
           pref[{r + 1}] - pref[{l}] = {sumVal}
         </div>
       </div>
@@ -105,19 +105,19 @@ function PrefixSumDiagram() {
                 onClick={() => handlePick(i)}
                 className={`flex h-11 w-11 flex-col items-center justify-center rounded-lg border font-mono transition ${
                   active
-                    ? 'border-ink bg-ink text-canvas'
-                    : 'border-line bg-surface text-ink-muted hover:border-line-strong'
+                    ? 'border-brand bg-brand text-white dark:text-black'
+                    : 'border-line bg-surface text-ink-muted hover:border-brand-line'
                 }`}
               >
                 <span className="text-xs font-semibold">{val}</span>
-                <span className="text-[9px] opacity-70">{i}</span>
+                <span className="text-[9px] opacity-75">{i}</span>
               </button>
             );
           })}
         </div>
 
         <div className="flex min-w-[420px] items-center gap-1.5">
-          <span className="w-12 font-mono text-xs text-ink-subtle">pref</span>
+          <span className="w-12 font-mono text-xs font-semibold text-teal-ink">pref</span>
           {pref.map((val, i) => {
             const isLeft = i === l;
             const isRight = i === r + 1;
@@ -126,9 +126,9 @@ function PrefixSumDiagram() {
                 key={i}
                 className={`flex h-11 w-11 flex-col items-center justify-center rounded-lg border font-mono ${
                   isRight
-                    ? 'border-emerald-600/50 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200'
+                    ? 'border-teal-400 bg-teal-50 text-teal-900 dark:border-teal-700 dark:bg-teal-950/60 dark:text-teal-200'
                     : isLeft
-                      ? 'border-rose-600/50 bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200'
+                      ? 'border-rose-400 bg-rose-50 text-rose-900 dark:border-rose-700 dark:bg-rose-950/60 dark:text-rose-200'
                       : 'border-line bg-surface text-ink-muted'
                 }`}
               >
@@ -189,7 +189,7 @@ function BinarySearchDiagram() {
     <div className="my-6 rounded-xl border border-line bg-surface-elevated p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-medium text-ink-subtle">Interactive stepper</p>
+          <p className="text-xs font-semibold text-brand">Interactive stepper</p>
           <h3 className="text-sm font-semibold text-ink">
             First True search: piles [3, 6, 7, 11], h = 8
           </h3>
@@ -206,7 +206,7 @@ function BinarySearchDiagram() {
             type="button"
             disabled={done}
             onClick={() => setStepIdx((s) => Math.min(KOKO_STEPS.length - 1, s + 1))}
-            className="inline-flex items-center gap-1 rounded-md bg-ink px-2.5 py-1 text-xs font-medium text-canvas disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-md bg-brand px-2.5 py-1 text-xs font-medium text-white transition hover:bg-brand-hover disabled:opacity-40 dark:text-black"
           >
             Step {stepIdx + 1}/{KOKO_STEPS.length}
           </button>
@@ -224,15 +224,17 @@ function BinarySearchDiagram() {
               key={k}
               className={`flex flex-col items-center rounded-lg border px-1 py-2 font-mono transition ${
                 isMid
-                  ? 'border-ink bg-ink text-canvas'
+                  ? 'border-brand bg-brand text-white dark:text-black'
                   : inWindow
-                    ? 'border-line-strong bg-surface text-ink'
+                    ? ok
+                      ? 'border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/45 dark:text-teal-300'
+                      : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/45 dark:text-rose-300'
                     : 'border-line bg-surface text-ink-subtle opacity-35'
               }`}
             >
               <span className="text-xs font-semibold">{k}</span>
-              <span className="text-[10px] opacity-80">{ok ? 'T' : 'F'}</span>
-              <span className="text-[9px] opacity-60">
+              <span className="text-[10px] opacity-85">{ok ? 'T' : 'F'}</span>
+              <span className="text-[9px] opacity-70">
                 {k === step.lo && k === step.hi
                   ? 'ans'
                   : k === step.lo
@@ -252,7 +254,7 @@ function BinarySearchDiagram() {
         <span>
           [{step.lo}, {step.hi}] · mid {step.mid} ({step.hours}h)
         </span>
-        <span className="font-medium text-ink">
+        <span className={step.ok ? 'font-semibold text-teal-ink' : 'font-semibold text-rose-600 dark:text-rose-400'}>
           {step.action}
           {done ? ' → k = 4' : ''}
         </span>
