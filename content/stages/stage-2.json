@@ -1,0 +1,39 @@
+{
+  "id": "stage-2",
+  "order": 2,
+  "title": "Stage 2 · Job-Ready Edge",
+  "shortTitle": "Job-Ready Edge",
+  "description": "Sharpen greedy proof habits, compact data structures, and interview stamina with untagged mixed 45-minute Boss Fights.",
+  "targetProblems": 35,
+  "targetCore": 17,
+  "isBonusVault": false,
+  "levels": [
+    {
+      "slug": "intervals-greedy",
+      "title": "Intervals & Greedy Invariants",
+      "status": "planned",
+      "targetTotal": 11,
+      "targetCore": 6,
+      "prerequisites": ["heaps-priority-queues", "graphs-core"],
+      "summary": "Sort-by-end exchange arguments, sweep-line events, and interval merging."
+    },
+    {
+      "slug": "tries-bits-math",
+      "title": "Tries, Bits & Basic Math",
+      "status": "planned",
+      "targetTotal": 11,
+      "targetCore": 6,
+      "prerequisites": ["dynamic-programming", "hashing-prefix-sums"],
+      "summary": "Prefix tries, XOR invariants, bitmasks, GCD/sieve, and modular arithmetic."
+    },
+    {
+      "slug": "boss-gauntlet",
+      "title": "Untagged 45-Min Boss Gauntlet",
+      "status": "planned",
+      "targetTotal": 13,
+      "targetCore": 5,
+      "prerequisites": ["intervals-greedy", "tries-bits-math"],
+      "summary": "Mixed unseen interview problems with zero pattern tags—real recognition under a timer."
+    }
+  ]
+}

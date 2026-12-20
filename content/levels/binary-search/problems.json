@@ -1,0 +1,227 @@
+[
+  {
+    "id": "lc-704",
+    "order": 1,
+    "title": "704. Binary Search",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/binary-search/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Classic BS"],
+    "whyThisProblem": "Locks in exact loop boundaries (`lo <= hi`, `lo = mid + 1`, `hi = mid - 1`) without off-by-one bugs or slicing copies.",
+    "hints": {
+      "observation": "Because `nums` is sorted ascending, comparing `nums[mid]` to `target` eliminates half the remaining indices immediately.",
+      "pattern": "Iterative closed interval `[lo, hi]` with `while lo <= hi:` and midpoint `lo + (hi - lo) // 2`.",
+      "complexity": "Target: O(log n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-704.py",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "note": "Closed interval `[lo, hi]` handles empty lists and single-element lists without extra guards."
+      }
+    }
+  },
+  {
+    "id": "lc-35",
+    "order": 2,
+    "title": "35. Search Insert Position",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/search-insert-position/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Lower/Upper Bound"],
+    "whyThisProblem": "Introduces the exact semantics of `bisect_left`—finding the first index where `nums[i] >= target`, including insertion past the end.",
+    "hints": {
+      "observation": "You want the smallest index `i` in `[0, len(nums)]` where inserting `target` keeps the array sorted.",
+      "pattern": "Half-open `lo, hi = 0, len(nums)` with `while lo < hi:` checking `nums[mid] >= target` (identical to `bisect.bisect_left`).",
+      "complexity": "Target: O(log n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-35.py",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "note": "Writing the loop by hand first builds intuition; in interviews, mention `bisect_left` as well."
+      }
+    }
+  },
+  {
+    "id": "lc-34",
+    "order": 3,
+    "title": "34. Find First and Last Position of Element in Sorted Array",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Lower/Upper Bound"],
+    "whyThisProblem": "Cements duplicate-safe lower bound and upper bound queries using a single reusable helper.",
+    "hints": {
+      "observation": "Finding the leftmost `target` asks for the first index `>= target`; the rightmost `target` is one left of the first index `> target`.",
+      "pattern": "Compute `left = lower_bound(target)` and `right = lower_bound(target + 1) - 1` (or write `bisect_right` directly for non-integer types).",
+      "complexity": "Target: O(log n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-34.py",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "note": "Always check `left < len(nums) and nums[left] == target` before trusting the returned range."
+      }
+    }
+  },
+  {
+    "id": "lc-74",
+    "order": 4,
+    "title": "74. Search a 2D Matrix",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["2D Matrix", "Classic BS"],
+    "whyThisProblem": "Shows how a flattened index `mid -> divmod(mid, cols)` turns a globally sorted 2D grid into one clean O(log(m·n)) search.",
+    "hints": {
+      "observation": "Every row starts strictly higher than the previous row ended, so reading row-by-row forms one sorted 1D array of length `rows * cols`.",
+      "pattern": "Binary search `mid` in `[0, m*n - 1]` and map to `(r, c) = divmod(mid, n)` without allocating a flattened list.",
+      "complexity": "Target: O(log(m · n)) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-74.py",
+        "time": "O(log(m * n))",
+        "space": "O(1)",
+        "note": "`divmod(mid, cols)` cleanly computes `(row, col)` in a single operation."
+      }
+    }
+  },
+  {
+    "id": "lc-153",
+    "order": 5,
+    "title": "153. Find Minimum in Rotated Sorted Array",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Rotated Array"],
+    "whyThisProblem": "Proves you don't need full global sortedness—just a boolean invariant comparing `nums[mid]` against `nums[hi]`.",
+    "hints": {
+      "observation": "Draw the two ascending segments: every element in the right segment (including the minimum) satisfies `nums[i] <= nums[hi]`.",
+      "pattern": "First True predicate `nums[mid] <= nums[hi]` inside `[0, n - 1]`. Keep `mid` when True (`hi = mid`), discard when False (`lo = mid + 1`).",
+      "complexity": "Target: O(log n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-153.py",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "note": "Comparing with `nums[hi]` (not `nums[lo]`) works seamlessly even when the array is unrotated."
+      }
+    }
+  },
+  {
+    "id": "lc-33",
+    "order": 6,
+    "title": "33. Search in Rotated Sorted Array",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Rotated Array"],
+    "whyThisProblem": "Teaches the classic rotated-array deduction: splitting at `mid` ALWAYS leaves at least one strictly sorted half you can test in O(1).",
+    "hints": {
+      "observation": "At any `mid`, either `[lo..mid]` is sorted (`nums[lo] <= nums[mid]`) or `[mid..hi]` is sorted.",
+      "pattern": "Identify which half is sorted, check if `target` lies inside its value bounds, and discard the other half.",
+      "complexity": "Target: O(log n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-33.py",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "note": "The `<=` in `nums[lo] <= nums[mid]` is crucial when `lo == mid` (a 2-element window)."
+      }
+    }
+  },
+  {
+    "id": "lc-875",
+    "order": 7,
+    "title": "875. Koko Eating Bananas",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/koko-eating-bananas/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["BS on Answer"],
+    "whyThisProblem": "Your gateway to Binary Search on Answer: there is no sorted input array—you search directly over the monotonic speed `[1, max(piles)]`.",
+    "hints": {
+      "observation": "If Koko finishes in `<= h` hours at speed `k`, she also finishes at every speed `> k`.",
+      "pattern": "First True binary search on `k` in `[1, max(piles)]` where `sum((p + k - 1) // k for p in piles) <= h`.",
+      "complexity": "Target: O(n log(max(piles))) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-875.py",
+        "time": "O(n log M)",
+        "space": "O(1)",
+        "note": "Use integer ceil `(p + k - 1) // k` rather than `math.ceil(p / k)` to avoid float precision hazards."
+      }
+    }
+  },
+  {
+    "id": "cses-1620",
+    "order": 8,
+    "title": "Factory Machines",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1620",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["BS on Answer"],
+    "whyThisProblem": "Light-CP upgrade on BS-on-Answer: forces disciplined upper bounds up to 10¹⁸ and early-exit summing inside the feasibility check.",
+    "hints": {
+      "observation": "In `mid` seconds, machine `m` produces `mid // m` items. Total output rises monotonically with `mid`.",
+      "pattern": "First True binary search on time in `[1, min(machines) * target]`. Break out early once `made >= target`.",
+      "complexity": "Target: O(n log(min(machines) · target)) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1620.py",
+        "time": "O(n log(min_m * t))",
+        "space": "O(1)",
+        "note": "Early `if made >= target: return True` keeps the check fast and avoids unnecessary huge integers in C++/Java."
+      }
+    }
+  },
+  {
+    "id": "cses-1085",
+    "order": 9,
+    "title": "Array Division",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1085",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["BS on Answer"],
+    "whyThisProblem": "Identical core to LeetCode 410 (Split Array Largest Sum)—a classic Hard interview favorite disguised cleanly in CSES light-CP style.",
+    "hints": {
+      "observation": "Ask the inverse decision question: given a max allowed subarray sum `limit`, can you greedily cut the array into at most `k` contiguous parts?",
+      "pattern": "First True binary search on `limit` in `[max(nums), sum(nums)]` with a greedy left-to-right packer.",
+      "complexity": "Target: O(n log(sum(nums))) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1085.py",
+        "time": "O(n log S)",
+        "space": "O(1)",
+        "note": "Starting `lo = max(nums)` guarantees every single element fits inside its own subarray."
+      }
+    }
+  }
+]

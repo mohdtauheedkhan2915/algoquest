@@ -1,0 +1,102 @@
+{
+  "id": "stage-1",
+  "order": 1,
+  "title": "Stage 1 · Core Patterns",
+  "shortTitle": "Core Patterns",
+  "description": "Master the 10 reusable algorithmic patterns behind 85%+ of SWE interviews using free LeetCode and CSES problems with light-CP rigor.",
+  "targetProblems": 80,
+  "targetCore": 49,
+  "isBonusVault": false,
+  "levels": [
+    {
+      "slug": "hashing-prefix-sums",
+      "title": "Hashing & Prefix Sums",
+      "status": "published",
+      "targetTotal": 9,
+      "targetCore": 6,
+      "prerequisites": ["hello-world-logic", "builtins-constraints-bigo"],
+      "summary": "O(1) lookup invariants, frequency maps, 1-indexed prefix arrays, and remainder hashing."
+    },
+    {
+      "slug": "two-pointers-sliding-window",
+      "title": "Two Pointers & Sliding Window",
+      "status": "planned",
+      "targetTotal": 8,
+      "targetCore": 5,
+      "prerequisites": ["hashing-prefix-sums"],
+      "summary": "Opposite-end squeezing, fixed/variable windows, and monotonic window validity."
+    },
+    {
+      "slug": "binary-search",
+      "title": "Binary Search (incl. On Answer)",
+      "status": "published",
+      "targetTotal": 9,
+      "targetCore": 6,
+      "prerequisites": ["hashing-prefix-sums", "arrays-strings-sim"],
+      "summary": "Half-open intervals, bisect bounds, rotated arrays, and monotonic feasibility search."
+    },
+    {
+      "slug": "stacks-queues",
+      "title": "Stacks & Queues",
+      "status": "planned",
+      "targetTotal": 7,
+      "targetCore": 4,
+      "prerequisites": ["two-pointers-sliding-window"],
+      "summary": "Valid parentheses, monotonic stacks/deques, and O(1) queue discipline."
+    },
+    {
+      "slug": "linked-lists",
+      "title": "Linked Lists",
+      "status": "planned",
+      "targetTotal": 7,
+      "targetCore": 4,
+      "prerequisites": ["two-pointers-sliding-window"],
+      "summary": "Dummy heads, fast/slow cycle detection, reversal invariants, and LRU cache prep."
+    },
+    {
+      "slug": "recursion-backtracking",
+      "title": "Recursion & Backtracking",
+      "status": "planned",
+      "targetTotal": 7,
+      "targetCore": 4,
+      "prerequisites": ["stacks-queues", "binary-search"],
+      "summary": "State-space trees, choose/explore/unchoose templates, and pruning duplicate branches."
+    },
+    {
+      "slug": "trees-bst",
+      "title": "Trees & BST",
+      "status": "planned",
+      "targetTotal": 8,
+      "targetCore": 5,
+      "prerequisites": ["recursion-backtracking"],
+      "summary": "DFS/BFS traversals, subtree invariants, LCA, BST bounds, and iterative stacks."
+    },
+    {
+      "slug": "heaps-priority-queues",
+      "title": "Heaps & Priority Queues",
+      "status": "planned",
+      "targetTotal": 7,
+      "targetCore": 4,
+      "prerequisites": ["trees-bst"],
+      "summary": "Top-K streaming, two-heap median, k-way merge, and Python min-heap negation."
+    },
+    {
+      "slug": "graphs-core",
+      "title": "Graphs (BFS, DFS, Topo, Dijkstra, DSU)",
+      "status": "planned",
+      "targetTotal": 10,
+      "targetCore": 6,
+      "prerequisites": ["trees-bst", "heaps-priority-queues"],
+      "summary": "Grid & adjacency search, topological sort, shortest paths, and Union-Find."
+    },
+    {
+      "slug": "dynamic-programming",
+      "title": "DP (1D, 2D, Knapsack, LIS)",
+      "status": "planned",
+      "targetTotal": 8,
+      "targetCore": 5,
+      "prerequisites": ["recursion-backtracking", "binary-search"],
+      "summary": "State definition, transitions, base cases, memo-to-tabulation, and O(n log n) LIS."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "stage-3",
+  "order": 3,
+  "title": "Stage 3 · Optional Bonus Vault",
+  "shortTitle": "Bonus Vault",
+  "description": "Beyond standard SWE interview scope. Explore only if preparing for competitive programming contests (ICPC/Codeforces Div 2 C–E) or out of pure curiosity.",
+  "targetProblems": 0,
+  "targetCore": 0,
+  "isBonusVault": true,
+  "scopeNotice": "Transparently marked beyond SWE job scope — excluded from your Core (~82) and Full (~140) readiness bars.",
+  "levels": [
+    {
+      "slug": "range-queries",
+      "title": "Segment & Fenwick Trees",
+      "status": "planned",
+      "targetTotal": 0,
+      "targetCore": 0,
+      "prerequisites": ["binary-search", "dynamic-programming"],
+      "summary": "Point/range updates, lazy propagation, and Binary Indexed Trees (BIT)."
+    },
+    {
+      "slug": "advanced-strings",
+      "title": "Advanced Strings (KMP, Z, Rolling Hash)",
+      "status": "planned",
+      "targetTotal": 0,
+      "targetCore": 0,
+      "prerequisites": ["tries-bits-math"],
+      "summary": "Linear-time pattern matching, prefix functions, and polynomial hashing."
+    },
+    {
+      "slug": "advanced-dp",
+      "title": "Bitmask & Tree DP",
+      "status": "planned",
+      "targetTotal": 0,
+      "targetCore": 0,
+      "prerequisites": ["dynamic-programming", "graphs-core"],
+      "summary": "TSP-style subset states, rerooting DP on trees, and digit DP."
+    },
+    {
+      "slug": "network-flows",
+      "title": "Network Flows & Min Cut",
+      "status": "planned",
+      "targetTotal": 0,
+      "targetCore": 0,
+      "prerequisites": ["graphs-core"],
+      "summary": "Max-flow / min-cut modeling, Dinic's algorithm, and bipartite matching."
+    }
+  ]
+}

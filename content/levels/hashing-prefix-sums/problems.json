@@ -1,0 +1,227 @@
+[
+  {
+    "id": "lc-217",
+    "order": 1,
+    "title": "217. Contains Duplicate",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/contains-duplicate/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Hash Set"],
+    "whyThisProblem": "Establishes the fundamental space-for-time trade: spend O(N) hash set memory to drop duplicate detection from O(N log N) or O(N²) to O(N).",
+    "hints": {
+      "observation": "You don't need to count how many times each value appears—only whether you've seen it before.",
+      "pattern": "Track visited elements in a Python `set` and return True on the first hit (early exit beats `len(set(nums)) != len(nums)` on early duplicates).",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-217.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Early return inside the loop exits immediately upon the first duplicate."
+      }
+    }
+  },
+  {
+    "id": "lc-242",
+    "order": 2,
+    "title": "242. Valid Anagram",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/valid-anagram/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Frequency Count"],
+    "whyThisProblem": "Teaches canonical frequency signatures and fast early length checks using Counter vs a fixed 26-slot array.",
+    "hints": {
+      "observation": "Two strings are anagrams iff they have the exact same length and identical multiplicity for every character.",
+      "pattern": "Check `len(s) != len(t)` first, then compare character counts via a single balance dict or `collections.Counter`.",
+      "complexity": "Target: O(n) time, O(σ) space (σ = alphabet size, O(1) for lowercase a–z)."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-242.py",
+        "time": "O(n)",
+        "space": "O(σ)",
+        "note": "A single dict works seamlessly for Unicode follow-ups too, not just ASCII lowercase."
+      }
+    }
+  },
+  {
+    "id": "lc-1",
+    "order": 3,
+    "title": "1. Two Sum",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/two-sum/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Hash Map"],
+    "whyThisProblem": "The signature complement-lookup invariant: check BEFORE inserting so an element can never falsely pair with itself.",
+    "hints": {
+      "observation": "When standing at index `i` with value `x`, only one specific earlier value can complete the sum: `target - x`.",
+      "pattern": "Maintain `seen = {value: index}`. Check `if target - x in seen` BEFORE inserting `seen[x] = i`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-1.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Inserting after the lookup cleanly handles duplicate pairs like `[3, 3]`, target `6`."
+      }
+    }
+  },
+  {
+    "id": "cses-1646",
+    "order": 4,
+    "title": "Static Range Sum Queries",
+    "platform": "CSES",
+    "difficulty": "Easy",
+    "url": "https://cses.fi/problemset/task/1646",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Prefix Sum"],
+    "whyThisProblem": "Drills clean 1-indexed prefix arrays under real light-CP scale (N, Q ≤ 2×10⁵) where slicing would immediately TLE.",
+    "hints": {
+      "observation": "Each query asks for the sum of an unchanged array slice [a, b] (1-indexed), repeated up to 200,000 times.",
+      "pattern": "Build `pref` of length `n + 1` with `pref[0] = 0` and `pref[i] = pref[i-1] + nums[i-1]`. Answer each query in O(1) as `pref[b] - pref[a - 1]`.",
+      "complexity": "Target: O(n + q) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1646.py",
+        "time": "O(n + q)",
+        "space": "O(n)",
+        "note": "In CP scripts, pair with `sys.stdin.buffer.read()` so reading 4×10⁵ ints finishes well under 1s."
+      }
+    }
+  },
+  {
+    "id": "lc-49",
+    "order": 5,
+    "title": "49. Group Anagrams",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/group-anagrams/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Hash Map", "Frequency Count"],
+    "whyThisProblem": "Reinforces designing hashable canonical keys (`tuple` of 26 counts) in O(L) per word instead of O(L log L) sorting.",
+    "hints": {
+      "observation": "Every anagram group shares one invariant signature independent of character order.",
+      "pattern": "Map `tuple(char_counts_26)` → list of words using `collections.defaultdict(list)`.",
+      "complexity": "Target: O(N · K) time, O(N · K) space (N words, max length K)."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-49.py",
+        "time": "O(N · K)",
+        "space": "O(N · K)",
+        "note": "Use `tuple(count)` because mutable lists cannot be dict keys."
+      }
+    }
+  },
+  {
+    "id": "lc-238",
+    "order": 6,
+    "title": "238. Product of Array Except Self",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/product-of-array-except-self/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Prefix Product"],
+    "whyThisProblem": "Generalizes prefix sums into prefix/suffix accumulators—and bans division so zeros cannot break your invariant.",
+    "hints": {
+      "observation": "The product excluding index `i` is simply `(product of everything strictly left of i) × (product of everything strictly right of i)`.",
+      "pattern": "Pass 1 fills `out[i]` with running left prefix products. Pass 2 multiplies `out[i]` by a running right suffix product scalar.",
+      "complexity": "Target: O(n) time, O(1) extra space (excluding the output array)."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-238.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Handles zero, multiple zeros, and negative values effortlessly without division."
+      }
+    }
+  },
+  {
+    "id": "lc-560",
+    "order": 7,
+    "title": "560. Subarray Sum Equals K",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Prefix Sum", "Hash Map"],
+    "whyThisProblem": "One of the highest-frequency interview mediums ever: teaches why negative numbers kill sliding window and how `prefix - k` counting saves the day.",
+    "hints": {
+      "observation": "Subarray `(l, r]` sums to `k` iff `pref[r] - pref[l] == k`, which rearranges to `pref[l] == pref[r] - k`.",
+      "pattern": "Maintain running `prefix` and `counts = {0: 1}`. Add `counts.get(prefix - k, 0)` to answer before incrementing `counts[prefix]`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-560.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Query BEFORE updating `counts[prefix]` so `k = 0` never counts an empty subarray."
+      }
+    }
+  },
+  {
+    "id": "cses-1662",
+    "order": 8,
+    "title": "Subarray Divisibility",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1662",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Prefix Sum", "Modulo Hashing"],
+    "whyThisProblem": "Applies modular equivalence classes to prefix sums and leverages Python's always-non-negative `% n` on negative array values.",
+    "hints": {
+      "observation": "A subarray sum `pref[r] - pref[l]` is divisible by `n` iff `pref[r] % n == pref[l] % n`.",
+      "pattern": "Keep a remainder frequency array `freq` of size `n` initialized with `freq[0] = 1`. Accumulate `ans += freq[rem]` then `freq[rem] += 1`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1662.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Using a list `freq = [0] * n` instead of a dict is both faster and immune to anti-hash collisions!"
+      }
+    }
+  },
+  {
+    "id": "lc-128",
+    "order": 9,
+    "title": "128. Longest Consecutive Sequence",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Hash Set"],
+    "whyThisProblem": "Tests whether you can resist reaching for O(N log N) sorting and spot the amortized O(N) sequence-start invariant inside a set.",
+    "hints": {
+      "observation": "If you only begin counting upward from numbers that have NO predecessor in the collection, each element is visited at most twice total.",
+      "pattern": "Put all values in a `set`. Only expand `x, x+1, x+2...` when `(x - 1) not in num_set`.",
+      "complexity": "Target: O(n) time, O(n) space (iterate over `num_set` to skip duplicate starts!)."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-128.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Iterating over `num_set` rather than `nums` prevents duplicate elements from repeating the inner while loop."
+      }
+    }
+  }
+]

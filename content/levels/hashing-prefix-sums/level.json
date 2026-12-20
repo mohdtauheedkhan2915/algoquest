@@ -1,0 +1,24 @@
+{
+  "slug": "hashing-prefix-sums",
+  "stageId": "stage-1",
+  "order": 4,
+  "title": "Hashing & Prefix Sums",
+  "subtitle": "O(1) lookup invariants, frequency maps, 1-indexed prefix arrays, and remainder hashing.",
+  "status": "published",
+  "estimatedHours": 4,
+  "prerequisites": ["hello-world-logic", "builtins-constraints-bigo"],
+  "visualDiagramId": "prefix-sum",
+  "bossProblemId": "lc-128",
+  "bossTimeLimitMinutes": 35,
+  "featuredGotchaIds": [
+    "floor-division-negative",
+    "slicing-memory",
+    "shallow-copy-2d-grid"
+  ],
+  "dailyConcept": {
+    "title": "Store What You Have Seen—Query What You Need",
+    "summary": "Almost every O(N²) array scan collapses to O(N) by answering one question in O(1): 'Have I already seen the exact complement `cur - target` before index `i`?' Always seed `counts = {0: 1}` for prefix sums!",
+    "snippet": "prefix = 0\ncounts = {0: 1}  # Empty prefix handles subarrays starting at index 0!\nans = 0\nfor x in nums:\n    prefix += x\n    ans += counts.get(prefix - k, 0)\n    counts[prefix] = counts.get(prefix, 0) + 1"
+  },
+  "patterns": ["Hash Set", "Hash Map", "Frequency Count", "Prefix Sum", "Prefix Product", "Modulo Hashing"]
+}

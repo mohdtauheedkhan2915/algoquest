@@ -1,0 +1,39 @@
+{
+  "id": "stage-0",
+  "order": 0,
+  "title": "Stage 0 · Foundations",
+  "shortTitle": "Foundations",
+  "description": "Build rock-solid Python 3 fluency, loop invariants, input/output speed, and Big-O constraint intuition using free AtCoder ABC, HackerRank, and CSES warmups.",
+  "targetProblems": 25,
+  "targetCore": 16,
+  "isBonusVault": false,
+  "levels": [
+    {
+      "slug": "hello-world-logic",
+      "title": "Hello World & Logic",
+      "status": "published",
+      "targetTotal": 9,
+      "targetCore": 6,
+      "prerequisites": [],
+      "summary": "Branches, loops, parity, bounded brute force, and Python integer arithmetic."
+    },
+    {
+      "slug": "arrays-strings-sim",
+      "title": "Arrays, Strings & Simulation",
+      "status": "planned",
+      "targetTotal": 8,
+      "targetCore": 5,
+      "prerequisites": ["hello-world-logic"],
+      "summary": "Index discipline, 2D grids, frequency counting, and clean simulation without slicing traps."
+    },
+    {
+      "slug": "builtins-constraints-bigo",
+      "title": "Built-ins, Constraints & Big-O",
+      "status": "planned",
+      "targetTotal": 8,
+      "targetCore": 5,
+      "prerequisites": ["arrays-strings-sim"],
+      "summary": "Reading N ≤ 10⁵ limits, Python ops/sec budgets, sorting keys, and core Python gotchas."
+    }
+  ]
+}

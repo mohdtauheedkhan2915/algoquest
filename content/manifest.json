@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "appName": "AlgoQuest",
+  "tagline": "Free, local-first DSA mastery from Hello World to job-ready interviews with light-CP rigor.",
+  "defaultLanguage": "python",
+  "languages": [
+    {
+      "id": "python",
+      "label": "Python 3",
+      "extension": "py",
+      "directory": "python",
+      "status": "active",
+      "highlight": "python"
+    },
+    {
+      "id": "cpp",
+      "label": "C++20",
+      "extension": "cpp",
+      "directory": "cpp",
+      "status": "planned",
+      "highlight": "cpp"
+    }
+  ],
+  "stages": [
+    "stage-0",
+    "stage-1",
+    "stage-2",
+    "stage-3"
+  ],
+  "allowedFreeDomains": [
+    "atcoder.jp",
+    "www.hackerrank.com",
+    "hackerrank.com",
+    "cses.fi",
+    "leetcode.com"
+  ],
+  "targets": {
+    "coreProblems": 82,
+    "fullProblems": 140,
+    "mainLevels": 16,
+    "bonusVaultLevels": 4
+  }
+}

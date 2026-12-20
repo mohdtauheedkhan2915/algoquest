@@ -1,0 +1,24 @@
+{
+  "slug": "binary-search",
+  "stageId": "stage-1",
+  "order": 6,
+  "title": "Binary Search (incl. On Answer)",
+  "subtitle": "Half-open intervals, bisect bounds, rotated arrays, and monotonic feasibility search.",
+  "status": "published",
+  "estimatedHours": 5,
+  "prerequisites": ["hashing-prefix-sums", "arrays-strings-sim"],
+  "visualDiagramId": "binary-search",
+  "bossProblemId": "cses-1085",
+  "bossTimeLimitMinutes": 40,
+  "featuredGotchaIds": [
+    "slicing-memory",
+    "floor-division-negative",
+    "recursion-limit"
+  ],
+  "dailyConcept": {
+    "title": "Think Monotonic Predicate, Not Just Sorted Arrays",
+    "summary": "Any time a boolean function `ok(x)` flips once from False → True (or True → False) over an integer range `[lo, hi]`, you can binary search the exact boundary in O(log(hi - lo)) steps.",
+    "snippet": "# First True in [lo, hi] (invariant: ok(hi) is True)\nwhile lo < hi:\n    mid = lo + (hi - lo) // 2\n    if ok(mid):\n        hi = mid       # Keep mid as candidate\n    else:\n        lo = mid + 1   # Discard impossible left side\nreturn lo"
+  },
+  "patterns": ["Classic BS", "Lower/Upper Bound", "2D Matrix", "Rotated Array", "BS on Answer"]
+}

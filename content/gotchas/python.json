@@ -1,0 +1,62 @@
+[
+  {
+    "id": "deque-vs-list-pop0",
+    "title": "deque.popleft() vs list.pop(0)",
+    "severity": "critical",
+    "category": "Complexity Trap",
+    "summary": "A Python list is a dynamic array: removing index 0 shifts every remaining element left, silently turning BFS from O(V + E) into O(V²).",
+    "trap": "queue = [start]\nwhile queue:\n    node = queue.pop(0)  # O(n) shift every step!\n    queue.extend(adj[node])",
+    "fix": "from collections import deque\n\nqueue = deque([start])\nwhile queue:\n    node = queue.popleft()  # O(1)\n    queue.extend(adj[node])",
+    "ruleOfThumb": "Use list only for stack operations (.append / .pop at the end). For any FIFO queue or sliding window, reach for collections.deque."
+  },
+  {
+    "id": "min-only-heapq",
+    "title": "heapq is Min-Heap Only",
+    "severity": "critical",
+    "category": "Data Structures",
+    "summary": "Python's standard heapq only pops the smallest element. There is no built-in MaxHeap class—negate numeric keys on push and pop.",
+    "trap": "import heapq\nheap = [3, 1, 5]\nheapq.heapify(heap)\nheapq.heappop(heap)  # Returns 1, NOT 5!",
+    "fix": "import heapq\nmax_heap = [-x for x in [3, 1, 5]]\nheapq.heapify(max_heap)\nprint(-heapq.heappop(max_heap))  # 5\n\n# Note: when pushing tuples (-priority, tiebreaker, obj),\n# keep tiebreaker comparable to avoid TypeError.",
+    "ruleOfThumb": "For max-heaps, store (-val, ...). When tuples tie on the first element, Python compares the second element—use an incrementing id if objects aren't comparable."
+  },
+  {
+    "id": "floor-division-negative",
+    "title": "// Rounds Toward -∞, Not 0",
+    "severity": "high",
+    "category": "Arithmetic & Modulo",
+    "summary": "Unlike C++/Java where -3 / 2 is -1, Python's floor division // rounds down toward negative infinity (-3 // 2 == -2). Meanwhile % matches the divisor's sign!",
+    "trap": "q = -3 // 2    # -2 (not -1!)\n# In Evaluate Reverse Polish Notation or math problems:\n# truncating toward zero requires int(a / b) or explicit sign check.",
+    "fix": "# Truncate toward zero (like C++/Java):\nq_trunc = int(-3 / 2)   # -1 (watch precision for > 2**53!)\n# Exact arbitrary-precision truncation toward zero:\nabs_q = abs(a) // abs(b)\nq_exact = abs_q if (a < 0) == (b < 0) else -abs_q\n\n# Bonus superpower: modulo with positive m is ALWAYS in [0, m-1]\nr = -1 % 5  # 4 (safe for prefix sum remainders!)",
+    "ruleOfThumb": "Use // for binary search midpoints and positive math. For negative division toward zero (especially large ints), avoid float / and fix the sign explicitly."
+  },
+  {
+    "id": "shallow-copy-2d-grid",
+    "title": "[[0] * m] * n Shallow-Copies Rows",
+    "severity": "critical",
+    "category": "Memory & Aliasing",
+    "summary": "Multiplying a list of lists duplicates references to the exact same inner list object. Mutating grid[0][0] silently mutates every row.",
+    "trap": "grid = [[0] * 3] * 2\ngrid[0][0] = 9\n# grid is now [[9, 0, 0], [9, 0, 0]]!",
+    "fix": "grid = [[0] * 3 for _ in range(2)]\ngrid[0][0] = 9\n# grid is now [[9, 0, 0], [0, 0, 0]]!",
+    "ruleOfThumb": "Never multiply a list containing mutable elements (lists, dicts, sets). Always use a list comprehension for 2D/3D DP tables and adjacency lists."
+  },
+  {
+    "id": "slicing-memory",
+    "title": "Slicing Copies Memory (O(k))",
+    "severity": "high",
+    "category": "Complexity Trap",
+    "summary": "Every slice nums[lo:hi] allocates a brand-new list and copies hi - lo references. Passing slices into recursive calls silently turns O(n log n) into O(n²) or MLE.",
+    "trap": "def search(arr, target):\n    mid = len(arr) // 2\n    return search(arr[:mid], target)  # Copies n/2, n/4... -> O(n) total!",
+    "fix": "def search(arr, lo, hi, target):\n    if lo >= hi:\n        return -1\n    mid = (lo + hi) // 2\n    return search(arr, lo, mid, target)  # O(1) index passing",
+    "ruleOfThumb": "Pass (lo, hi) index bounds instead of slicing arrays/strings inside loops, binary search, merge sort, or recursion."
+  },
+  {
+    "id": "recursion-limit",
+    "title": "Default Recursion Limit is 1000",
+    "severity": "high",
+    "category": "Runtime Limits",
+    "summary": "CPython caps call stack depth at 1000 frames. A simple DFS on a skewed tree or path graph with N = 10⁵ immediately throws RecursionError.",
+    "trap": "def dfs(u):\n    for v in adj[u]:\n        dfs(v)  # Crashes at depth ~1000 on LeetCode/CSES!",
+    "fix": "import sys\n# Option A (quick in scripts/CSES if OS stack allows):\nsys.setrecursionlimit(200_000)\n\n# Option B (safest everywhere — zero stack overflow risk):\nstack = [start]\nwhile stack:\n    u = stack.pop()\n    for v in adj[u]:\n        stack.append(v)",
+    "ruleOfThumb": "Know how to write iterative DFS with an explicit stack for deep graphs (N ≥ 10⁴). On CSES/AtCoder, raise recursion limit only when memory/stack permits."
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "slug": "hello-world-logic",
+  "stageId": "stage-0",
+  "order": 1,
+  "title": "Hello World & Logic",
+  "subtitle": "Branches, loops, parity, bounded brute force, and Python integer arithmetic.",
+  "status": "published",
+  "estimatedHours": 2,
+  "prerequisites": [],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "cses-1083",
+  "bossTimeLimitMinutes": 25,
+  "featuredGotchaIds": [
+    "floor-division-negative",
+    "shallow-copy-2d-grid",
+    "slicing-memory"
+  ],
+  "dailyConcept": {
+    "title": "Translate Constraints Into Operations First",
+    "summary": "Before coding any loop, multiply the worst-case loop counts. In Python 3, aim under ~10⁷ simple loop iterations per second—so N ≤ 100 handles O(N³), while N ≤ 10⁵ demands O(N) or O(N log N).",
+    "snippet": "n = int(input())\nnums = list(map(int, input().split()))\n# Fast I/O habit for CSES / AtCoder:\nimport sys\ndata = sys.stdin.buffer.read().split()"
+  },
+  "patterns": ["I/O", "Conditionals", "Loops", "Simulation", "Parity", "Math"]
+}
