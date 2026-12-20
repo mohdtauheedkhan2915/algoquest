@@ -271,7 +271,7 @@ export function App() {
       />
 
       {toast && (
-        <div className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-emerald-500/40 bg-surface-elevated px-4 py-2.5 text-xs font-semibold text-emerald-400 shadow-xl lg:bottom-6">
+        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] max-w-[92vw] -translate-x-1/2 rounded-xl border border-emerald-500/45 bg-surface-elevated px-4 py-2.5 text-center text-xs font-semibold text-emerald-400 shadow-2xl">
           {toast}
         </div>
       )}

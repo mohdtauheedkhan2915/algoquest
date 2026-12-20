@@ -50,14 +50,14 @@ export function ProgressBackup({
     return bp && RATING_META[bp.rating].clearsBossGate;
   }).length;
 
-  // 14-day SM-2 review forecast
-  const forecast = Array.from({ length: 14 }, (_, offset) => {
+  // 21-day SM-2 review forecast (covers initial 14d & 21d Solved Alone intervals)
+  const forecast = Array.from({ length: 22 }, (_, offset) => {
     const dayKey = addDays(todayKey, offset);
     const count =
       offset === 0
         ? entries.filter((e) => e.dueAt <= todayKey).length
         : entries.filter((e) => e.dueAt === dayKey).length;
-    return { dayKey, label: offset === 0 ? 'Today' : dayKey.slice(5), count };
+    return { dayKey, offset, label: offset === 0 ? 'Now' : `+${offset}d`, count };
   });
   const maxForecast = Math.max(1, ...forecast.map((f) => f.count));
 
@@ -232,32 +232,36 @@ export function ProgressBackup({
           </div>
         </section>
 
-        {/* 14-day SM-2 Review Forecast */}
+        {/* 21-day SM-2 Review Forecast */}
         <section className="rounded-2xl border border-line bg-surface p-5">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-ink-muted">
-            14-Day SM-2 Review Forecast
-          </h2>
-          <div className="flex h-36 items-end gap-1.5">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">
+              21-Day SM-2 Review Forecast
+            </h2>
+            <span className="font-mono text-[10px] text-ink-subtle">Today → +21d</span>
+          </div>
+          <div className="flex h-36 items-end gap-1">
             {forecast.map((f, idx) => {
-              const hPct = f.count > 0 ? Math.max(14, Math.round((f.count / maxForecast) * 100)) : 4;
+              const hPct = f.count > 0 ? Math.max(16, Math.round((f.count / maxForecast) * 100)) : 4;
+              const showLabel = idx === 0 || idx === 5 || idx === 14 || idx === 21;
               return (
-                <div key={f.dayKey} className="flex flex-1 flex-col items-center gap-1">
+                <div key={f.dayKey} className="relative flex flex-1 flex-col items-center gap-1">
                   <span className="font-mono text-[10px] text-ink-subtle">
                     {f.count > 0 ? f.count : ''}
                   </span>
                   <div
-                    className={`w-full rounded-t-md transition-all ${
+                    className={`w-full rounded-t-sm transition-all ${
                       idx === 0 && f.count > 0
                         ? 'bg-rose-500'
                         : f.count > 0
-                          ? 'bg-emerald-500/80'
+                          ? 'bg-emerald-500/85'
                           : 'bg-surface-muted'
                     }`}
                     style={{ height: `${hPct}%` }}
-                    title={`${f.dayKey}: ${f.count} review(s)`}
+                    title={`${f.dayKey} (${f.label}): ${f.count} review(s)`}
                   />
-                  <span className="font-mono text-[9px] text-ink-subtle">
-                    {idx === 0 ? 'Now' : idx % 3 === 0 ? f.label : ''}
+                  <span className="h-3 whitespace-nowrap font-mono text-[9px] leading-none text-ink-subtle">
+                    {showLabel ? f.label : ''}
                   </span>
                 </div>
               );
