@@ -40,6 +40,16 @@
     "ruleOfThumb": "Never multiply a list containing mutable elements (lists, dicts, sets). Always use a list comprehension for 2D/3D DP tables and adjacency lists."
   },
   {
+    "id": "string-concatenation",
+    "title": "String += in Loops Copies O(k)",
+    "severity": "high",
+    "category": "Complexity Trap",
+    "summary": "Python strings are immutable. Repeatedly doing ans += ch inside a loop can reallocate and copy the entire growing buffer each time, risking O(n²) behavior (and always O(n²) across non-refcount-1 references).",
+    "trap": "ans = \"\"\nfor ch in chars:\n    ans += ch  # Fragile: strings are immutable—can degrade to O(n²)!",
+    "fix": "parts: list[str] = []\nfor ch in chars:\n    parts.append(ch)  # Amortized O(1)\nans = \"\".join(parts)  # Single O(n) allocation",
+    "ruleOfThumb": "Accumulate characters or tokens in a list and join once with \"\".join(parts) at the end."
+  },
+  {
     "id": "slicing-memory",
     "title": "Slicing Copies Memory (O(k))",
     "severity": "high",

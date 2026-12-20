@@ -37,7 +37,7 @@ export function PythonGotchasCard({ gotchas, featuredIds = [], compact = false }
               Python DSA Gotchas
             </h2>
             <p className="text-xs text-ink-muted">
-              The 6 silent traps that turn optimal Python 3 solutions into TLE, WA, or RecursionError.
+              The {gotchas.length} silent traps that turn optimal Python 3 solutions into TLE, WA, or RecursionError.
             </p>
           </div>
         </div>

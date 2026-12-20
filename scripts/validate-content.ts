@@ -140,7 +140,7 @@ function main() {
 
   // Validate canonical Python gotchas
   const gotchasRaw = readJson(path.join(CONTENT_DIR, 'gotchas', 'python.json'));
-  const gotchasResult = z.array(GotchaSchema).min(6).safeParse(gotchasRaw);
+  const gotchasResult = z.array(GotchaSchema).min(7).safeParse(gotchasRaw);
   if (!gotchasResult.success) {
     errors.push(`gotchas/python.json invalid: ${gotchasResult.error.message}`);
     fail(errors);
@@ -151,6 +151,7 @@ function main() {
     'min-only-heapq',
     'floor-division-negative',
     'shallow-copy-2d-grid',
+    'string-concatenation',
     'slicing-memory',
     'recursion-limit',
   ];

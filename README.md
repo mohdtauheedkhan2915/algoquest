@@ -4,8 +4,8 @@ A **$0/month, free, static, local-first** gamified DSA mastery web app that take
 
 - **No auth, no backend/DB, no monetization, no in-browser code judge.**
 - **Strictly free external problem links:** AtCoder ABC, HackerRank, and CSES for Stage 0 warmups; free LeetCode and CSES for Stages 1–2. Zero Premium links (enforced by CI validator).
-- **Python 3–first instruction:** 1-page interactive visual mental models, a dedicated **Python DSA Gotchas** card covering all 6 canonical traps, spoiler-safe 3-step hint ladders (`Observation → Pattern/Data Structure → Target Time/Space`), 1-sentence `whyThisProblem` notes, and spoiler-locked canonical solutions under `solutions/python/`.
-- **Multi-language ready:** Adding C++ later only requires adding files under `content/levels/<slug>/solutions/cpp/*.cpp` and flipping `"status": "active"` in `content/manifest.json`.
+- **Python 3–first instruction:** 1-page interactive visual mental models, a dedicated **Python DSA Gotchas** card covering all 7 canonical traps (`deque` vs `list.pop(0)`, min-only `heapq`, `[[0]*m]*n` shared rows, negative `//`, string `+=` concatenation, slicing copies, recursion limit), spoiler-safe 3-step hint ladders (`Observation → Pattern/Data Structure → Target Time/Space`), 1-sentence `whyThisProblem` notes, and spoiler-locked canonical solutions under `solutions/python/`.
+- **Multi-language ready:** Adding one optional second language later (**C++20** for light-CP/systems, **Java** for enterprise/campus placements, or **JS/TS** for web) only requires dropping files under `content/levels/<slug>/solutions/<lang>/` and registering it as `"status": "active"` in `content/manifest.json`—zero refactoring.
 - **4-state mastery + SM-2 lite spaced repetition:**
   - `Solved Alone` → ~14–21d review (full mastery credit)
   - `Solved w/ Hint` → ~5d review (assisted credit)
@@ -49,11 +49,21 @@ src/                       # React + Vite + TypeScript + Tailwind CSS UI
 npm install
 npm run dev              # Local Vite server
 npm run validate         # Schema, DAG acyclicity, free URL & solution file checks
+npm run check:links      # Live HTTP check across all external problem URLs (warns on WAF 403/429)
 npm run test:solutions   # Direct Python verification (also runs with: pytest scripts/test-solutions.py -v)
 npm run typecheck        # Strict TypeScript check
 npm run build            # Static production bundle -> dist/
-npm run check            # Runs all four checks end-to-end
+npm run check            # Runs validate + test:solutions + typecheck + build
 ```
+
+## Beginner Usability Test Protocol (Before Expanding to ~12 Remaining Levels)
+
+Test the 3-level vertical slice with 2–3 real beginners (observe silently before helping):
+1. **First 60 seconds:** Do they immediately understand what to click on *Today's Quest* without instructions?
+2. **External link + rating loop:** Can they open a free problem, reveal Hints 1 → 2 → 3 in order, unlock the Python solution only after trying, and pick the honest mastery rating (`Alone` / `w/ Hint` / `Editorial` / `Revisit`)?
+3. **Boss Fight clarity:** Do they understand why pattern tags are hidden on the end-of-level Boss Fight and how clearing it unlocks downstream levels in *Skill Tree*?
+4. **Gotchas & diagrams:** Which of the 7 Python Gotchas or 3 visual diagrams actually clicked vs felt dense?
+5. **Backup trust:** Can they export and re-import their JSON snapshot on *Progress & Backup*?
 
 ## Adding New Content
 

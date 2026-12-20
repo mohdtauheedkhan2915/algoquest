@@ -10,7 +10,7 @@ import {
   Swords,
   Target,
 } from 'lucide-react';
-import { authoredStats, manifest } from '../../lib/content';
+import { authoredStats, canonicalPythonGotchas, manifest } from '../../lib/content';
 import { buildDailyQuest } from '../../lib/quest';
 import { daysBetween, RATING_META, toLocalDateKey } from '../../lib/sm2';
 import type { LoadedProblem } from '../../types/content';
@@ -281,7 +281,7 @@ export function TodaysQuest({
               <code>{quest.dailyGotcha.fix}</code>
             </pre>
             <p className="mt-2.5 text-[11px] text-ink-subtle">
-              See all 6 Python gotchas side-by-side inside any Level Guide.
+              See all {canonicalPythonGotchas.length} Python gotchas side-by-side inside any Level Guide.
             </p>
           </section>
         </div>

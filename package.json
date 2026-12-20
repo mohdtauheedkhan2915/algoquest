@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-content.ts",
+    "check:links": "tsx scripts/check-links.ts",
     "test:solutions": "python3 scripts/test-solutions.py",
     "check": "npm run validate && npm run test:solutions && npm run typecheck && npm run build"
   },
