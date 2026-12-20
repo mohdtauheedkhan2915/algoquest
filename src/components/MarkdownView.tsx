@@ -23,7 +23,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[0.85em] text-emerald-600 dark:text-emerald-400"
+          className="rounded border border-line bg-surface-muted px-1.5 py-0.5 font-mono text-[0.85em] text-ink"
         >
           {tok.slice(1, -1)}
         </code>
@@ -157,16 +157,16 @@ export function MarkdownView({ content }: { content: string }) {
       blocks.push(
         <div
           key={`q-${i}`}
-          className={`my-4 flex gap-3 rounded-xl border p-4 text-sm leading-relaxed ${
+          className={`my-4 flex gap-3 rounded-lg border px-4 py-3 text-sm leading-relaxed text-ink-muted ${
             isWarn
-              ? 'border-amber-500/30 bg-amber-500/10 text-ink-muted'
-              : 'border-indigo-500/30 bg-indigo-500/10 text-ink-muted'
+              ? 'border-amber-700/25 bg-amber-50/70 dark:border-amber-500/30 dark:bg-amber-950/25'
+              : 'border-line bg-surface-elevated'
           }`}
         >
           {isWarn ? (
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           ) : (
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink-subtle" />
           )}
           <div className="space-y-1">
             {body.map((b, idx) => (

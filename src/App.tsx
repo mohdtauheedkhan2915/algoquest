@@ -7,7 +7,7 @@ import { SkillTree } from './components/screens/SkillTree';
 import { TodaysQuest } from './components/screens/TodaysQuest';
 import { allProblems, levelBySlug, problemById } from './lib/content';
 import { computeSm2Lite, computeXpGain, isDueForReview, RATING_META, toLocalDateKey } from './lib/sm2';
-import { computeStreak, createDefaultState, loadState, saveState } from './lib/storage';
+import { createDefaultState, loadState, saveState } from './lib/storage';
 import type { LoadedProblem } from './types/content';
 import type { MasteryRating, PathMode, ProgressStateV1, ScreenId } from './types/progress';
 
@@ -17,7 +17,6 @@ export function App() {
   const [focusedProblemId, setFocusedProblemId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Sync localStorage & HTML dark class
   useEffect(() => {
     saveState(state);
   }, [state]);
@@ -31,7 +30,6 @@ export function App() {
     }
   }, [state.preferences.theme]);
 
-  // Quick numeric keyboard shortcuts (1-4 switch screens)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -51,11 +49,10 @@ export function App() {
     setToast(msg);
     window.setTimeout(() => {
       setToast((prev) => (prev === msg ? null : prev));
-    }, 2800);
+    }, 2400);
   };
 
   const todayKey = toLocalDateKey();
-  const streak = useMemo(() => computeStreak(state.activityByDate, todayKey), [state.activityByDate, todayKey]);
   const dueCount = useMemo(
     () => Object.values(state.problems).filter((p) => isDueForReview(p, todayKey)).length,
     [state.problems, todayKey]
@@ -131,11 +128,11 @@ export function App() {
         RATING_META[rating].clearsBossGate &&
         !(existing && RATING_META[existing.rating].clearsBossGate);
 
-      if (bossClearedNow) {
-        showToast(`Boss Fight cleared! +${xpGain} XP · Next level unlocked in Skill Tree.`);
-      } else {
-        showToast(`${RATING_META[rating].label} · Next review in ${sm2.intervalDays}d (+${xpGain} XP)`);
-      }
+      showToast(
+        bossClearedNow
+          ? `Boss Fight cleared · Next level unlocked`
+          : `Saved · Next review in ${sm2.intervalDays}d`
+      );
 
       return {
         ...prev,
@@ -167,6 +164,7 @@ export function App() {
       preferences: {
         ...prev.preferences,
         theme: prev.preferences.theme === 'dark' ? 'light' : 'dark',
+        themeExplicit: true,
       },
     }));
   };
@@ -180,21 +178,17 @@ export function App() {
         onChangePathMode={handleChangePathMode}
         theme={state.preferences.theme}
         onToggleTheme={handleToggleTheme}
-        xp={state.xp}
-        streak={streak}
         dueCount={dueCount}
         masteredCount={masteredCount}
         totalOnPath={pathProblems.length}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">
+      <main className="w-full flex-1 px-5 pb-24 pt-8 sm:px-8 lg:px-12 lg:pb-16 lg:pt-12">
         {activeScreen === 'quest' && (
           <TodaysQuest
             progressMap={state.problems}
             pathMode={state.preferences.pathMode}
             mentorOverride={state.preferences.mentorOverride}
-            xp={state.xp}
-            streak={streak}
             onOpenProblem={handleOpenProblem}
             onOpenLevelGuide={handleOpenLevelGuide}
             onOpenSkillTree={() => setActiveScreen('tree')}
@@ -271,7 +265,7 @@ export function App() {
       />
 
       {toast && (
-        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] max-w-[92vw] -translate-x-1/2 rounded-xl border border-emerald-500/45 bg-surface-elevated px-4 py-2.5 text-center text-xs font-semibold text-emerald-400 shadow-2xl">
+        <div className="pointer-events-none fixed left-1/2 top-4 z-[60] max-w-[92vw] -translate-x-1/2 rounded-lg border border-line-strong bg-ink px-3.5 py-2 text-center text-xs font-medium text-canvas shadow-lg">
           {toast}
         </div>
       )}

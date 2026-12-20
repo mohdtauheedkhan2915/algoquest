@@ -32,8 +32,10 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     clearsBossGate: true,
     baseXp: 40,
     bossBonusXp: 35,
-    toneClass: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20',
-    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+    toneClass:
+      'border-emerald-700/25 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 dark:border-emerald-500/35 dark:bg-emerald-950/40 dark:text-emerald-200 dark:hover:bg-emerald-950/70',
+    badgeClass:
+      'border-emerald-700/20 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300',
   },
   solved_hint: {
     id: 'solved_hint',
@@ -45,8 +47,10 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     clearsBossGate: true,
     baseXp: 25,
     bossBonusXp: 20,
-    toneClass: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20',
-    badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+    toneClass:
+      'border-amber-700/25 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-950/70',
+    badgeClass:
+      'border-amber-700/20 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300',
   },
   read_editorial: {
     id: 'read_editorial',
@@ -58,8 +62,10 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     clearsBossGate: false,
     baseXp: 10,
     bossBonusXp: 0,
-    toneClass: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20',
-    badgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+    toneClass:
+      'border-line-strong bg-surface-elevated text-ink hover:bg-surface-muted dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800',
+    badgeClass:
+      'border-line bg-surface-muted text-ink-muted dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300',
   },
   revisit_later: {
     id: 'revisit_later',
@@ -71,8 +77,10 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     clearsBossGate: false,
     baseXp: 0,
     bossBonusXp: 0,
-    toneClass: 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20',
-    badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
+    toneClass:
+      'border-rose-700/25 bg-rose-50 text-rose-900 hover:bg-rose-100 dark:border-rose-500/35 dark:bg-rose-950/40 dark:text-rose-200 dark:hover:bg-rose-950/70',
+    badgeClass:
+      'border-rose-700/20 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300',
   },
 };
 

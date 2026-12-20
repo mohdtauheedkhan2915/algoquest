@@ -23,7 +23,8 @@ export function createDefaultState(): ProgressStateV1 {
       pathMode: 'core',
       selectedLanguage: manifest.defaultLanguage,
       mentorOverride: false,
-      theme: 'dark',
+      theme: 'light',
+      themeExplicit: false,
       activeLevelSlug: defaultLevel,
       bonusVaultExpanded: false,
     },
@@ -101,6 +102,7 @@ export function validateAndMigrateState(raw: unknown): { ok: true; state: Progre
       ? prefsIn.activeLevelSlug
       : defaults.preferences.activeLevelSlug;
 
+  const themeExplicit = Boolean(prefsIn.themeExplicit);
   const preferences: UserPreferences = {
     pathMode: prefsIn.pathMode === 'full' ? 'full' : 'core',
     selectedLanguage:
@@ -109,7 +111,9 @@ export function validateAndMigrateState(raw: unknown): { ok: true; state: Progre
         ? prefsIn.selectedLanguage
         : manifest.defaultLanguage,
     mentorOverride: Boolean(prefsIn.mentorOverride),
-    theme: prefsIn.theme === 'light' ? 'light' : 'dark',
+    // Default visitors (including pre-redesign auto-dark sessions) to pure white unless toggled explicitly.
+    theme: themeExplicit && prefsIn.theme === 'dark' ? 'dark' : 'light',
+    themeExplicit,
     activeLevelSlug: activeSlug,
     bonusVaultExpanded: Boolean(prefsIn.bonusVaultExpanded),
   };

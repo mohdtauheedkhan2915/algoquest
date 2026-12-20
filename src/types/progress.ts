@@ -32,6 +32,8 @@ export interface UserPreferences {
   selectedLanguage: string;
   mentorOverride: boolean;
   theme: 'dark' | 'light';
+  /** Tracks whether the user explicitly toggled theme (defaults to crisp white). */
+  themeExplicit?: boolean;
   activeLevelSlug: string;
   bonusVaultExpanded: boolean;
 }
