@@ -11,7 +11,7 @@
     {
       "slug": "intervals-greedy",
       "title": "Intervals & Greedy Invariants",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 11,
       "targetCore": 6,
       "prerequisites": ["heaps-priority-queues", "graphs-core"],
@@ -20,7 +20,7 @@
     {
       "slug": "tries-bits-math",
       "title": "Tries, Bits & Basic Math",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 11,
       "targetCore": 6,
       "prerequisites": ["dynamic-programming", "hashing-prefix-sums"],
@@ -29,7 +29,7 @@
     {
       "slug": "boss-gauntlet",
       "title": "Untagged 45-Min Boss Gauntlet",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 13,
       "targetCore": 5,
       "prerequisites": ["intervals-greedy", "tries-bits-math"],

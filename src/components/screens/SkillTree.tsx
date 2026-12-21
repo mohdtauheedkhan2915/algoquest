@@ -1,12 +1,16 @@
-import { useState } from 'react';
-import { ChevronDown, ChevronRight, ExternalLink, Lock } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ChevronDown, ChevronRight, ExternalLink, Lock, Search, X } from 'lucide-react';
 import { levelBySlug, stages, stubBySlug } from '../../lib/content';
 import { findFrontierLevelSlug, getLevelProgressRatio, getLevelStatus } from '../../lib/dag';
 import { RATING_META } from '../../lib/sm2';
 import { getDifficultyBadgeClass, getPlatformDotClass, getPlatformTextClass } from '../../lib/styles';
 import type { LoadedProblem } from '../../types/content';
-import type { PathMode, ProblemProgress } from '../../types/progress';
+import type { MasteryRating, PathMode, ProblemProgress } from '../../types/progress';
 import { ProgressStrip } from '../ProgressStrip';
+
+type DifficultyFilter = 'all' | 'Easy' | 'Medium' | 'Hard';
+type PlatformFilter = 'all' | 'LeetCode' | 'CSES' | 'AtCoder' | 'HackerRank';
+type StatusFilter = 'all' | 'unsolved' | MasteryRating;
 
 interface SkillTreeProps {
   progressMap: Record<string, ProblemProgress>;
@@ -33,6 +37,78 @@ export function SkillTree({
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(
     () => new Set([findFrontierLevelSlug(progressMap, mentorOverride)])
   );
+  const [searchQuery, setSearchQuery] = useState('');
+  const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
+  const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+
+  const isFiltering =
+    searchQuery.trim() !== '' ||
+    difficultyFilter !== 'all' ||
+    platformFilter !== 'all' ||
+    statusFilter !== 'all';
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchesProblem = useMemo(() => {
+    return (prob: LoadedProblem): boolean => {
+      if (difficultyFilter !== 'all') {
+        if (difficultyFilter === 'Easy') {
+          if (prob.difficulty !== 'Easy' && prob.difficulty !== 'Warmup') return false;
+        } else if (prob.difficulty !== difficultyFilter) {
+          return false;
+        }
+      }
+      if (platformFilter !== 'all' && prob.platform !== platformFilter) return false;
+      const prog = progressMap[prob.id];
+      if (statusFilter === 'unsolved' && prog) return false;
+      if (
+        statusFilter !== 'all' &&
+        statusFilter !== 'unsolved' &&
+        prog?.rating !== statusFilter
+      ) {
+        return false;
+      }
+      if (normalizedQuery) {
+        const hideText =
+          prob.isBoss && !(prog && RATING_META[prog.rating].grantsMasteryCredit);
+        const hay = [
+          prob.title,
+          prob.platform,
+          prob.levelTitle,
+          hideText ? '' : prob.whyThisProblem,
+          hideText ? '' : prob.patterns.join(' '),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(normalizedQuery)) return false;
+      }
+      return true;
+    };
+  }, [difficultyFilter, platformFilter, statusFilter, normalizedQuery, progressMap]);
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setDifficultyFilter('all');
+    setPlatformFilter('all');
+    setStatusFilter('all');
+  };
+
+  const matchingCount = useMemo(() => {
+    if (!isFiltering) return -1;
+    let count = 0;
+    for (const stage of stages) {
+      if (stage.isBonusVault && !bonusVaultExpanded) continue;
+      for (const lvl of stage.levels) {
+        const loaded = levelBySlug.get(lvl.slug);
+        if (!loaded) continue;
+        count += loaded.problems
+          .filter((p) => (pathMode === 'core' ? p.path === 'core' || p.isBoss : true))
+          .filter(matchesProblem).length;
+      }
+    }
+    return count;
+  }, [isFiltering, bonusVaultExpanded, pathMode, matchesProblem]);
 
   const toggleExpanded = (slug: string) => {
     setExpandedSlugs((prev) => {
@@ -44,7 +120,7 @@ export function SkillTree({
   };
 
   return (
-    <div className="animate-fade-up mx-auto max-w-5xl space-y-7">
+    <div className="animate-fade-up mx-auto max-w-5xl space-y-6">
       {/* Header */}
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="space-y-1">
@@ -52,7 +128,7 @@ export function SkillTree({
             DSA Sheet & Skill Tree
           </h1>
           <p className="text-sm text-ink-muted">
-            Topic-wise free problems gated by untagged end-of-level Boss Fights.
+            All topics open by default — jump straight to whatever you need today.
           </p>
         </div>
 
@@ -61,12 +137,78 @@ export function SkillTree({
           onClick={onToggleMentorOverride}
           className="self-start rounded-lg border border-line bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink-muted transition hover:border-line-strong hover:text-ink sm:self-auto"
         >
-          {mentorOverride ? 'Re-enable unlock gates' : 'Preview locked levels'}
+          {mentorOverride ? 'Turn on Boss Fight gates' : 'Unlock all topics'}
         </button>
       </header>
 
       {/* Overall + E/M/H Progress Strip */}
       <ProgressStrip progressMap={progressMap} pathMode={pathMode} />
+
+      {/* Minimal Search & Filter Bar */}
+      <div className="flex flex-col gap-2.5 rounded-xl border border-line bg-surface-elevated p-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative min-w-[200px] flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-subtle" />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search problem, topic, or pattern..."
+            aria-label="Search problems"
+            className="w-full rounded-lg border border-line bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-ink-subtle focus:border-brand focus:outline-none"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label="Filter by difficulty"
+            value={difficultyFilter}
+            onChange={(e) => setDifficultyFilter(e.target.value as DifficultyFilter)}
+            className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+          >
+            <option value="all">All difficulties</option>
+            <option value="Easy">Easy / Warmup</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+
+          <select
+            aria-label="Filter by platform"
+            value={platformFilter}
+            onChange={(e) => setPlatformFilter(e.target.value as PlatformFilter)}
+            className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+          >
+            <option value="all">All platforms</option>
+            <option value="LeetCode">LeetCode</option>
+            <option value="CSES">CSES</option>
+            <option value="AtCoder">AtCoder</option>
+            <option value="HackerRank">HackerRank</option>
+          </select>
+
+          <select
+            aria-label="Filter by mastery status"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
+            className="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-brand focus:outline-none"
+          >
+            <option value="all">All statuses</option>
+            <option value="unsolved">Unattempted</option>
+            <option value="solved_alone">Solved Alone</option>
+            <option value="solved_hint">Solved w/ Hint</option>
+            <option value="read_editorial">Read Editorial</option>
+            <option value="revisit_later">Revisit Later</option>
+          </select>
+
+          {isFiltering && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-brand hover:underline"
+            >
+              <X className="h-3 w-3" /> Clear
+            </button>
+          )}
+        </div>
+      </div>
 
       {/* Color legend for quick visual scanning */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-muted">
@@ -85,10 +227,37 @@ export function SkillTree({
       </div>
 
       {/* Stages */}
+      {isFiltering && matchingCount === 0 ? (
+        <div className="space-y-3 rounded-xl border border-line bg-surface-elevated px-6 py-10 text-center">
+          <p className="text-sm font-medium text-ink">No problems match your filters.</p>
+          <p className="text-xs text-ink-muted">
+            Try clearing the search query or switching difficulty, platform, or status back to all.
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="rounded-lg bg-brand px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-hover dark:text-black"
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : null}
+
       <div className="space-y-8">
         {stages.map((stage) => {
           const isVault = stage.isBonusVault;
           const isCollapsed = isVault && !bonusVaultExpanded;
+          const stageHasVisibleLevels =
+            !isFiltering ||
+            isCollapsed ||
+            stage.levels.some((lvl) => {
+              const loaded = levelBySlug.get(lvl.slug);
+              if (!loaded) return false;
+              return loaded.problems
+                .filter((p) => (pathMode === 'core' ? p.path === 'core' || p.isBoss : true))
+                .some(matchesProblem);
+            });
+          if (isFiltering && !stageHasVisibleLevels) return null;
 
           const stageLabelColor =
             stage.order === 0
@@ -145,14 +314,17 @@ export function SkillTree({
                         ? Math.round((ratio.solved / ratio.total) * 100)
                         : 0;
                     const loadedLevel = levelBySlug.get(lvl.slug);
-                    const isOpen = info.isPublished && expandedSlugs.has(lvl.slug);
                     const interactive = info.isPublished && info.status !== 'locked';
 
                     const topicProblems = loadedLevel
-                      ? loadedLevel.problems.filter((p) =>
-                          pathMode === 'core' ? p.path === 'core' || p.isBoss : true
-                        )
+                      ? loadedLevel.problems
+                          .filter((p) => (pathMode === 'core' ? p.path === 'core' || p.isBoss : true))
+                          .filter(matchesProblem)
                       : [];
+                    if (isFiltering && (!info.isPublished || topicProblems.length === 0)) {
+                      return null;
+                    }
+                    const isOpen = info.isPublished && (isFiltering || expandedSlugs.has(lvl.slug));
 
                     return (
                       <div
@@ -311,7 +483,9 @@ export function SkillTree({
                                     </p>
                                     <p className="text-xs text-ink-subtle">
                                       {maskBoss
-                                        ? 'Tags hidden until solved — unlocks downstream levels.'
+                                        ? prob.id === loadedLevel.bossProblemId
+                                          ? 'Tags hidden until solved — unlocks downstream levels.'
+                                          : 'Tags hidden until solved — 45-min mixed practice.'
                                         : prob.whyThisProblem}
                                     </p>
                                     <div className="flex items-center justify-between pt-1">
@@ -400,7 +574,9 @@ export function SkillTree({
                                           </button>
                                           <p className="mt-0.5 line-clamp-1 text-[11px] text-ink-subtle">
                                             {maskBoss
-                                              ? 'Tags hidden until solved — unlocks downstream levels.'
+                                              ? prob.id === loadedLevel.bossProblemId
+                                                ? 'Tags hidden until solved — unlocks downstream levels.'
+                                                : 'Tags hidden until solved — 45-min mixed practice.'
                                               : prob.whyThisProblem}
                                           </p>
                                         </td>

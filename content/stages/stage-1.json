@@ -47,7 +47,7 @@
     {
       "slug": "linked-lists",
       "title": "Linked Lists",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 7,
       "targetCore": 4,
       "prerequisites": ["two-pointers-sliding-window"],
@@ -56,7 +56,7 @@
     {
       "slug": "recursion-backtracking",
       "title": "Recursion & Backtracking",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 7,
       "targetCore": 4,
       "prerequisites": ["stacks-queues", "binary-search"],
@@ -65,7 +65,7 @@
     {
       "slug": "trees-bst",
       "title": "Trees & BST",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 8,
       "targetCore": 5,
       "prerequisites": ["recursion-backtracking"],
@@ -74,7 +74,7 @@
     {
       "slug": "heaps-priority-queues",
       "title": "Heaps & Priority Queues",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 7,
       "targetCore": 4,
       "prerequisites": ["trees-bst"],
@@ -83,7 +83,7 @@
     {
       "slug": "graphs-core",
       "title": "Graphs (BFS, DFS, Topo, Dijkstra, DSU)",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 10,
       "targetCore": 6,
       "prerequisites": ["trees-bst", "heaps-priority-queues"],
@@ -92,7 +92,7 @@
     {
       "slug": "dynamic-programming",
       "title": "DP (1D, 2D, Knapsack, LIS)",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 8,
       "targetCore": 5,
       "prerequisites": ["recursion-backtracking", "binary-search"],

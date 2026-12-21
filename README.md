@@ -11,16 +11,18 @@ A **$0/month, free, static, local-first** gamified DSA mastery web app that take
   - `Solved w/ Hint` → ~5d review (assisted credit)
   - `Read Editorial` → ~2d review (**no mastery credit yet**)
   - `Revisit Later` → ~1d review (re-queued)
-- **DAG unlock gates tied to untagged Boss Fights** (with optional countdown timer and a Mentor Override toggle).
-- **5 focused screens:** Today's Quest, Skill Tree (with collapsed Stage 3 Optional Bonus Vault marked beyond SWE scope), Level Guide, Problem Focus Drawer, and Progress & Backup (versioned `localStorage` + 1-click JSON Export/Import).
+- **DAG unlock gates tied to untagged Boss Fights** (open by default so you can jump to any topic immediately, with a toggle to turn strict Boss Fight gating back on + optional countdown timer).
+- **Minimal daily controls:** Daily problem goal selector (`1 | 2 | 3`) in Today's Quest and a search/filter bar (search text, difficulty, platform, mastery status) on the DSA Sheet.
+- **5 focused screens:** Today's Quest, Skill Tree / DSA Sheet (with collapsed Stage 3 Optional Bonus Vault marked beyond SWE scope), Level Guide, Problem Focus Drawer, and Progress & Backup (versioned `localStorage` + 1-click JSON Export/Import).
 
-## Current Vertical Slice Status
+## Curriculum Status
 
-The full app shell, full 16-level + 4-bonus-vault DAG roadmap, schema validator, pytest harness, and GitHub Actions CI are live with **3 complete end-to-end vertical-slice levels** (27 verified free problems: 18 Core / 27 Full, 27 tested Python 3 solutions):
+All **16/16 main levels** are published and tested (**140 verified free problems**: **82 Core / 140 Full**, 140 Python 3 solutions verified by unit tests and live link/GraphQL free-tier checks):
 
-1. **Stage 0 · Hello World & Logic** (`hello-world-logic`) — 9 problems (6 Core / 9 Full, Boss: CSES *Missing Number*)
-2. **Stage 1 · Hashing & Prefix Sums** (`hashing-prefix-sums`) — 9 problems (6 Core / 9 Full, Boss: LeetCode 128 *Longest Consecutive Sequence*)
-3. **Stage 1 · Binary Search (incl. On Answer)** (`binary-search`) — 9 problems (6 Core / 9 Full, Boss: CSES *Array Division*)
+- **Stage 0 · Foundations (3 levels, 25 Full / 16 Core):** `hello-world-logic`, `arrays-strings-sim`, `builtins-constraints-bigo`
+- **Stage 1 · Core Patterns (10 levels, 80 Full / 49 Core):** `hashing-prefix-sums`, `two-pointers-sliding-window`, `binary-search`, `stacks-queues`, `linked-lists`, `recursion-backtracking`, `trees-bst`, `heaps-priority-queues`, `graphs-core`, `dynamic-programming`
+- **Stage 2 · Job-Ready Edge (3 levels, 35 Full / 17 Core):** `intervals-greedy`, `tries-bits-math`, `boss-gauntlet` (13 untagged 45-min mixed Boss Fights)
+- **Stage 3 · Optional Bonus Vault (collapsed, beyond standard SWE scope):** `range-queries`, `advanced-strings`, `advanced-dp`, `network-flows`
 
 ## Repository Architecture
 
@@ -29,8 +31,8 @@ Curriculum content is completely decoupled from application code:
 ```text
 content/
   manifest.json            # App metadata, language registry, URL allowlist, roadmap targets
-  gotchas/python.json      # 6 canonical Python DSA gotchas
-  stages/stage-{0..3}.json # 16 main levels (~82 Core / 140 Full) + Stage 3 Bonus Vault
+  gotchas/python.json      # 7 canonical Python DSA gotchas
+  stages/stage-{0..3}.json # 16 main levels (82 Core / 140 Full) + Stage 3 Bonus Vault
   levels/<slug>/
     level.json             # Metadata, DAG prerequisites, daily concept, Boss Fight config
     guide.md               # 1-page visual mental model (embeds :::diagram <id>)
@@ -53,7 +55,7 @@ npm run check:links      # Live HTTP check across all external problem URLs (war
 npm run test:solutions   # Direct Python verification (also runs with: pytest scripts/test-solutions.py -v)
 npm run typecheck        # Strict TypeScript check
 npm run build            # Static production bundle -> dist/
-npm run check            # Runs validate + test:solutions + typecheck + build
+npm run check            # Runs validate + test:unit + test:solutions + typecheck + build
 ```
 
 ## Beginner Usability Test Protocol (Before Expanding to ~12 Remaining Levels)

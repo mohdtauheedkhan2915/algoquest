@@ -13,6 +13,8 @@ interface TodaysQuestProps {
   progressMap: Record<string, ProblemProgress>;
   pathMode: PathMode;
   mentorOverride: boolean;
+  dailyGoal: 1 | 2 | 3;
+  onChangeDailyGoal: (goal: 1 | 2 | 3) => void;
   todayKey: string;
   onOpenProblem: (problem: LoadedProblem) => void;
   onOpenLevelGuide: (levelSlug: string) => void;
@@ -23,24 +25,48 @@ export function TodaysQuest({
   progressMap,
   pathMode,
   mentorOverride,
+  dailyGoal,
+  onChangeDailyGoal,
   todayKey,
   onOpenProblem,
   onOpenLevelGuide,
   onOpenSkillTree,
 }: TodaysQuestProps) {
   const [showGotcha, setShowGotcha] = useState(false);
-  const quest = buildDailyQuest(progressMap, pathMode, mentorOverride, todayKey);
+  const quest = buildDailyQuest(progressMap, pathMode, mentorOverride, todayKey, dailyGoal);
 
   return (
     <div className="animate-fade-up mx-auto max-w-4xl space-y-7">
-      <header className="space-y-1">
-        <p className="font-mono text-xs text-ink-subtle">{todayKey}</p>
-        <h1 className="text-2xl font-bold tracking-tight text-ink">
-          Today's Quest
-        </h1>
-        <p className="text-sm text-ink-muted">
-          Free-only curated DSA sheet with Python 3 mental models and spaced repetition.
-        </p>
+      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-1">
+          <p className="font-mono text-xs text-ink-subtle">{todayKey}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
+            Today's Quest
+          </h1>
+          <p className="text-sm text-ink-muted">
+            Free-only curated DSA sheet with Python 3 mental models and spaced repetition.
+          </p>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
+          <span className="text-xs text-ink-subtle">Daily goal</span>
+          <div className="inline-flex rounded-lg border border-line bg-surface-elevated p-0.5 text-xs">
+            {([1, 2, 3] as const).map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => onChangeDailyGoal(g)}
+                className={`rounded-md px-2.5 py-1 font-mono font-semibold transition ${
+                  dailyGoal === g
+                    ? 'bg-brand text-white dark:text-black'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+        </div>
       </header>
 
       <ProgressStrip progressMap={progressMap} pathMode={pathMode} />
@@ -66,11 +92,19 @@ export function TodaysQuest({
         {quest.newProblems.length === 0 ? (
           <div className="rounded-xl border border-teal-200 bg-teal-50/60 px-5 py-4 text-sm text-teal-900 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-200">
             {quest.allPublishedDone
-              ? 'All published vertical-slice problems have been attempted.'
+              ? 'All problems in this path have been attempted.'
               : 'Pass the active untagged Boss Fight in Skill Tree to unlock the next topic.'}
           </div>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div
+            className={`grid gap-3 ${
+              quest.newProblems.length === 1
+                ? 'md:grid-cols-1'
+                : quest.newProblems.length >= 3
+                  ? 'md:grid-cols-3'
+                  : 'md:grid-cols-2'
+            }`}
+          >
             {quest.newProblems.map((prob) => (
               <button
                 key={prob.id}

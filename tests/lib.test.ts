@@ -409,6 +409,8 @@ describe('Storage validation & migration', () => {
     assert.equal(res.ok, true);
     if (res.ok) {
       assert.equal(res.state.preferences.theme, 'light');
+      assert.equal(res.state.preferences.mentorOverride, true);
+      assert.equal(res.state.preferences.dailyGoal, 2);
       assert.equal(res.state.preferences.pathMode, 'full');
       assert.equal(res.state.preferences.activeLevelSlug, 'lvl-2');
       assert.equal(res.state.problems['p1-a']?.rating, 'solved_alone');

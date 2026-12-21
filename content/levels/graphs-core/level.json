@@ -1,0 +1,25 @@
+{
+  "slug": "graphs-core",
+  "stageId": "stage-1",
+  "order": 12,
+  "title": "Graphs (BFS, DFS, Topo, Dijkstra, DSU)",
+  "subtitle": "Grid & adjacency search, topological sort, shortest paths, and Union-Find.",
+  "status": "published",
+  "estimatedHours": 7,
+  "prerequisites": ["trees-bst", "heaps-priority-queues"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-127",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "deque-vs-list-pop0",
+    "min-only-heapq",
+    "recursion-limit",
+    "shallow-copy-2d-grid"
+  ],
+  "dailyConcept": {
+    "title": "Pick the Shortest-Path Tool by Edge Weights",
+    "summary": "Unweighted graph? Use `collections.deque` BFS (O(V+E)). Non-negative weighted edges? Use `heapq` Dijkstra (O((V+E) log V)). DAG ordering / cycle check? Use Kahn's indegree BFS!",
+    "snippet": "dist = [INF] * (n + 1)\ndist[src] = 0\npq = [(0, src)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]: continue  # Skip stale entry!\n    for v, w in adj[u]:\n        if d + w < dist[v]:\n            dist[v] = d + w\n            heapq.heappush(pq, (dist[v], v))"
+  },
+  "patterns": ["Grid BFS/DFS", "Graph BFS/DFS", "Topo Sort", "Dijkstra", "Union-Find"]
+}

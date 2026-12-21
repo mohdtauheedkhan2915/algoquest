@@ -1,0 +1,202 @@
+[
+  {
+    "id": "lc-70",
+    "order": 1,
+    "title": "70. Climbing Stairs",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/climbing-stairs/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["1D DP"],
+    "whyThisProblem": "Cleanest possible entry to recurrence definition (`dp[i] = dp[i-1] + dp[i-2]`) and O(1) space rolling variables.",
+    "hints": {
+      "observation": "To land on step `i`, your final jump came from either step `i - 1` or step `i - 2`.",
+      "pattern": "Fibonacci recurrence compressed to two scalars `(prev2, prev1)`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-70.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Always check if a 1D recurrence only looks back a constant number of steps."
+      }
+    }
+  },
+  {
+    "id": "lc-198",
+    "order": 2,
+    "title": "198. House Robber",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/house-robber/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["1D DP"],
+    "whyThisProblem": "Teaches the canonical take-or-skip transition: `max(skip = prev1, take = prev2 + val)`.",
+    "hints": {
+      "observation": "At house `i`, either skip it (keep best through `i-1`) or rob it (add to best through `i-2`).",
+      "pattern": "Rolling variables `prev2, prev1 = prev1, max(prev1, prev2 + x)`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-198.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Tuple assignment evaluates the right-hand side before updating either variable."
+      }
+    }
+  },
+  {
+    "id": "lc-322",
+    "order": 3,
+    "title": "322. Coin Change",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/coin-change/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Unbounded Knapsack", "1D DP"],
+    "whyThisProblem": "Exposes why greedy fails on arbitrary coins (`[1, 3, 4]`, target `6`) and locks in forward unbounded-knapsack DP.",
+    "hints": {
+      "observation": "Greedy picks `4+1+1` (3 coins) instead of `3+3` (2 coins)—you need optimal substructure over amounts `0..amount`.",
+      "pattern": "Initialize `dp = [amount + 1] * (amount + 1)` with `dp[0] = 0`; update `dp[a] = min(dp[a], 1 + dp[a - c])`.",
+      "complexity": "Target: O(amount · len(coins)) time, O(amount) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-322.py",
+        "time": "O(A * C)",
+        "space": "O(A)",
+        "note": "Using `amount + 1` as an integer sentinel avoids float `inf` checks."
+      }
+    }
+  },
+  {
+    "id": "lc-416",
+    "order": 4,
+    "title": "416. Partition Equal Subset Sum",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["0/1 Knapsack"],
+    "whyThisProblem": "Drills the backward capacity loop in 1D 0/1 Knapsack—each element may be picked at most once!",
+    "hints": {
+      "observation": "If `sum(nums)` is odd, equal partitioning is impossible; otherwise search for a subset summing to `total // 2`.",
+      "pattern": "Boolean `dp` of size `target + 1` with `dp[0] = True`; iterate `s` **backward** from `target` down to `num`.",
+      "complexity": "Target: O(n · target) time, O(target) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-416.py",
+        "time": "O(n * target)",
+        "space": "O(target)",
+        "note": "Looping backward guarantees `nums[i]` isn't reused inside the same round."
+      }
+    }
+  },
+  {
+    "id": "lc-62",
+    "order": 5,
+    "title": "62. Unique Paths",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/unique-paths/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["2D DP"],
+    "whyThisProblem": "Clean intro to 2D grid transitions and rolling-row space compression (`row[c] += row[c - 1]`).",
+    "hints": {
+      "observation": "Every cell is entered only from above or from the left.",
+      "pattern": "Compress the 2D table into a single `row = [1] * n` updated left-to-right `m - 1` times.",
+      "complexity": "Target: O(m · n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-62.py",
+        "time": "O(m * n)",
+        "space": "O(n)",
+        "note": "Bonus: equals binomial coefficient `math.comb(m + n - 2, m - 1)` in O(min(m, n))."
+      }
+    }
+  },
+  {
+    "id": "lc-1143",
+    "order": 6,
+    "title": "1143. Longest Common Subsequence",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-common-subsequence/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["2D DP"],
+    "whyThisProblem": "The foundational two-string 2D DP template—directly sets up Edit Distance and diff algorithms.",
+    "hints": {
+      "observation": "If `text1[i] == text2[j]`, both extend `dp[i-1][j-1] + 1`; otherwise take `max(dp[i-1][j], dp[i][j-1])`.",
+      "pattern": "Allocate `[[0] * (n + 1) for _ in range(m + 1)]` (never `[[0]*n]*m`!) so row 0 / col 0 act as clean base cases.",
+      "complexity": "Target: O(m · n) time, O(m · n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-1143.py",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "note": "Padded 0-border eliminates all `if i == 0 or j == 0` checks."
+      }
+    }
+  },
+  {
+    "id": "cses-1145",
+    "order": 7,
+    "title": "Increasing Subsequence",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1145",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["LIS"],
+    "whyThisProblem": "CSES scale (`N ≤ 2×10⁵`) forces upgrading O(N²) LIS DP to the elegant O(N log N) `bisect_left` patience-sorting algorithm.",
+    "hints": {
+      "observation": "To maximize future extensions of length `k`, always keep the *smallest possible* ending value `tails[k-1]`.",
+      "pattern": "For each `x`, find `idx = bisect_left(tails, x)`; replace `tails[idx] = x` or append if `idx == len(tails)`.",
+      "complexity": "Target: O(n log n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1145.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Use `bisect_left` for strictly increasing, `bisect_right` for non-decreasing."
+      }
+    }
+  },
+  {
+    "id": "lc-72",
+    "order": 8,
+    "title": "72. Edit Distance",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/edit-distance/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["2D DP"],
+    "whyThisProblem": "Classic 3-operation string DP (insert, delete, replace)—tests exact base cases and clean 2D table construction.",
+    "hints": {
+      "observation": "Matching characters cost 0 (`dp[i-1][j-1]`); mismatched chars take `1 + min(insert, delete, replace)`.",
+      "pattern": "Build `(m+1) × (n+1)` table with `dp[i][0] = i` and `dp[0][j] = j`, then fill row by row.",
+      "complexity": "Target: O(m · n) time, O(m · n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-72.py",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "note": "Don't forget initializing first row and column to lengths `0..n` and `0..m`."
+      }
+    }
+  }
+]

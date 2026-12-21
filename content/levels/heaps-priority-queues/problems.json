@@ -1,0 +1,177 @@
+[
+  {
+    "id": "lc-703",
+    "order": 1,
+    "title": "703. Kth Largest Element in a Stream",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Heap", "Top-K", "Design"],
+    "whyThisProblem": "Builds intuition for using a *min*-heap of size `k` so the kth largest value sits permanently at `heap[0]`.",
+    "hints": {
+      "observation": "Elements smaller than the top-K never become relevant again once larger ones arrive.",
+      "pattern": "Keep a min-heap capped at length `k` via `if len(h) > k: heappop(h)`.",
+      "complexity": "Target: O(log k) per `add`, O(k) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-703.py",
+        "time": "O(log k) / add",
+        "space": "O(k)",
+        "note": "`heap[0]` is always the smallest of the `k` largest elements seen so far."
+      }
+    }
+  },
+  {
+    "id": "lc-1046",
+    "order": 2,
+    "title": "1046. Last Stone Weight",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/last-stone-weight/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Heap"],
+    "whyThisProblem": "Directly drills Python's max-heap negation idiom (`[-s for s in stones]`) with `heapify`.",
+    "hints": {
+      "observation": "Each smash repeatedly extracts the two heaviest stones and pushes their difference if non-zero.",
+      "pattern": "Negate weights into a list, `heapq.heapify()`, and pop pairs while `len(h) > 1`.",
+      "complexity": "Target: O(n log n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-1046.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Negating on push and pop turns Python's min-heap into a clean max-heap."
+      }
+    }
+  },
+  {
+    "id": "lc-973",
+    "order": 3,
+    "title": "973. K Closest Points to Origin",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Heap", "Top-K"],
+    "whyThisProblem": "Combines squared-distance optimization (skip `sqrt`!) with a negated size-K max-heap to evict farthest points.",
+    "hints": {
+      "observation": "Comparing `x² + y²` preserves exact Euclidean distance ordering without floating-point `sqrt`.",
+      "pattern": "Maintain a size-K max-heap storing `(-(x*x + y*y), x, y)` and pop whenever `len(h) > k`.",
+      "complexity": "Target: O(n log k) time, O(k) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-973.py",
+        "time": "O(n log k)",
+        "space": "O(k)",
+        "note": "Exact integer squared distance avoids float math completely."
+      }
+    }
+  },
+  {
+    "id": "lc-215",
+    "order": 4,
+    "title": "215. Kth Largest Element in an Array",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Heap", "Top-K"],
+    "whyThisProblem": "Classic interview staple showcasing predictable O(N log K) worst-case heap selection (vs Quickselect worst-case O(N²)).",
+    "hints": {
+      "observation": "Keeping the `k` largest elements in a min-heap avoids sorting all `n` values when `k << n`.",
+      "pattern": "Heapify `nums[:k]` and use `heapq.heappushpop(h, x)` for each remaining element exceeding `h[0]`.",
+      "complexity": "Target: O(n log k) time, O(k) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-215.py",
+        "time": "O(n log k)",
+        "space": "O(k)",
+        "note": "`heapq.heappushpop` does push + pop in one faster C call."
+      }
+    }
+  },
+  {
+    "id": "lc-621",
+    "order": 5,
+    "title": "621. Task Scheduler",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/task-scheduler/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Heap"],
+    "whyThisProblem": "Pairs a max-heap of remaining frequencies with a `deque` cooldown queue—nailing both Python gotchas in one problem!",
+    "hints": {
+      "observation": "Always execute the available task with the highest remaining frequency to minimize trailing idle slots.",
+      "pattern": "Store `(-count)` in a max-heap and `(ready_time, rem_count)` in a `deque` for cooling tasks.",
+      "complexity": "Target: O(T) time (26 task types → O(1) log factor), O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-621.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Always use `deque.popleft()` when releasing cooled tasks."
+      }
+    }
+  },
+  {
+    "id": "lc-23",
+    "order": 6,
+    "title": "23. Merge k Sorted Lists",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["K-Way Merge", "Heap"],
+    "whyThisProblem": "The signature K-way merge Hard (mirrors external merge sort in data systems) and tests Python tuple tie-breakers!",
+    "hints": {
+      "observation": "The global next smallest node must be one of the `k` current list heads.",
+      "pattern": "Push `(node.val, i, node)` for each non-empty head; pop min, attach to dummy tail, and push `node.next`.",
+      "complexity": "Target: O(N log k) time, O(k) heap space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-23.py",
+        "time": "O(N log k)",
+        "space": "O(k)",
+        "note": "The `i` tie-breaker stops Python from comparing `ListNode < ListNode` on equal values."
+      }
+    }
+  },
+  {
+    "id": "lc-295",
+    "order": 7,
+    "title": "295. Find Median from Data Stream",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Two Heaps", "Design"],
+    "whyThisProblem": "The classic two-heap balancing Hard: keeps lower half (max-heap) and upper half (min-heap) within size 1 for O(1) median.",
+    "hints": {
+      "observation": "Partition all seen numbers into two halves where every element in `low` ≤ every element in `high`.",
+      "pattern": "Maintain `low` (negated max-heap) and `high` (min-heap); keep `len(low) == len(high)` or `len(low) == len(high) + 1`.",
+      "complexity": "Target: O(log n) `addNum`, O(1) `findMedian`, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-295.py",
+        "time": "O(log n) / add",
+        "space": "O(n)",
+        "note": "Pushing through `heappushpop` keeps both the ordering invariant and size balance effortless."
+      }
+    }
+  }
+]

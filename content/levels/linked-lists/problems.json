@@ -1,0 +1,177 @@
+[
+  {
+    "id": "lc-206",
+    "order": 1,
+    "title": "206. Reverse Linked List",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Linked List"],
+    "whyThisProblem": "Muscle memory for the 3-pointer iterative reversal used inside Reorder List, Palindrome List, and Reverse K-Group.",
+    "hints": {
+      "observation": "Before flipping `cur.next` backward to `prev`, save `nxt = cur.next` so you don't lose the rest of the chain.",
+      "pattern": "Iterative loop `while cur:` advancing `(prev, cur) = (cur, nxt)`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-206.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Iterative reversal never hits Python's recursion limit on long lists."
+      }
+    }
+  },
+  {
+    "id": "lc-21",
+    "order": 2,
+    "title": "21. Merge Two Sorted Lists",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Linked List", "Dummy Head"],
+    "whyThisProblem": "Introduces the dummy sentinel node trick that deletes every empty-head edge case in one line.",
+    "hints": {
+      "observation": "Repeatedly attach the smaller of the two front nodes to a tail pointer.",
+      "pattern": "Create `dummy = tail = ListNode(0)`, zip while both lists remain, then attach whichever list is non-empty.",
+      "complexity": "Target: O(n + m) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-21.py",
+        "time": "O(n + m)",
+        "space": "O(1)",
+        "note": "Return `dummy.next`—works cleanly even if either or both inputs are empty."
+      }
+    }
+  },
+  {
+    "id": "lc-141",
+    "order": 3,
+    "title": "141. Linked List Cycle",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/linked-list-cycle/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Fast/Slow Pointers"],
+    "whyThisProblem": "Teaches Floyd's Tortoise and Hare algorithm to detect cycles in O(1) space instead of an O(N) visited set.",
+    "hints": {
+      "observation": "Inside any cycle, a pointer moving 2 steps closes the gap to a pointer moving 1 step by 1 node per iteration.",
+      "pattern": "Check `while fast and fast.next:`; move `slow` by 1, `fast` by 2, and return True if `slow is fast`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-141.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Compare identity (`is`), not values (`.val`), in case duplicate values exist."
+      }
+    }
+  },
+  {
+    "id": "lc-19",
+    "order": 4,
+    "title": "19. Remove Nth Node From End of List",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Dummy Head", "Fast/Slow Pointers"],
+    "whyThisProblem": "Combines a fixed `n`-node lead gap with a dummy sentinel so deleting the head node works effortlessly.",
+    "hints": {
+      "observation": "If `fast` starts `n` steps ahead of `slow` (both starting at `dummy`), when `fast` reaches the tail, `slow` sits right before the node to delete.",
+      "pattern": "Advance `fast` `n` times, step both until `not fast.next`, then unlink `slow.next = slow.next.next`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-19.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Single pass handles deleting the first, middle, or last node identically."
+      }
+    }
+  },
+  {
+    "id": "lc-143",
+    "order": 5,
+    "title": "143. Reorder List",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/reorder-list/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Linked List", "Fast/Slow Pointers"],
+    "whyThisProblem": "Chains three core primitives together cleanly: find midpoint, split & reverse second half, interleave.",
+    "hints": {
+      "observation": "The target order zips the first half forward with the second half reversed.",
+      "pattern": "Find middle via slow/fast, cut `slow.next = None`, reverse the second half, and alternate links.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-143.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Remember to sever the midpoint (`slow.next = None`) to avoid creating a cycle."
+      }
+    }
+  },
+  {
+    "id": "lc-138",
+    "order": 6,
+    "title": "138. Copy List with Random Pointer",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Linked List", "Hash Map"],
+    "whyThisProblem": "Teaches mapping old object references to clones (`{old: new}`) in two crisp passes for cyclic pointer graphs.",
+    "hints": {
+      "observation": "You can't wire `random` pointers during a single pass if the target node hasn't been created yet.",
+      "pattern": "Pass 1: clone every node into `copies[old] = Node(old.val)`. Pass 2: assign `.next` and `.random` via `copies.get(...)`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-138.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Seeding `copies = {None: None}` eliminates None checks when assigning links."
+      }
+    }
+  },
+  {
+    "id": "lc-146",
+    "order": 7,
+    "title": "146. LRU Cache",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/lru-cache/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Design", "Linked List", "Hash Map"],
+    "whyThisProblem": "Probably the #1 backend SWE data-structure design question: pairs dict O(1) lookup with doubly linked list O(1) reordering.",
+    "hints": {
+      "observation": "You need O(1) lookup by key AND O(1) removal/re-insertion at either end to maintain recency order.",
+      "pattern": "Combine `dict[key, Node]` with a doubly linked list bounded by sentinel `head` (MRU side) and `tail` (LRU side).",
+      "complexity": "Target: O(1) `get` and `put`, O(capacity) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-146.py",
+        "time": "O(1) / op",
+        "space": "O(capacity)",
+        "note": "Two tiny helpers `_remove(node)` and `_insert_front(node)` keep the entire class bug-free."
+      }
+    }
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "lc-54",
+    "order": 1,
+    "title": "54. Spiral Matrix",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/spiral-matrix/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Matrix", "Simulation"],
+    "whyThisProblem": "Clean boundary-shrinking matrix simulation—watch the `top <= bottom` and `left <= right` guards on odd/thin matrices.",
+    "hints": {
+      "observation": "Peel the unvisited perimeter one ring at a time using four shrinking boundaries: `top, bottom, left, right`.",
+      "pattern": "Sweep right, down, (if `top <= bottom`) left, and (if `left <= right`) up, shrinking each boundary immediately after its pass.",
+      "complexity": "Target: O(m · n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-54.py",
+        "time": "O(m * n)",
+        "space": "O(1) extra",
+        "note": "Re-checking `top <= bottom` and `left <= right` prevents duplicate reads on 1×N or N×1 strips."
+      }
+    }
+  },
+  {
+    "id": "lc-73",
+    "order": 2,
+    "title": "73. Set Matrix Zeroes",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Matrix"],
+    "whyThisProblem": "Reuses row 0 and col 0 as O(1) marker arrays—classic space-optimization trick with a separate `first_col_zero` flag.",
+    "hints": {
+      "observation": "Cell `(0, 0)` overlaps both row 0 and col 0 markers, so keep one separate boolean for column 0.",
+      "pattern": "Pass 1 marks `matrix[r][0] = matrix[0][c] = 0`; pass 2 fills interior bottom-right to top-left (or rows `1..m-1`, cols `1..n-1`), then apply row 0 and col 0 last.",
+      "complexity": "Target: O(m · n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-73.py",
+        "time": "O(m * n)",
+        "space": "O(1) extra",
+        "note": "Zeroing interior cells before row 0 and col 0 prevents corrupting your markers."
+      }
+    }
+  },
+  {
+    "id": "lc-36",
+    "order": 3,
+    "title": "36. Valid Sudoku",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/valid-sudoku/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Hashing", "Matrix"],
+    "whyThisProblem": "Clean single-pass hashing over 3 simultaneous coordinate invariants: row `r`, col `c`, and box `(r // 3, c // 3)`.",
+    "hints": {
+      "observation": "You don't need to solve Sudoku—only verify no digit repeats inside any row, column, or 3×3 sub-box.",
+      "pattern": "Maintain 9 sets each for rows, cols, and boxes indexed by `(r // 3) * 3 + (c // 3)`.",
+      "complexity": "Target: O(1) time (fixed 9×9), O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-36.py",
+        "time": "O(1)",
+        "space": "O(1)",
+        "note": "Using `[set() for _ in range(9)]` avoids the shallow-copy `[set()] * 9` trap."
+      }
+    }
+  },
+  {
+    "id": "lc-5",
+    "order": 4,
+    "title": "5. Longest Palindromic Substring",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Two Pointers", "Strings"],
+    "whyThisProblem": "Expand-around-center beats O(n²) DP memory (`O(1)` extra space) and handles odd/even centers in one helper.",
+    "hints": {
+      "observation": "Every palindrome mirrors outward from either a single character `(i, i)` or an adjacent pair `(i, i + 1)`.",
+      "pattern": "Expand `(l, r)` while `s[l] == s[r]` and track only `(best_l, best_r)` integer indices to avoid slicing inside the loop.",
+      "complexity": "Target: O(n²) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-5.py",
+        "time": "O(n^2)",
+        "space": "O(1) extra",
+        "note": "Slice `s[best_l:best_r + 1]` once at the very end—never inside the loop."
+      }
+    }
+  },
+  {
+    "id": "lc-647",
+    "order": 5,
+    "title": "647. Palindromic Substrings",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/palindromic-substrings/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Two Pointers", "Strings"],
+    "whyThisProblem": "Applies the exact same expand-around-center helper to count every palindromic span in O(1) space.",
+    "hints": {
+      "observation": "Each valid expansion `(l, r)` corresponds uniquely to one palindromic substring.",
+      "pattern": "Sum `expand(i, i) + expand(i, i + 1)` for every center index `i`.",
+      "complexity": "Target: O(n²) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-647.py",
+        "time": "O(n^2)",
+        "space": "O(1)",
+        "note": "Compare cleanly with LC 5: counting removes even the need to track bounds."
+      }
+    }
+  },
+  {
+    "id": "lc-424",
+    "order": 6,
+    "title": "424. Longest Repeating Character Replacement",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Sliding Window"],
+    "whyThisProblem": "Subtle sliding-window invariant: `max_freq` never needs to be decremented when shrinking because only a strictly larger `max_freq` can beat `best`.",
+    "hints": {
+      "observation": "A window of length `len` can become uniform using at most `k` replacements iff `len - max_char_freq <= k`.",
+      "pattern": "Grow `right`, update `max_freq = max(max_freq, counts[ch])`, and shrink `left` by 1 whenever `(right - left + 1) - max_freq > k`.",
+      "complexity": "Target: O(n) time, O(1) alphabet space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-424.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Keeping stale `max_freq` is valid because the window size only grows when a larger true frequency appears."
+      }
+    }
+  },
+  {
+    "id": "lc-438",
+    "order": 7,
+    "title": "438. Find All Anagrams in a String",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Sliding Window", "Hashing"],
+    "whyThisProblem": "Classic fixed-size sliding window maintaining a 26-int frequency vector and O(1) `matches` counter.",
+    "hints": {
+      "observation": "Any anagram of `p` has identical length `len(p)` and identical 26-letter frequency counts.",
+      "pattern": "Track `need[26]` and `win[26]` arrays (or `matches` counter) while sliding a window of size `len(p)` across `s`.",
+      "complexity": "Target: O(n) time, O(1) alphabet space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-438.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Fixed 26-element list comparison is constant time and avoids dict key deletions."
+      }
+    }
+  },
+  {
+    "id": "lc-347",
+    "order": 8,
+    "title": "347. Top K Frequent Elements",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Hashing", "Bucket Sort"],
+    "whyThisProblem": "Replaces O(n log k) heap sorting with O(n) frequency-indexed bucket sort—a staple SWE interview follow-up.",
+    "hints": {
+      "observation": "No element can appear more than `len(nums)` times, so frequency values are bounded in `1..n`.",
+      "pattern": "Count with `Counter`, drop each key into `buckets[freq]`, then scan `buckets` from `n` down to `1` until `len(ans) == k`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-347.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Always build buckets with `[[] for _ in range(n + 1)]`, never `[[]] * (n + 1)`."
+      }
+    }
+  },
+  {
+    "id": "lc-31",
+    "order": 9,
+    "title": "31. Next Permutation",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/next-permutation/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Two Pointers", "Arrays"],
+    "whyThisProblem": "Pure structural reasoning: find rightmost ascent pivot, swap with smallest larger suffix value, reverse the descending tail.",
+    "hints": {
+      "observation": "A non-increasing suffix is already at its largest permutation; look left for the first dip `nums[i] < nums[i + 1]`.",
+      "pattern": "Find rightmost `i` with `nums[i] < nums[i+1]`, swap `nums[i]` with rightmost `nums[j] > nums[i]`, then reverse `nums[i+1:]` in place.",
+      "complexity": "Target: O(n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-31.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "In-place two-pointer reversal avoids allocating a slice copy."
+      }
+    }
+  },
+  {
+    "id": "lc-91",
+    "order": 10,
+    "title": "91. Decode Ways",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/decode-ways/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["1D DP"],
+    "whyThisProblem": "Tests careful zero-handling edge cases (`'0'`, `'10'`, `'20'`, `'30'`) on top of a Fibonacci-like rolling DP.",
+    "hints": {
+      "observation": "A `'0'` can never decode alone—only as the second digit of `'10'` or `'20'`.",
+      "pattern": "Roll `(prev2, prev1)` left-to-right: add `prev1` if single digit `1..9`, add `prev2` if two-digit `10..26`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-91.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Checking `not s or s[0] == '0'` handles leading-zero inputs immediately."
+      }
+    }
+  },
+  {
+    "id": "lc-139",
+    "order": 11,
+    "title": "139. Word Break",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/word-break/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["1D DP", "Hashing"],
+    "whyThisProblem": "A classic reachability DP problem—checking only valid word lengths keeps inner transitions tight and fast.",
+    "hints": {
+      "observation": "Prefix `s[:i]` is segmentable iff some reachable index `j < i` leaves `s[j:i]` inside `wordDict`.",
+      "pattern": "Convert `wordDict` to a `set`, track `dp[0] = True`, and scan `w` lengths (bounded by `max_len`) ending at `i`.",
+      "complexity": "Target: O(n · max_len²) worst case with substring match, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-139.py",
+        "time": "O(n * L^2)",
+        "space": "O(n)",
+        "note": "Skipping when `not dp[i]` prunes unreachable prefixes immediately."
+      }
+    }
+  },
+  {
+    "id": "lc-417",
+    "order": 12,
+    "title": "417. Pacific Atlantic Water Flow",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+    "path": "full",
+    "isBoss": true,
+    "patterns": ["Grid BFS/DFS"],
+    "whyThisProblem": "Classic reverse-flow perspective shift: flood **uphill** from both ocean borders instead of downhill from every cell.",
+    "hints": {
+      "observation": "Starting from every interior cell repeats work; flow backward from the two oceans along non-decreasing heights.",
+      "pattern": "Run two multi-source `deque` BFS passes (Pacific borders, Atlantic borders) moving only to neighbors `>= cur_height`; intersect the two visited sets.",
+      "complexity": "Target: O(m · n) time, O(m · n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-417.py",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "note": "Set intersection `pacific & atlantic` cleanly extracts qualifying coordinates."
+      }
+    }
+  },
+  {
+    "id": "lc-721",
+    "order": 13,
+    "title": "721. Accounts Merge",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/accounts-merge/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Union-Find", "Hashing"],
+    "whyThisProblem": "Capstone real-world SWE problem: entity resolution uniting accounts sharing any email via DSU, then grouping and sorting canonical components.",
+    "hints": {
+      "observation": "Each account index `0..n-1` is a node; whenever two accounts share an email, union those two account indices.",
+      "pattern": "Map `email_owner[email] = i` on first sight and `union(i, email_owner[email])` on repeats; group all emails by `find(owner)` and sort each group.",
+      "complexity": "Target: O(E log E) time (sorting emails), O(E) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-721.py",
+        "time": "O(E log E)",
+        "space": "O(E)",
+        "note": "Unioning account indices (ints) is faster and simpler than unioning email strings."
+      }
+    }
+  }
+]

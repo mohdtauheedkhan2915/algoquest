@@ -1,0 +1,24 @@
+{
+  "slug": "heaps-priority-queues",
+  "stageId": "stage-1",
+  "order": 11,
+  "title": "Heaps & Priority Queues",
+  "subtitle": "Top-K streaming, two-heap median, k-way merge, and Python min-heap negation.",
+  "status": "published",
+  "estimatedHours": 4,
+  "prerequisites": ["trees-bst"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-295",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "min-only-heapq",
+    "deque-vs-list-pop0",
+    "slicing-memory"
+  ],
+  "dailyConcept": {
+    "title": "Keep a Size-K Min-Heap for Top-K Largest",
+    "summary": "To find the K largest items in a stream of N items, maintain a *min*-heap of size K—the root acts as the 'bouncer' holding the smallest current top-K winner. Total time: O(N log K).",
+    "snippet": "import heapq\nh: list[int] = []\nfor x in nums:\n    heapq.heappush(h, x)\n    if len(h) > k:\n        heapq.heappop(h)  # Evict smallest!"
+  },
+  "patterns": ["Heap", "Top-K", "Two Heaps", "K-Way Merge", "Design"]
+}

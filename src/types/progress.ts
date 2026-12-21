@@ -40,6 +40,9 @@ export interface UserPreferences {
   pathMode: PathMode;
   selectedLanguage: string;
   mentorOverride: boolean;
+  /** Tracks whether the user explicitly toggled lock gates (defaults to open-all for solo study). */
+  gatesExplicit?: boolean;
+  dailyGoal: 1 | 2 | 3;
   theme: 'dark' | 'light';
   /** Tracks whether the user explicitly toggled theme (defaults to crisp white). */
   themeExplicit?: boolean;

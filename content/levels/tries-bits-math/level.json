@@ -1,0 +1,25 @@
+{
+  "slug": "tries-bits-math",
+  "stageId": "stage-2",
+  "order": 15,
+  "title": "Tries, Bits & Basic Math",
+  "subtitle": "Prefix tries, XOR invariants, Brian Kernighan bit tricks, binary exponentiation, and in-place matrices.",
+  "status": "published",
+  "estimatedHours": 5,
+  "prerequisites": ["dynamic-programming", "hashing-prefix-sums"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-212",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "floor-division-negative",
+    "string-concatenation",
+    "shallow-copy-2d-grid",
+    "slicing-memory"
+  ],
+  "dailyConcept": {
+    "title": "XOR Cancellation & Dict-Based Prefix Tries",
+    "summary": "In Python, `x ^ x == 0` and `x & (x - 1)` strips the lowest set bit. For prefix trees, a plain nested `dict` (with `'#'` or a lightweight `__slots__` node) beats bulky fixed 26-element arrays and stays readable under interview pressure.",
+    "snippet": "# Strip lowest set bit (Brian Kernighan):\nones = 0\nwhile n:\n    n &= n - 1\n    ones += 1"
+  },
+  "patterns": ["Trie", "Bit Manipulation", "Math", "Matrix"]
+}

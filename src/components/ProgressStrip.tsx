@@ -46,7 +46,9 @@ export function ProgressStrip({ progressMap, pathMode }: ProgressStripProps) {
         <div className="min-w-0 flex-1 space-y-2 md:max-w-sm">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-xs font-semibold text-ink">
-              {pathMode === 'core' ? 'Core' : 'Full'} · Live Slice ({publishedLevels.length}/{manifest.targets.mainLevels})
+              {publishedLevels.length < manifest.targets.mainLevels
+                ? `${pathMode === 'core' ? 'Core' : 'Full'} · Live Slice (${publishedLevels.length}/${manifest.targets.mainLevels})`
+                : `${pathMode === 'core' ? 'Core' : 'Full'} Path (${publishedLevels.length}/${manifest.targets.mainLevels} levels)`}
             </span>
             <span className="font-mono text-xs text-ink-muted">
               <strong className="text-brand">{overallPct}%</strong> · {solved}/{total} solved

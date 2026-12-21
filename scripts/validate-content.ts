@@ -328,7 +328,13 @@ function main() {
     const problems = problemsResult.data;
 
     const bossProblems = problems.filter((p) => p.isBoss);
-    if (bossProblems.length !== 1) {
+    if (slug === 'boss-gauntlet') {
+      if (bossProblems.length === 0) {
+        errors.push(`Level "${slug}" must have at least 1 Boss Fight problem.`);
+      } else if (!bossProblems.some((p) => p.id === level.bossProblemId)) {
+        errors.push(`Level "${slug}" bossProblemId "${level.bossProblemId}" must be marked isBoss: true.`);
+      }
+    } else if (bossProblems.length !== 1) {
       errors.push(`Level "${slug}" must have exactly 1 Boss Fight problem (found ${bossProblems.length}).`);
     } else if (bossProblems[0] && bossProblems[0].id !== level.bossProblemId) {
       errors.push(`Level "${slug}" bossProblemId "${level.bossProblemId}" != Boss problem "${bossProblems[0].id}".`);
@@ -421,7 +427,7 @@ function main() {
 
   console.log('✅ Content validation passed!');
   console.log(`   • Stages: ${manifest.stages.length} (${mainLevelsCount} main levels + ${bonusLevelsCount} bonus vault levels, acyclic DAG)`);
-  console.log(`   • Published vertical-slice levels: ${publishedLevels}`);
+  console.log(`   • Published levels: ${publishedLevels}`);
   console.log(`   • Authored problems: ${totalAuthoredProblems} (${totalAuthoredCore} Core / ${totalAuthoredProblems} Full)`);
   console.log(`   • Full roadmap targets: ${manifest.targets.coreProblems} Core / ${manifest.targets.fullProblems} Full`);
   console.log(`   • Verified free URLs & solution files: ${totalSolutionsVerified}`);

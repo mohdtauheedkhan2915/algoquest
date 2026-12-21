@@ -1,0 +1,202 @@
+[
+  {
+    "id": "lc-226",
+    "order": 1,
+    "title": "226. Invert Binary Tree",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/invert-binary-tree/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Tree DFS"],
+    "whyThisProblem": "Cleanest warm-up for recursive tree mutation: swap children and recurse into both subtrees.",
+    "hints": {
+      "observation": "Inverting a tree means inverting its left and right subtrees and swapping those two pointers at every node.",
+      "pattern": "Base case `if not root: return None`; swap `root.left, root.right` and recurse.",
+      "complexity": "Target: O(n) time, O(h) stack space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-226.py",
+        "time": "O(n)",
+        "space": "O(h)",
+        "note": "Python tuple unpacking swaps `left` and `right` cleanly in one line."
+      }
+    }
+  },
+  {
+    "id": "lc-104",
+    "order": 2,
+    "title": "104. Maximum Depth of Binary Tree",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Tree DFS"],
+    "whyThisProblem": "Establishes the fundamental bottom-up height recurrence (`1 + max(left, right)`).",
+    "hints": {
+      "observation": "An empty node contributes height `0`; any non-empty node adds `1` above its taller subtree.",
+      "pattern": "Return `1 + max(depth(left), depth(right))`.",
+      "complexity": "Target: O(n) time, O(h) stack space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-104.py",
+        "time": "O(n)",
+        "space": "O(h)",
+        "note": "For skewed trees exceeding depth 1000, use an iterative stack of `(node, depth)`."
+      }
+    }
+  },
+  {
+    "id": "lc-100",
+    "order": 3,
+    "title": "100. Same Tree",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/same-tree/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Tree DFS"],
+    "whyThisProblem": "Practices lockstep dual-tree recursion and airtight base-case ordering (`both None` vs `one None`).",
+    "hints": {
+      "observation": "Two trees match iff both are empty, or both exist with equal `.val` and matching left/right subtrees.",
+      "pattern": "Handle `if not p and not q: return True`, `if not p or not q or p.val != q.val: return False`, then recurse.",
+      "complexity": "Target: O(n) time, O(h) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-100.py",
+        "time": "O(n)",
+        "space": "O(h)",
+        "note": "Identical skeleton powers *Subtree of Another Tree* and *Symmetric Tree*."
+      }
+    }
+  },
+  {
+    "id": "lc-543",
+    "order": 4,
+    "title": "543. Diameter of Binary Tree",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Tree DFS", "Subtree Return"],
+    "whyThisProblem": "Directly introduces the crucial pattern of returning height upward while updating a global bend (`left + right`).",
+    "hints": {
+      "observation": "The longest path passing through `node` spans `height(left) + height(right)` edges.",
+      "pattern": "Post-order DFS updating `best = max(best, l + r)` and returning `1 + max(l, r)`.",
+      "complexity": "Target: O(n) time, O(h) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-543.py",
+        "time": "O(n)",
+        "space": "O(h)",
+        "note": "Directly warms up the Hard Boss Fight (*Max Path Sum*)."
+      }
+    }
+  },
+  {
+    "id": "lc-102",
+    "order": 5,
+    "title": "102. Binary Tree Level Order Traversal",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Tree BFS"],
+    "whyThisProblem": "Your canonical `collections.deque` BFS template with snapshot `for _ in range(len(q))` level grouping.",
+    "hints": {
+      "observation": "At the start of each outer loop iteration, the queue contains *exact* nodes of the current depth.",
+      "pattern": "Use `deque([root])` and pop `len(q)` items per wave while appending non-null children.",
+      "complexity": "Target: O(n) time, O(w) space (w = max width)."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-102.py",
+        "time": "O(n)",
+        "space": "O(w)",
+        "note": "`popleft()` keeps every dequeue strictly O(1)."
+      }
+    }
+  },
+  {
+    "id": "lc-235",
+    "order": 6,
+    "title": "235. Lowest Common Ancestor of a Binary Search Tree",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["BST"],
+    "whyThisProblem": "Shows how the BST ordering invariant turns LCA into a simple O(h) time, O(1) space iterative split search.",
+    "hints": {
+      "observation": "The LCA is the first node whose value lies between `p.val` and `q.val` (inclusive).",
+      "pattern": "Walk down iteratively: go left if both `< cur.val`, go right if both `> cur.val`, else return `cur`.",
+      "complexity": "Target: O(h) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-235.py",
+        "time": "O(h)",
+        "space": "O(1)",
+        "note": "Zero recursion needed when exploiting BST ordering."
+      }
+    }
+  },
+  {
+    "id": "lc-98",
+    "order": 7,
+    "title": "98. Validate Binary Search Tree",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["BST", "Tree DFS"],
+    "whyThisProblem": "Kills the classic bug of checking only immediate children by passing strict `(lo, hi)` ancestor bounds.",
+    "hints": {
+      "observation": "Every node in the right subtree of `x` must be strictly greater than `x` AND strictly less than `x`'s upper bound.",
+      "pattern": "Recurse with `valid(node, lo, hi)` starting at `(-inf, +inf)`, narrowing to `(lo, node.val)` and `(node.val, hi)`.",
+      "complexity": "Target: O(n) time, O(h) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-98.py",
+        "time": "O(n)",
+        "space": "O(h)",
+        "note": "Strict inequalities (`lo < val < hi`) catch duplicate BST keys too."
+      }
+    }
+  },
+  {
+    "id": "lc-124",
+    "order": 8,
+    "title": "124. Binary Tree Maximum Path Sum",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Tree DFS", "Subtree Return"],
+    "whyThisProblem": "The capstone Tree Hard: combines global-bend updates with `max(0, gain)` negative pruning in 12 clean lines.",
+    "hints": {
+      "observation": "A path turning through `node` uses `left + node.val + right`, while extending upward to `node`'s parent can only pick ONE branch.",
+      "pattern": "Clamp negative subtree gains to `0`, update `best = max(best, node.val + l + r)`, and return `node.val + max(l, r)`.",
+      "complexity": "Target: O(n) time, O(h) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-124.py",
+        "time": "O(n)",
+        "space": "O(h)",
+        "note": "Initialize `best = float('-inf')` so all-negative trees return the largest single node."
+      }
+    }
+  }
+]

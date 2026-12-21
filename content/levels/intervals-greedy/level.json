@@ -1,0 +1,24 @@
+{
+  "slug": "intervals-greedy",
+  "stageId": "stage-2",
+  "order": 14,
+  "title": "Intervals & Greedy Invariants",
+  "subtitle": "Sort-by-end exchange arguments, interval merging, reachability invariants, and circular resets.",
+  "status": "published",
+  "estimatedHours": 5,
+  "prerequisites": ["heaps-priority-queues", "graphs-core"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-134",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "slicing-memory",
+    "floor-division-negative",
+    "min-only-heapq"
+  ],
+  "dailyConcept": {
+    "title": "Know Whether to Sort Intervals by Start or by End",
+    "summary": "Merging overlapping intervals? Sort by `start`. Maximizing non-overlapping picks (or minimizing removals/arrows)? Sort by `end` so the earliest finisher leaves the most room for the rest!",
+    "snippet": "# Max non-overlapping intervals (Movie Festival / LC 435)\nintervals.sort(key=lambda x: x[1])\nkept, last_end = 0, float('-inf')\nfor s, e in intervals:\n    if s >= last_end:\n        kept += 1\n        last_end = e"
+  },
+  "patterns": ["Greedy", "Intervals", "Kadane", "Reachability"]
+}

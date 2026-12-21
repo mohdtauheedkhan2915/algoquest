@@ -1,0 +1,252 @@
+[
+  {
+    "id": "lc-200",
+    "order": 1,
+    "title": "200. Number of Islands",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/number-of-islands/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Grid BFS/DFS"],
+    "whyThisProblem": "The canonical connected-components grid scan—uses iterative BFS/DFS so Python never risks RecursionError.",
+    "hints": {
+      "observation": "Every unvisited `'1'` cell launches a flood fill that consumes its entire island.",
+      "pattern": "Loop over `(r, c)`; on `'1'`, increment count and flood-fill neighbors with a `deque` or explicit stack.",
+      "complexity": "Target: O(m · n) time, O(min(m, n)) queue space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-200.py",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "note": "Mark cells visited immediately when pushing onto the deque/stack."
+      }
+    }
+  },
+  {
+    "id": "cses-1192",
+    "order": 2,
+    "title": "Counting Rooms",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1192",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Grid BFS/DFS"],
+    "whyThisProblem": "CSES scale upgrade to Number of Islands (up to 1000×1000 grids) proving why iterative DFS/BFS beats recursion in Python.",
+    "hints": {
+      "observation": "Identical connected-components problem, except recursion depth can easily exceed CPython's 1000 limit.",
+      "pattern": "Iterative explicit-stack flood fill replacing visited `'.'` cells with `'#'`.",
+      "complexity": "Target: O(m · n) time, O(m · n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1192.py",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "note": "Iterative `stack.pop()` guarantees zero `RecursionError` on 10⁶-cell grids."
+      }
+    }
+  },
+  {
+    "id": "lc-994",
+    "order": 3,
+    "title": "994. Rotting Oranges",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/rotting-oranges/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Grid BFS/DFS"],
+    "whyThisProblem": "Teaches **multi-source BFS**: seeding every initial rotten cell into `deque` at minute `0` simultaneously.",
+    "hints": {
+      "observation": "Minutes spread in synchronized waves from ALL initially rotten oranges at once.",
+      "pattern": "Enqueue all `2`s at start, count `fresh`, run level-by-level BFS using `for _ in range(len(q)):`, and verify `fresh == 0`.",
+      "complexity": "Target: O(m · n) time, O(m · n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-994.py",
+        "time": "O(m * n)",
+        "space": "O(m * n)",
+        "note": "Track `fresh` count so isolated fresh oranges immediately yield `-1`."
+      }
+    }
+  },
+  {
+    "id": "lc-133",
+    "order": 4,
+    "title": "133. Clone Graph",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/clone-graph/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Graph BFS/DFS"],
+    "whyThisProblem": "Drills handling cycles cleanly when deep-copying an arbitrary undirected graph using `{orig: clone}`.",
+    "hints": {
+      "observation": "The `clones` map doubles as your `visited` set—never re-enqueue a node already present in `clones`.",
+      "pattern": "BFS with `deque([node])` creating clone nodes lazily on first discovery and wiring neighbors immediately.",
+      "complexity": "Target: O(V + E) time, O(V) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-133.py",
+        "time": "O(V + E)",
+        "space": "O(V)",
+        "note": "Always check `if node is None: return None` up front."
+      }
+    }
+  },
+  {
+    "id": "cses-1667",
+    "order": 5,
+    "title": "Message Route",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1667",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Graph BFS/DFS"],
+    "whyThisProblem": "Canonical unweighted shortest-path **with path reconstruction** using a `parent[]` array.",
+    "hints": {
+      "observation": "BFS visits vertices in non-decreasing edge distance from node `1`.",
+      "pattern": "Record `parent[v] = u` upon first discovery, then walk `parent` backward from `n` to `1` and reverse.",
+      "complexity": "Target: O(V + E) time, O(V + E) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1667.py",
+        "time": "O(V + E)",
+        "space": "O(V + E)",
+        "note": "Unweighted shortest path reconstruction is a staple interview follow-up."
+      }
+    }
+  },
+  {
+    "id": "lc-207",
+    "order": 6,
+    "title": "207. Course Schedule",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/course-schedule/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Topo Sort"],
+    "whyThisProblem": "Introduces Kahn's BFS topological sort—the cleanest zero-recursion cycle check for directed dependency graphs.",
+    "hints": {
+      "observation": "A directed graph is acyclic iff repeatedly stripping indegree-0 nodes removes all `numCourses` vertices.",
+      "pattern": "Build `adj` and `indegree[]`; push all 0-indegree nodes into `deque`, pop and decrement neighbors, check `taken == numCourses`.",
+      "complexity": "Target: O(V + E) time, O(V + E) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-207.py",
+        "time": "O(V + E)",
+        "space": "O(V + E)",
+        "note": "Kahn's algorithm directly extends to Course Schedule II by collecting popped nodes."
+      }
+    }
+  },
+  {
+    "id": "lc-210",
+    "order": 7,
+    "title": "210. Course Schedule II",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/course-schedule-ii/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Topo Sort"],
+    "whyThisProblem": "Completes Kahn's topological ordering by emitting the actual valid schedule (or `[]` on cycle).",
+    "hints": {
+      "observation": "Every prerequisite edge `(b -> a)` means `b` must be popped before `a`'s indegree reaches 0.",
+      "pattern": "Append each dequeued node to `order`; return `order` iff `len(order) == numCourses`.",
+      "complexity": "Target: O(V + E) time, O(V + E) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-210.py",
+        "time": "O(V + E)",
+        "space": "O(V + E)",
+        "note": "Notice edge direction: `[course, prereq]` means edge `prereq -> course`."
+      }
+    }
+  },
+  {
+    "id": "lc-684",
+    "order": 8,
+    "title": "684. Redundant Connection",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/redundant-connection/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Union-Find"],
+    "whyThisProblem": "Your canonical **Disjoint Set Union (DSU)** template with path compression and union by rank.",
+    "hints": {
+      "observation": "Processing edges in order, the very first edge connecting two vertices already in the same component creates the cycle.",
+      "pattern": "Maintain `parent` and `rank`; return `[u, v]` on the first edge where `find(u) == find(v)`.",
+      "complexity": "Target: O(n · α(n)) ≈ O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-684.py",
+        "time": "O(n * alpha(n))",
+        "space": "O(n)",
+        "note": "Iterative `find` avoids recursion completely while compressing paths."
+      }
+    }
+  },
+  {
+    "id": "lc-743",
+    "order": 9,
+    "title": "743. Network Delay Time",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/network-delay-time/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Dijkstra"],
+    "whyThisProblem": "The canonical non-negative weighted shortest-path template using `heapq` and stale-entry skipping.",
+    "hints": {
+      "observation": "All edge travel times are non-negative, so the first time Dijkstra pops node `u`, its distance is finalized.",
+      "pattern": "Push `(0, k)` to min-heap, skip entries with `d > dist[u]`, relax outgoing edges, and return `max(dist[1:])` if all reachable.",
+      "complexity": "Target: O((V + E) log V) time, O(V + E) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-743.py",
+        "time": "O((V + E) log V)",
+        "space": "O(V + E)",
+        "note": "Always include `if d > dist[u]: continue` to avoid re-relaxing stale heap entries."
+      }
+    }
+  },
+  {
+    "id": "lc-127",
+    "order": 10,
+    "title": "127. Word Ladder",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/word-ladder/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Graph BFS/DFS"],
+    "whyThisProblem": "Classic implicit-graph BFS Hard: building wildcard buckets (`h*t`) slashes edge construction from O(N²·L) to O(N·L²).",
+    "hints": {
+      "observation": "Don't compare every pair of words—group words sharing a single-character wildcard pattern like `h*t`.",
+      "pattern": "Build `pattern -> [words]` dict, run `deque` BFS from `beginWord` tracking distance and visited words/patterns.",
+      "complexity": "Target: O(N · L²) time, O(N · L²) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-127.py",
+        "time": "O(N * L^2)",
+        "space": "O(N * L^2)",
+        "note": "Clearing `buckets[pat].clear()` after visiting prevents redundant scans of dense wildcard buckets."
+      }
+    }
+  }
+]

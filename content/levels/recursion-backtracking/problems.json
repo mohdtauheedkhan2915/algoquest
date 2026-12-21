@@ -1,0 +1,177 @@
+[
+  {
+    "id": "lc-78",
+    "order": 1,
+    "title": "78. Subsets",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/subsets/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Backtracking", "Recursion"],
+    "whyThisProblem": "The cleanest intro to choose/explore/unchoose and `path.copy()` snapshotting across a binary decision tree.",
+    "hints": {
+      "observation": "Every valid subset corresponds to a node in the forward-only choice tree starting at index 0.",
+      "pattern": "Record `path.copy()` on every DFS entry, then loop `i in range(start, len(nums))`, append, recurse `i + 1`, and pop.",
+      "complexity": "Target: O(n · 2ⁿ) time, O(n) recursion space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-78.py",
+        "time": "O(n * 2^n)",
+        "space": "O(n)",
+        "note": "Always snapshot `path.copy()` before subsequent pops erase it."
+      }
+    }
+  },
+  {
+    "id": "lc-39",
+    "order": 2,
+    "title": "39. Combination Sum",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/combination-sum/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Backtracking", "Pruning"],
+    "whyThisProblem": "Shows how reusing index `i` allows unlimited picks while still preventing duplicate permutations like `[2, 3]` and `[3, 2]`.",
+    "hints": {
+      "observation": "Never look backward at indices `< start`; passing `i` (not `i + 1`) allows repeating the same candidate.",
+      "pattern": "Sort `candidates` so you can `break` early as soon as `candidates[i] > remaining`.",
+      "complexity": "Target: O(n^(target/min)) time, O(target/min) stack depth."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-39.py",
+        "time": "O(N^(T/M))",
+        "space": "O(T/M)",
+        "note": "Sorting + `break` prunes dead branches immediately."
+      }
+    }
+  },
+  {
+    "id": "lc-46",
+    "order": 3,
+    "title": "46. Permutations",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/permutations/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Backtracking"],
+    "whyThisProblem": "Contrasts combinations with ordered arrangements using a compact `used` boolean array.",
+    "hints": {
+      "observation": "Order matters, so every unused index can be picked at every depth until `len(path) == len(nums)`.",
+      "pattern": "Track `used = [False] * n`, toggle before/after recursing, and pop `path`.",
+      "complexity": "Target: O(n · n!) time, O(n) auxiliary space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-46.py",
+        "time": "O(n * n!)",
+        "space": "O(n)",
+        "note": "Boolean `used` array is faster and avoids `x in path` O(n) linear scans."
+      }
+    }
+  },
+  {
+    "id": "lc-17",
+    "order": 4,
+    "title": "17. Letter Combinations of a Phone Number",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Backtracking", "Recursion"],
+    "whyThisProblem": "Teaches clean multi-branch recursion over a static lookup map while handling the empty-input edge case.",
+    "hints": {
+      "observation": "Each digit index maps deterministically to 3–4 letters, forming a fixed-depth Cartesian product.",
+      "pattern": "Handle `not digits -> []`, then recurse `idx` appending each mapped letter and joining with `''.join(path)` at `idx == len(digits)`.",
+      "complexity": "Target: O(n · 4ⁿ) time, O(n) recursion space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-17.py",
+        "time": "O(n * 4^n)",
+        "space": "O(n)",
+        "note": "Guard `if not digits: return []` before entering DFS."
+      }
+    }
+  },
+  {
+    "id": "lc-131",
+    "order": 5,
+    "title": "131. Palindrome Partitioning",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/palindrome-partitioning/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Backtracking", "Pruning"],
+    "whyThisProblem": "Drills index-based string partitioning: cut only when `s[start..end]` is a palindrome.",
+    "hints": {
+      "observation": "At index `start`, try every cut ending at `end` only if the prefix `s[start..end]` reads identically forward and backward.",
+      "pattern": "Check palindrome with two pointers `(l, r)` to skip unnecessary allocations before slicing the chosen palindrome piece.",
+      "complexity": "Target: O(n · 2ⁿ) time, O(n) recursion space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-131.py",
+        "time": "O(n * 2^n)",
+        "space": "O(n)",
+        "note": "Index-based `is_pal(start, end)` skips creating slices for rejected cuts."
+      }
+    }
+  },
+  {
+    "id": "lc-79",
+    "order": 6,
+    "title": "79. Word Search",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/word-search/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Grid DFS", "Backtracking"],
+    "whyThisProblem": "Bridges backtracking into 2D grids: mark cell visited temporarily, explore 4 neighbors, and restore on backtrack.",
+    "hints": {
+      "observation": "You can reuse the board cell (storing its char in a local variable and replacing with `#`) instead of allocating a visited matrix.",
+      "pattern": "From each starting cell matching `word[0]`, run 4-directional DFS with in-place mark/restore.",
+      "complexity": "Target: O(m · n · 3^L) time, O(L) stack depth."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-79.py",
+        "time": "O(m * n * 3^L)",
+        "space": "O(L)",
+        "note": "Always restore `board[r][c] = saved` even when exploring siblings."
+      }
+    }
+  },
+  {
+    "id": "lc-51",
+    "order": 7,
+    "title": "51. N-Queens",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/n-queens/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Backtracking", "Pruning"],
+    "whyThisProblem": "The iconic constraint-satisfaction Hard: placing one queen per row with O(1) column and diagonal conflict sets.",
+    "hints": {
+      "observation": "Every row contains exactly one queen, so track only which column `c`, main diagonal `r - c`, and anti-diagonal `r + c` are occupied.",
+      "pattern": "Row-by-row backtracking using three sets (`cols`, `diag1`, `diag2`) and building board strings only at `r == n`.",
+      "complexity": "Target: O(n!) time, O(n²) output / O(n) sets."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-51.py",
+        "time": "O(n!)",
+        "space": "O(n)",
+        "note": "Checking three integer sets is drastically cleaner and faster than scanning the grid."
+      }
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "slug": "linked-lists",
+  "stageId": "stage-1",
+  "order": 8,
+  "title": "Linked Lists",
+  "subtitle": "Dummy heads, fast/slow cycle detection, reversal invariants, and LRU cache prep.",
+  "status": "published",
+  "estimatedHours": 4,
+  "prerequisites": ["two-pointers-sliding-window"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-146",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "recursion-limit",
+    "shallow-copy-2d-grid",
+    "deque-vs-list-pop0"
+  ],
+  "dailyConcept": {
+    "title": "Always Put a Dummy Node Before head",
+    "summary": "A sentinel `dummy = ListNode(0, head)` eliminates special-case `if head is None` or `if deleting first node` bugs in Merge, Remove Nth, and Doubly Linked Lists.",
+    "snippet": "dummy = ListNode(0, head)\nprev = dummy\ncur = head\n# Modify links freely, then return dummy.next!"
+  },
+  "patterns": ["Linked List", "Fast/Slow Pointers", "Dummy Head", "Hash Map", "Design"]
+}

@@ -34,8 +34,12 @@ export function LevelGuide({
   const visibleProblems = level.problems.filter((p) =>
     pathMode === 'core' ? p.path === 'core' || p.isBoss : true
   );
-  const regularProblems = visibleProblems.filter((p) => !p.isBoss);
-  const bossProblem = level.problems.find((p) => p.isBoss);
+  const allBosses = level.problems.filter((p) => p.isBoss);
+  const isMultiBossLevel = allBosses.length > 1;
+  const tableProblems = isMultiBossLevel
+    ? visibleProblems
+    : visibleProblems.filter((p) => !p.isBoss);
+  const bossProblem = isMultiBossLevel ? undefined : level.problems.find((p) => p.isBoss);
 
   return (
     <div className="animate-fade-up mx-auto max-w-4xl space-y-7">
@@ -108,8 +112,8 @@ export function LevelGuide({
                 .map((slug) => stubBySlug.get(slug)?.title ?? slug)
                 .join(', ')}
             </strong>
-            . You can preview the guide below, or enable <strong>Preview locked levels</strong> in
-            Skill Tree to unlock problem focus & ratings.
+            . You can preview the guide below, or click <strong>Unlock all topics</strong> in
+            Skill Tree to enable problem focus & ratings.
           </p>
         </div>
       )}
@@ -133,16 +137,25 @@ export function LevelGuide({
       {/* Problem List */}
       <section className="space-y-3">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-          Problems ({regularProblems.length} + 1 Boss Fight)
+          {isMultiBossLevel
+            ? `Untagged Boss Fights (${tableProblems.length} · ${level.bossTimeLimitMinutes} min each)`
+            : `Problems (${tableProblems.length} + 1 Boss Fight)`}
         </h2>
 
         {/* Mobile stacked rows */}
         <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface sm:hidden">
-          {regularProblems.map((prob) => {
+          {tableProblems.map((prob) => {
             const prog = progressMap[prob.id];
             const meta = prog ? RATING_META[prog.rating] : null;
+            const maskBoss =
+              prob.isBoss && !(prog && RATING_META[prog.rating].grantsMasteryCredit);
             return (
-              <div key={prob.id} className="space-y-2 p-4">
+              <div
+                key={prob.id}
+                className={`space-y-2 p-4 ${
+                  prob.isBoss ? 'border-l-4 border-l-amber-500 bg-amber-50/25 dark:bg-amber-950/10' : ''
+                }`}
+              >
                 <div className="flex flex-wrap items-center gap-2">
                   {meta ? (
                     <span
@@ -165,9 +178,18 @@ export function LevelGuide({
                       Extra
                     </span>
                   )}
+                  {prob.isBoss && (
+                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                      Boss
+                    </span>
+                  )}
                 </div>
                 <p className="text-sm font-medium text-ink">{prob.title}</p>
-                <p className="text-xs text-ink-subtle">{prob.whyThisProblem}</p>
+                <p className="text-xs text-ink-subtle">
+                  {maskBoss
+                    ? 'Tags hidden until solved — mixed 45-min interview practice.'
+                    : prob.whyThisProblem}
+                </p>
                 <div className="flex items-center justify-between pt-1">
                   <a
                     href={prob.url}
@@ -184,7 +206,7 @@ export function LevelGuide({
                     onClick={() => onOpenProblem(prob)}
                     className="rounded-md bg-brand px-3 py-1 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 dark:text-black"
                   >
-                    {isLocked ? 'Locked' : 'Focus'}
+                    {isLocked ? 'Locked' : prob.isBoss ? 'Start' : 'Focus'}
                   </button>
                 </div>
               </div>
@@ -205,11 +227,18 @@ export function LevelGuide({
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {regularProblems.map((prob) => {
+              {tableProblems.map((prob) => {
                 const prog = progressMap[prob.id];
                 const meta = prog ? RATING_META[prog.rating] : null;
+                const maskBoss =
+                  prob.isBoss && !(prog && RATING_META[prog.rating].grantsMasteryCredit);
                 return (
-                  <tr key={prob.id} className="transition hover:bg-surface-elevated">
+                  <tr
+                    key={prob.id}
+                    className={`transition hover:bg-surface-elevated ${
+                      prob.isBoss ? 'border-l-4 border-l-amber-500 bg-amber-50/25 dark:bg-amber-950/10' : ''
+                    }`}
+                  >
                     <td className="px-5 py-3">
                       {meta ? (
                         <span
@@ -236,8 +265,17 @@ export function LevelGuide({
                             Extra
                           </span>
                         )}
+                        {prob.isBoss && (
+                          <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                            Boss · Untagged
+                          </span>
+                        )}
                       </button>
-                      <p className="mt-0.5 text-[11px] text-ink-subtle">{prob.whyThisProblem}</p>
+                      <p className="mt-0.5 text-[11px] text-ink-subtle">
+                        {maskBoss
+                          ? 'Tags hidden until solved — mixed 45-min interview practice.'
+                          : prob.whyThisProblem}
+                      </p>
                     </td>
                     <td className="px-3 py-3">
                       <span
@@ -265,7 +303,7 @@ export function LevelGuide({
                         onClick={() => onOpenProblem(prob)}
                         className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40 dark:text-black"
                       >
-                        {isLocked ? 'Locked' : 'Focus'}
+                        {isLocked ? 'Locked' : prob.isBoss ? 'Start' : 'Focus'}
                       </button>
                     </td>
                   </tr>

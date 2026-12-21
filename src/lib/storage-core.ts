@@ -24,7 +24,9 @@ export function createDefaultStateWithConfig(cfg: StorageConfig): ProgressStateV
     preferences: {
       pathMode: 'core',
       selectedLanguage: cfg.defaultLanguage,
-      mentorOverride: false,
+      mentorOverride: true,
+      gatesExplicit: false,
+      dailyGoal: 2,
       theme: 'light',
       themeExplicit: false,
       activeLevelSlug: cfg.defaultLevelSlug,
@@ -134,6 +136,10 @@ export function validateAndMigrateStateWithConfig(
       : defaults.preferences.activeLevelSlug;
 
   const themeExplicit = Boolean(prefsIn.themeExplicit);
+  const gatesExplicit = Boolean(prefsIn.gatesExplicit);
+  const dailyGoalRaw = prefsIn.dailyGoal;
+  const dailyGoal: 1 | 2 | 3 =
+    dailyGoalRaw === 1 || dailyGoalRaw === 2 || dailyGoalRaw === 3 ? dailyGoalRaw : 2;
   const preferences: UserPreferences = {
     pathMode: prefsIn.pathMode === 'full' ? 'full' : 'core',
     selectedLanguage:
@@ -141,7 +147,10 @@ export function validateAndMigrateStateWithConfig(
       cfg.activeLanguages.includes(prefsIn.selectedLanguage)
         ? prefsIn.selectedLanguage
         : cfg.defaultLanguage,
-    mentorOverride: Boolean(prefsIn.mentorOverride),
+    // Default to everything open (no lock gates) for solo self-study unless explicitly turned on.
+    mentorOverride: gatesExplicit ? Boolean(prefsIn.mentorOverride) : true,
+    gatesExplicit,
+    dailyGoal,
     theme: themeExplicit && prefsIn.theme === 'dark' ? 'dark' : 'light',
     themeExplicit,
     activeLevelSlug: activeSlug,

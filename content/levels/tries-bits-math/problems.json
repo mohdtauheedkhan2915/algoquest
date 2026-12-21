@@ -1,0 +1,277 @@
+[
+  {
+    "id": "lc-136",
+    "order": 1,
+    "title": "136. Single Number",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/single-number/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Bit Manipulation"],
+    "whyThisProblem": "The purest XOR cancellation invariant: duplicates erase themselves to 0 in O(1) extra space.",
+    "hints": {
+      "observation": "XOR is associative, commutative, satisfies `a ^ a == 0`, and `a ^ 0 == a`.",
+      "pattern": "Fold `ans ^= num` across every element in `nums`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-136.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "No hash set needed—every paired value cancels out regardless of order."
+      }
+    }
+  },
+  {
+    "id": "lc-191",
+    "order": 2,
+    "title": "191. Number of 1 Bits",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/number-of-1-bits/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Bit Manipulation"],
+    "whyThisProblem": "Introduces Brian Kernighan's `n &= n - 1` trick to strip only set bits instead of scanning all 32 positions.",
+    "hints": {
+      "observation": "Subtracting `1` flips the rightmost `1`-bit to `0` and all trailing `0`s to `1`.",
+      "pattern": "Loop `while n: n &= n - 1; count += 1`.",
+      "complexity": "Target: O(popcount(n)) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-191.py",
+        "time": "O(k)",
+        "space": "O(1)",
+        "note": "For interviews, explain `n &= n - 1` even though Python also has `n.bit_count()`."
+      }
+    }
+  },
+  {
+    "id": "lc-338",
+    "order": 3,
+    "title": "338. Counting Bits",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/counting-bits/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Bit Manipulation"],
+    "whyThisProblem": "Merges bit shifting with 1D DP: `popcount(i) = popcount(i >> 1) + (i & 1)`.",
+    "hints": {
+      "observation": "Shifting `i` right by 1 removes its last bit and yields a strictly smaller index already computed.",
+      "pattern": "Build `ans = [0] * (n + 1)` and fill `ans[i] = ans[i >> 1] + (i & 1)`.",
+      "complexity": "Target: O(n) time, O(n) output space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-338.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Also works via `ans[i] = ans[i & (i - 1)] + 1`."
+      }
+    }
+  },
+  {
+    "id": "lc-190",
+    "order": 4,
+    "title": "190. Reverse Bits",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/reverse-bits/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Bit Manipulation"],
+    "whyThisProblem": "Builds bit-shift fluency—shifting `res` left and shifting `n` right exactly 32 fixed iterations.",
+    "hints": {
+      "observation": "Because leading zeros become trailing zeros in a 32-bit integer, always run all 32 iterations.",
+      "pattern": "Repeat 32 times: `res = (res << 1) | (n & 1); n >>= 1`.",
+      "complexity": "Target: O(1) time (32 steps), O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-190.py",
+        "time": "O(1)",
+        "space": "O(1)",
+        "note": "Fixed loop count of 32 handles trailing zero bits automatically."
+      }
+    }
+  },
+  {
+    "id": "lc-268",
+    "order": 5,
+    "title": "268. Missing Number",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/missing-number/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Bit Manipulation", "Math"],
+    "whyThisProblem": "Contrasts Gauss sum with overflow-free XOR folding (`0..n` XOR `nums`)—a great C++/Java transfer habit.",
+    "hints": {
+      "observation": "Every number present in `nums` cancels its matching index in `0..n` when XORed together.",
+      "pattern": "Initialize `ans = len(nums)`; XOR every `(i ^ nums[i])` into `ans`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-268.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "XOR avoids integer overflow even in fixed-width 32-bit languages."
+      }
+    }
+  },
+  {
+    "id": "lc-202",
+    "order": 6,
+    "title": "202. Happy Number",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/happy-number/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Math"],
+    "whyThisProblem": "Transfers Floyd's tortoise-and-hare cycle detection from linked lists to pure arithmetic sequences.",
+    "hints": {
+      "observation": "Either the digit-square chain hits `1` or it loops forever inside a cycle.",
+      "pattern": "Advance `slow = step(slow)` and `fast = step(step(fast))` until `fast == 1` or `slow == fast`.",
+      "complexity": "Target: O(log n) per step, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-202.py",
+        "time": "O(log n)",
+        "space": "O(1)",
+        "note": "Uses `divmod(x, 10)` so digit extraction stays concise and integer-exact."
+      }
+    }
+  },
+  {
+    "id": "lc-50",
+    "order": 7,
+    "title": "50. Pow(x, n)",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/powx-n/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Math", "Bit Manipulation"],
+    "whyThisProblem": "Your canonical **binary exponentiation** template—reusable for modular exponentiation in CP and interviews.",
+    "hints": {
+      "observation": "If `n` is negative, invert `x = 1 / x` and negate `n = -n` before squaring.",
+      "pattern": "While `exp > 0`: if `exp & 1`, multiply `res *= base`; square `base *= base` and halve `exp >>= 1`.",
+      "complexity": "Target: O(log |n|) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-50.py",
+        "time": "O(log |n|)",
+        "space": "O(1)",
+        "note": "Always negate `n` first so Python's infinite negative `>> 1` can never loop forever."
+      }
+    }
+  },
+  {
+    "id": "lc-48",
+    "order": 8,
+    "title": "48. Rotate Image",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/rotate-image/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Matrix"],
+    "whyThisProblem": "Proves that 90° clockwise rotation is just two trivial involutions: reverse rows vertically, then transpose.",
+    "hints": {
+      "observation": "Four-way index math is error-prone; row-flip + transpose gives the exact same permutation in 6 clean lines.",
+      "pattern": "`matrix.reverse()`, then swap `matrix[r][c]` with `matrix[c][r]` for every `c > r`.",
+      "complexity": "Target: O(n²) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-48.py",
+        "time": "O(n^2)",
+        "space": "O(1)",
+        "note": "Loop `c` from `r + 1` to `n` so you don't swap every pair back to its original slot."
+      }
+    }
+  },
+  {
+    "id": "lc-208",
+    "order": 9,
+    "title": "208. Implement Trie (Prefix Tree)",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Trie"],
+    "whyThisProblem": "The foundational prefix-tree design problem—gives O(L) insert, search, and prefix queries independent of dictionary size.",
+    "hints": {
+      "observation": "Each edge corresponds to one character; mark terminal words with a boolean `is_end` flag.",
+      "pattern": "Use a lightweight `TrieNode` with `__slots__ = ('children', 'is_end')` and share a `_walk(prefix)` helper.",
+      "complexity": "Target: O(L) per operation, O(total chars) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-208.py",
+        "time": "O(L)",
+        "space": "O(sum L)",
+        "note": "`__slots__` cuts per-node Python object overhead noticeably for large dictionaries."
+      }
+    }
+  },
+  {
+    "id": "lc-211",
+    "order": 10,
+    "title": "211. Design Add and Search Words Data Structure",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Trie"],
+    "whyThisProblem": "Extends standard Trie traversal with DFS branching on wildcard `'.'` characters.",
+    "hints": {
+      "observation": "Normal characters follow exactly one child edge; only `'.'` branches across `node.children.values()`.",
+      "pattern": "Use index-based DFS `dfs(idx, node)` (no string slicing!) so memory stays O(L).",
+      "complexity": "Target: O(L) add; worst-case O(26^wildcards · L) search."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-211.py",
+        "time": "O(L) / O(26^d * L)",
+        "space": "O(sum L)",
+        "note": "Passing integer index `i` avoids `word[i:]` string copy overhead."
+      }
+    }
+  },
+  {
+    "id": "lc-212",
+    "order": 11,
+    "title": "212. Word Search II",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/word-search-ii/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Trie", "Matrix"],
+    "whyThisProblem": "Capstone Trie + Backtracking Hard: sharing one Trie across all target words and pruning empty leaf branches beats brute force by orders of magnitude.",
+    "hints": {
+      "observation": "Running Word Search separately per word repeats grid walks; build a single Trie of `words` and backtrack only along matching Trie edges.",
+      "pattern": "Store `node.word = w` on terminals, clear it once collected, mark grid cells `'#'` temporarily, and delete empty child dicts on unwind.",
+      "complexity": "Target: O(m · n · 4 · 3^(L-1)) worst case with heavy pruning."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-212.py",
+        "time": "O(m * n * 4 * 3^(L-1))",
+        "space": "O(sum L)",
+        "note": "Deleting empty leaf nodes (`if not nxt.children: del node.children[ch]`) prevents Python TLE."
+      }
+    }
+  }
+]

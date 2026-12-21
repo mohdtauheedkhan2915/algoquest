@@ -1,0 +1,24 @@
+{
+  "slug": "recursion-backtracking",
+  "stageId": "stage-1",
+  "order": 9,
+  "title": "Recursion & Backtracking",
+  "subtitle": "State-space trees, choose/explore/unchoose templates, and pruning duplicate branches.",
+  "status": "published",
+  "estimatedHours": 4,
+  "prerequisites": ["stacks-queues", "binary-search"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-51",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "recursion-limit",
+    "slicing-memory",
+    "shallow-copy-2d-grid"
+  ],
+  "dailyConcept": {
+    "title": "Copy the Path Only at Leaf Solutions",
+    "summary": "Mutate one shared `path` list (`append` → recurse → `pop`) and append `path.copy()` (or `path[:]`) only when recording a finished answer—saving tons of allocations.",
+    "snippet": "def dfs(idx: int) -> None:\n    if done():\n        ans.append(path.copy())  # Copy at leaf!\n        return\n    path.append(choice)\n    dfs(idx + 1)\n    path.pop()               # Always undo!"
+  },
+  "patterns": ["Backtracking", "Recursion", "Pruning", "Grid DFS"]
+}

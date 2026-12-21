@@ -9,7 +9,8 @@ export function buildDailyQuest(
   progressMap: Record<string, ProblemProgress>,
   pathMode: PathMode,
   mentorOverride: boolean,
-  todayKey: string = toLocalDateKey()
+  todayKey: string = toLocalDateKey(),
+  dailyGoal: number = 2
 ): DailyQuest {
   return buildDailyQuestFromData(
     progressMap,
@@ -18,6 +19,7 @@ export function buildDailyQuest(
     todayKey,
     publishedLevels,
     canonicalPythonGotchas,
-    { levelBySlug, stubBySlug }
+    { levelBySlug, stubBySlug },
+    dailyGoal
   );
 }

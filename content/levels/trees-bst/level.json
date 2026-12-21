@@ -1,0 +1,24 @@
+{
+  "slug": "trees-bst",
+  "stageId": "stage-1",
+  "order": 10,
+  "title": "Trees & BST",
+  "subtitle": "DFS/BFS traversals, subtree invariants, LCA, BST bounds, and iterative stacks.",
+  "status": "published",
+  "estimatedHours": 5,
+  "prerequisites": ["recursion-backtracking"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-124",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "recursion-limit",
+    "deque-vs-list-pop0",
+    "shallow-copy-2d-grid"
+  ],
+  "dailyConcept": {
+    "title": "Separate What a Node Returns vs What It Updates Globally",
+    "summary": "In Diameter and Max Path Sum, a node's subtree can *form a bend* (`left + val + right`) to update the global best, but it can only *return one arm* (`val + max(left, right)`) to its parent!",
+    "snippet": "def gain(node):\n    if not node: return 0\n    left = max(0, gain(node.left))\n    right = max(0, gain(node.right))\n    best = max(best, node.val + left + right)  # bend allowed\n    return node.val + max(left, right)         # single arm up"
+  },
+  "patterns": ["Tree DFS", "Tree BFS", "BST", "Subtree Return"]
+}

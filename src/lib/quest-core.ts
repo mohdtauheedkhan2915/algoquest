@@ -19,7 +19,8 @@ export function buildDailyQuestFromData(
   todayKey: string,
   publishedLevels: LoadedLevel[],
   gotchas: GotchaItem[],
-  dagData: DagDataSource
+  dagData: DagDataSource,
+  dailyGoal: number = 2
 ): DailyQuest {
   const unlockedLevels = publishedLevels.filter((lvl) => {
     const info = getLevelStatusWithData(lvl.slug, progressMap, mentorOverride, dagData);
@@ -57,7 +58,8 @@ export function buildDailyQuestFromData(
     return weight(pa.rating) - weight(pb.rating);
   });
 
-  // 1–2 new problems from unlocked levels filtered by pathMode
+  // Pick up to `dailyGoal` (1–3) new problems from unlocked levels filtered by pathMode
+  const goalCount = Math.max(1, Math.min(3, dailyGoal));
   const newProblems: LoadedProblem[] = [];
   for (const lvl of unlockedLevels) {
     const eligible = lvl.problems.filter((p) => (pathMode === 'core' ? p.path === 'core' : true));
@@ -65,13 +67,13 @@ export function buildDailyQuestFromData(
     const boss = eligible.find((p) => p.isBoss && !progressMap[p.id]);
 
     for (const p of unseenRegular) {
-      if (newProblems.length >= 2) break;
+      if (newProblems.length >= goalCount) break;
       newProblems.push(p);
     }
-    if (newProblems.length < 2 && unseenRegular.length === 0 && boss) {
+    if (newProblems.length < goalCount && unseenRegular.length === 0 && boss) {
       newProblems.push(boss);
     }
-    if (newProblems.length >= 2) break;
+    if (newProblems.length >= goalCount) break;
   }
 
   const allPublishedDone =

@@ -1,0 +1,277 @@
+[
+  {
+    "id": "lc-53",
+    "order": 1,
+    "title": "53. Maximum Subarray",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximum-subarray/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Kadane", "Greedy"],
+    "whyThisProblem": "Kadane's invariant is the cleanest greedy reset in DSA: drop any running prefix sum that turns negative.",
+    "hints": {
+      "observation": "Carrying a negative sum into the next element strictly hurts every subarray that extends from it.",
+      "pattern": "Track `cur = max(x, cur + x)` and `best = max(best, cur)`, both seeded with `nums[0]`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-53.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Seed with `nums[0]` (not `0`) so all-negative arrays return the largest single element."
+      }
+    }
+  },
+  {
+    "id": "lc-55",
+    "order": 2,
+    "title": "55. Jump Game",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/jump-game/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Reachability", "Greedy"],
+    "whyThisProblem": "Replaces O(n²) DP with a single `farthest` watermark invariant in five lines of code.",
+    "hints": {
+      "observation": "The reachable indices from the start always form a contiguous prefix `[0..farthest]`.",
+      "pattern": "Scan `i, jump in enumerate(nums)`: if `i > farthest`, return `False`; else `farthest = max(farthest, i + jump)`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-55.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Early-returning once `farthest >= len(nums) - 1` cuts unnecessary trailing work."
+      }
+    }
+  },
+  {
+    "id": "lc-45",
+    "order": 3,
+    "title": "45. Jump Game II",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/jump-game-ii/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Reachability", "Greedy"],
+    "whyThisProblem": "Shows how implicit BFS levels (`current_end` and `farthest`) give exact minimum jumps in O(1) space.",
+    "hints": {
+      "observation": "All indices reachable within `k` jumps sit inside one flat window `[..current_end]`.",
+      "pattern": "Loop `i` from `0` to `n - 2`; update `farthest = max(farthest, i + nums[i])`. When `i == current_end`, increment `jumps` and set `current_end = farthest`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-45.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Stop at `len(nums) - 1` so reaching the last index doesn't add an extra phantom jump."
+      }
+    }
+  },
+  {
+    "id": "lc-56",
+    "order": 4,
+    "title": "56. Merge Intervals",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/merge-intervals/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Intervals"],
+    "whyThisProblem": "The #1 most-asked interval problem in SWE interviews—lock in sort-by-start and overlap merging muscle memory.",
+    "hints": {
+      "observation": "Once sorted by start coordinate, an interval can only overlap with the very last interval in `merged`.",
+      "pattern": "Sort by `x[0]`; if `s <= merged[-1][1]`, extend `merged[-1][1] = max(merged[-1][1], e)`, else append `[s, e]`.",
+      "complexity": "Target: O(n log n) time, O(n) output space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-56.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Store fresh `[s, e]` pairs so caller input lists are never mutated."
+      }
+    }
+  },
+  {
+    "id": "lc-57",
+    "order": 5,
+    "title": "57. Insert Interval",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/insert-interval/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Intervals"],
+    "whyThisProblem": "Forces a clean 3-phase linear scan (strictly before, overlapping merge, strictly after) without re-sorting.",
+    "hints": {
+      "observation": "Input intervals are already sorted and disjoint, so partition them into left, overlapping, and right.",
+      "pattern": "Append intervals with `e < ns`; while `s <= ne`, absorb `ns = min(ns, s)` and `ne = max(ne, e)`; emit `[ns, ne]`, then append the rest.",
+      "complexity": "Target: O(n) time, O(n) output space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-57.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Three explicit `while` loops eliminate off-by-one insertion bugs."
+      }
+    }
+  },
+  {
+    "id": "cses-1629",
+    "order": 6,
+    "title": "Movie Festival",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1629",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Intervals", "Greedy"],
+    "whyThisProblem": "The textbook Activity Selection exchange argument at CSES scale (`N ≤ 2×10⁵`).",
+    "hints": {
+      "observation": "Picking the movie that finishes earliest always leaves a superset of remaining options.",
+      "pattern": "Sort by end time `e`; keep movie whenever `s >= last_end` and update `last_end = e`.",
+      "complexity": "Target: O(n log n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1629.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Sorting tuples `(end, start)` avoids Python lambda call overhead on 2×10⁵ items."
+      }
+    }
+  },
+  {
+    "id": "lc-435",
+    "order": 7,
+    "title": "435. Non-overlapping Intervals",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Intervals", "Greedy"],
+    "whyThisProblem": "Direct complement of Activity Selection: minimizing removals is identical to maximizing kept intervals.",
+    "hints": {
+      "observation": "When two intervals overlap, dropping the one that ends *later* strictly dominates dropping the earlier finisher.",
+      "pattern": "Sort by end time `e`; count `removed` whenever `s < prev_end`, otherwise update `prev_end = e`.",
+      "complexity": "Target: O(n log n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-435.py",
+        "time": "O(n log n)",
+        "space": "O(1)",
+        "note": "Touching intervals `[1,2]` and `[2,3]` do not overlap (`s < prev_end`)."
+      }
+    }
+  },
+  {
+    "id": "lc-452",
+    "order": 8,
+    "title": "452. Minimum Number of Arrows to Burst Balloons",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Intervals", "Greedy"],
+    "whyThisProblem": "Sharpens boundary discipline by flipping `<` (LC 435) to `>` for shared-endpoint bursts.",
+    "hints": {
+      "observation": "Shooting an arrow at the earliest right edge `x_end` bursts every overlapping balloon containing `x_end`.",
+      "pattern": "Sort by `x[1]`; seed `arrows = 1`, `arrow_x = points[0][1]`; fire a new arrow only when `s > arrow_x`.",
+      "complexity": "Target: O(n log n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-452.py",
+        "time": "O(n log n)",
+        "space": "O(1)",
+        "note": "Seed from `points[0][1]` so negative coordinates near `-2**31` work flawlessly."
+      }
+    }
+  },
+  {
+    "id": "lc-846",
+    "order": 9,
+    "title": "846. Hand of Straights",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/hand-of-straights/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Greedy"],
+    "whyThisProblem": "Drills forced-start greedy consumption: the smallest remaining card *must* begin a consecutive group.",
+    "hints": {
+      "observation": "Whatever minimum card still has count > 0 cannot sit in the middle of any valid consecutive run.",
+      "pattern": "Count with `Counter`; iterate `sorted(counts)`; if `need = counts[card] > 0`, subtract `need` from `card..card+groupSize-1`.",
+      "complexity": "Target: O(n log n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-846.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Check `len(hand) % groupSize != 0` up front for an instant O(1) exit."
+      }
+    }
+  },
+  {
+    "id": "lc-763",
+    "order": 10,
+    "title": "763. Partition Labels",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/partition-labels/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Greedy", "Intervals"],
+    "whyThisProblem": "Turns character spans `[first[c], last[c]]` into an implicit interval-merge scan in O(n) time.",
+    "hints": {
+      "observation": "A cut at index `i` is legal iff every letter seen so far has its last occurrence `<= i`.",
+      "pattern": "Precompute `last = {c: i for i, c in enumerate(s)}`; expand `end = max(end, last[ch])` and cut whenever `i == end`.",
+      "complexity": "Target: O(n) time, O(1) alphabet space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-763.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "At most 26 lowercase letters make the `last` dictionary O(1) space."
+      }
+    }
+  },
+  {
+    "id": "lc-134",
+    "order": 11,
+    "title": "134. Gas Station",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/gas-station/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Greedy", "Kadane"],
+    "whyThisProblem": "Combines a global feasibility check with a prefix-failure reset—proves why no station inside a failed segment can succeed.",
+    "hints": {
+      "observation": "If `sum(gas) < sum(cost)` no trip exists; otherwise if starting at `start` fails at station `i`, no index in `[start..i]` can reach `i + 1`.",
+      "pattern": "Track `total` and running `tank`; whenever `tank < 0`, reset `tank = 0` and set `start = i + 1`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-134.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Return `start` if `total >= 0` else `-1`—uniqueness is guaranteed when feasible."
+      }
+    }
+  }
+]

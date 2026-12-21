@@ -1,0 +1,25 @@
+{
+  "slug": "boss-gauntlet",
+  "stageId": "stage-2",
+  "order": 16,
+  "title": "Untagged 45-Min Boss Gauntlet",
+  "subtitle": "Mixed unseen Medium problems with pattern tags hidden until solved—real interview recognition under a timer.",
+  "status": "published",
+  "estimatedHours": 8,
+  "prerequisites": ["intervals-greedy", "tries-bits-math"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-721",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "deque-vs-list-pop0",
+    "shallow-copy-2d-grid",
+    "slicing-memory",
+    "recursion-limit"
+  ],
+  "dailyConcept": {
+    "title": "The 45-Minute Interview Protocol",
+    "summary": "Minutes 0–5: clarify constraints & edge cases. Minutes 5–15: choose the pattern from input size (`N`) and prove your invariant out loud. Minutes 15–35: write clean Python 3 without slicing or mutable aliasing traps. Minutes 35–45: dry-run edge cases by hand.",
+    "snippet": "# Pre-code checklist:\n# 1. What is N? -> target time complexity\n# 2. Empty / 1-item / duplicate / negative cases?\n# 3. Any deque, heapq, or [[0]*m for _ in range(n)] needed?"
+  },
+  "patterns": ["Mixed", "Sliding Window", "Graph BFS/DFS", "Union-Find", "DP", "Matrix"]
+}

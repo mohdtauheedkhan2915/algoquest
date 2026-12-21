@@ -223,6 +223,13 @@ export function App() {
             progressMap={state.problems}
             pathMode={state.preferences.pathMode}
             mentorOverride={state.preferences.mentorOverride}
+            dailyGoal={state.preferences.dailyGoal}
+            onChangeDailyGoal={(dailyGoal) =>
+              setState((prev) => ({
+                ...prev,
+                preferences: { ...prev.preferences, dailyGoal },
+              }))
+            }
             todayKey={todayKey}
             onOpenProblem={handleOpenProblem}
             onOpenLevelGuide={handleOpenLevelGuide}
@@ -251,6 +258,7 @@ export function App() {
                 preferences: {
                   ...prev.preferences,
                   mentorOverride: !prev.preferences.mentorOverride,
+                  gatesExplicit: true,
                 },
               }))
             }
