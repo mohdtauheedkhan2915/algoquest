@@ -1,0 +1,177 @@
+[
+  {
+    "id": "lc-20",
+    "order": 1,
+    "title": "20. Valid Parentheses",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Stack"],
+    "whyThisProblem": "Builds the classic LIFO matching invariant and catches unclosed openers at the end (`return not stack`).",
+    "hints": {
+      "observation": "The most recently opened bracket must always be the very next bracket to close.",
+      "pattern": "Use a stack and a closer-to-opener dictionary `{')': '(', ']': '[', '}': '{'}`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-20.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Check `not stack` before popping and `return not stack` at the end."
+      }
+    }
+  },
+  {
+    "id": "lc-155",
+    "order": 2,
+    "title": "155. Min Stack",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/min-stack/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Stack", "Design"],
+    "whyThisProblem": "Shows how pairing each pushed value with the prefix minimum supports O(1) rollback when popping.",
+    "hints": {
+      "observation": "The minimum among elements below index `i` never changes until elements are popped past `i`.",
+      "pattern": "Store `(val, min(val, prev_min))` tuples (or a parallel min-tracking stack).",
+      "complexity": "Target: O(1) per operation, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-155.py",
+        "time": "O(1) / op",
+        "space": "O(n)",
+        "note": "Tuple storage avoids synchronizing two separate lists."
+      }
+    }
+  },
+  {
+    "id": "lc-150",
+    "order": 3,
+    "title": "150. Evaluate Reverse Polish Notation",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Stack"],
+    "whyThisProblem": "Directly exposes Python's `-3 // 2 == -2` gotcha and reinforces right-then-left operand pop order.",
+    "hints": {
+      "observation": "Postfix notation guarantees operators always apply to the two most recent values on the stack.",
+      "pattern": "Push integers; on operator pop `b` then `a`, and for `/` truncate strictly toward zero.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-150.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Exact sign-corrected `abs(a) // abs(b)` truncates toward zero with zero float loss."
+      }
+    }
+  },
+  {
+    "id": "lc-739",
+    "order": 4,
+    "title": "739. Daily Temperatures",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/daily-temperatures/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Monotonic Stack"],
+    "whyThisProblem": "The cleanest textbook monotonic decreasing stack: each index enters once and resolves on its first warmer day.",
+    "hints": {
+      "observation": "Days still waiting for a warmer temperature always form a non-increasing sequence of temperatures.",
+      "pattern": "Store indices in a stack; while `temps[i] > temps[stack[-1]]`, pop `j` and set `ans[j] = i - j`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-739.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Storing indices instead of values lets you compute distances `i - j` directly."
+      }
+    }
+  },
+  {
+    "id": "lc-853",
+    "order": 5,
+    "title": "853. Car Fleet",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/car-fleet/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Stack", "Sorting"],
+    "whyThisProblem": "Combines sorting from front-to-back with a fleet arrival-time invariant where slower cars absorb faster followers.",
+    "hints": {
+      "observation": "Sort cars from closest to the target to farthest; a trailing car merges iff its arrival time `<=` the fleet ahead.",
+      "pattern": "Track `lead_time` (equivalent to a monotonic stack of arrival times) and increment fleet count only when `time > lead_time`.",
+      "complexity": "Target: O(n log n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-853.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Compressing the stack to a single `max_time` scalar works cleanly here."
+      }
+    }
+  },
+  {
+    "id": "cses-1645",
+    "order": 6,
+    "title": "Nearest Smaller Values",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1645",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Monotonic Stack"],
+    "whyThisProblem": "Light-CP twin of Daily Temperatures (strictly smaller to the left, 1-indexed) at N = 2×10⁵ scale.",
+    "hints": {
+      "observation": "Any earlier element `>= current` can never be the nearest strictly smaller value for current OR any future element.",
+      "pattern": "Maintain a strictly increasing stack of `(value, 1_based_idx)` pairs, popping `>= x` before reading top.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1645.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Note the strict `<` condition: equal values must be popped too!"
+      }
+    }
+  },
+  {
+    "id": "lc-84",
+    "order": 7,
+    "title": "84. Largest Rectangle in Histogram",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Monotonic Stack"],
+    "whyThisProblem": "The capstone monotonic-stack interview Hard: every popped bar immediately knows both its left and right strictly smaller boundaries.",
+    "hints": {
+      "observation": "When bar `h` is popped by a shorter bar at `i`, its valid horizontal span stretches strictly between the new stack top and `i`.",
+      "pattern": "Keep an increasing stack of bar indices; loop `i` through `len(heights)` with virtual height `0` at the end to flush all bars.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-84.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Width formula is `i` if stack is empty after popping, else `i - stack[-1] - 1`."
+      }
+    }
+  }
+]

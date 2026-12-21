@@ -1,0 +1,24 @@
+{
+  "slug": "arrays-strings-sim",
+  "stageId": "stage-0",
+  "order": 2,
+  "title": "Arrays, Strings & Simulation",
+  "subtitle": "Index discipline, 2D grids, frequency counting, and clean simulation without slicing traps.",
+  "status": "published",
+  "estimatedHours": 3,
+  "prerequisites": ["hello-world-logic"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "abc086-c",
+  "bossTimeLimitMinutes": 30,
+  "featuredGotchaIds": [
+    "shallow-copy-2d-grid",
+    "string-concatenation",
+    "slicing-memory"
+  ],
+  "dailyConcept": {
+    "title": "Simulate the State, Never Mutate While Iterating Blindly",
+    "summary": "Keep track of the minimal summary state (current run length, previous max, parity) instead of rebuilding arrays or concatenating strings inside loops.",
+    "snippet": "best = cur = 1\nfor i in range(1, len(s)):\n    cur = cur + 1 if s[i] == s[i - 1] else 1\n    if cur > best:\n        best = cur"
+  },
+  "patterns": ["Simulation", "Strings", "Running State", "Constructive", "2D Math", "Parity"]
+}

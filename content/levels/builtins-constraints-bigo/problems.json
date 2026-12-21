@@ -1,0 +1,202 @@
+[
+  {
+    "id": "cses-1621",
+    "order": 1,
+    "title": "Distinct Numbers",
+    "platform": "CSES",
+    "difficulty": "Easy",
+    "url": "https://cses.fi/problemset/task/1621",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Sorting", "Big-O Reduction"],
+    "whyThisProblem": "Highlights the real CP difference between average O(N) hashing and collision-proof O(N log N) sorting.",
+    "hints": {
+      "observation": "Duplicates become adjacent once sorted—so counting unique items is just counting transitions.",
+      "pattern": "Sort `nums` in-place and count indices where `nums[i] != nums[i - 1]` (safer against anti-hash tests than `set(nums)`).",
+      "complexity": "Target: O(n log n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1621.py",
+        "time": "O(n log n)",
+        "space": "O(1)",
+        "note": "Avoids rare CSES anti-hash test slowdowns on Python integer sets."
+      }
+    }
+  },
+  {
+    "id": "abc085-c",
+    "order": 2,
+    "title": "ABC085C — Otoshidama",
+    "platform": "AtCoder",
+    "difficulty": "Easy",
+    "url": "https://atcoder.jp/contests/abs/tasks/abc085_c",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Big-O Reduction"],
+    "whyThisProblem": "Teaches eliminating a redundant loop variable (`c = n - a - b`) to shrink O(N³) TLE down to instant O(N²).",
+    "hints": {
+      "observation": "Because `a + b + c == n` is fixed, choosing `a` and `b` uniquely locks in `c`.",
+      "pattern": "Iterate `a` and `b` (0..n), set `c = n - a - b`, and check `10000*a + 5000*b + 1000*c == y`.",
+      "complexity": "Target: O(n²) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/abc085-c.py",
+        "time": "O(n^2)",
+        "space": "O(1)",
+        "note": "For `n = 2000`, O(n³) is 8×10⁹ ops (TLE), while O(n²) is ≤ 2×10⁶ ops."
+      }
+    }
+  },
+  {
+    "id": "abc049-c",
+    "order": 3,
+    "title": "ABC049C — Daydream",
+    "platform": "AtCoder",
+    "difficulty": "Easy",
+    "url": "https://atcoder.jp/contests/abs/tasks/arc065_a",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Greedy", "Big-O Reduction"],
+    "whyThisProblem": "Shows why reversing the string resolves ambiguous prefixes (`dream` vs `dreamer`) in a single O(N) scan.",
+    "hints": {
+      "observation": "Forward matching is ambiguous (`dream` is a prefix of `dreamer`), but reversed words (`maerd`, `remaerd`, `esare`, `resare`) share no prefix!",
+      "pattern": "Walk an index from the end of `s`, greedily consuming matching suffixes without slicing.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/abc049-c.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "`s.endswith(word, 0, end)` checks suffixes without allocating slices!"
+      }
+    }
+  },
+  {
+    "id": "cses-1755",
+    "order": 4,
+    "title": "Palindrome Reorder",
+    "platform": "CSES",
+    "difficulty": "Easy",
+    "url": "https://cses.fi/problemset/task/1755",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Counter", "Greedy"],
+    "whyThisProblem": "Drills `Counter` frequency invariants and O(N) string construction with `''.join()` instead of `+=`.",
+    "hints": {
+      "observation": "A palindrome can contain at most ONE character with an odd frequency count.",
+      "pattern": "Count chars with `Counter(s)`. Reject if `odd_count > 1`; build `left` chunks (`ch * (cnt // 2)`), join, and mirror with `middle`.",
+      "complexity": "Target: O(n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1755.py",
+        "time": "O(n)",
+        "space": "O(n)",
+        "note": "Build half in a list and join once to stay strictly linear."
+      }
+    }
+  },
+  {
+    "id": "cses-1084",
+    "order": 5,
+    "title": "Apartments",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1084",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Sorting", "Greedy"],
+    "whyThisProblem": "Classic sorting + monotonic matching preview that bridges Stage 0 built-ins directly into Two Pointers.",
+    "hints": {
+      "observation": "Once applicants and apartments are both sorted ascending, the smallest feasible match is always optimal to take.",
+      "pattern": "Sort both arrays and advance index `i` (applicants) and `j` (apartments) greedily in one pass.",
+      "complexity": "Target: O(n log n + m log m) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1084.py",
+        "time": "O(n log n + m log m)",
+        "space": "O(1)",
+        "note": "In-place `.sort()` keeps memory tight even at 2×10⁵ elements."
+      }
+    }
+  },
+  {
+    "id": "cses-1090",
+    "order": 6,
+    "title": "Ferris Wheel",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1090",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Sorting", "Greedy"],
+    "whyThisProblem": "Trains pairing the heaviest remaining item with the lightest feasible partner—a staple greedy exchange pattern.",
+    "hints": {
+      "observation": "The heaviest child must ride in some gondola; pairing them with the lightest child gives the best chance of fitting two.",
+      "pattern": "Sort ascending; use `l = 0`, `r = n - 1`. Always seat `r`, and also advance `l` when `w[l] + w[r] <= x`.",
+      "complexity": "Target: O(n log n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1090.py",
+        "time": "O(n log n)",
+        "space": "O(1)",
+        "note": "Each loop iteration places `r` once, guaranteeing termination."
+      }
+    }
+  },
+  {
+    "id": "cses-1619",
+    "order": 7,
+    "title": "Restaurant Customers",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1619",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Event Sweep", "Sorting"],
+    "whyThisProblem": "Introduces the sweep-line event trick (`+1` arrival, `-1` departure) that solves half of all interval problems cleanly.",
+    "hints": {
+      "observation": "You don't need to track *which* customers are inside—only the running headcount when any arrival or departure occurs.",
+      "pattern": "Create events `(start, +1)` and `(end, -1)`, sort by time (departures `-1` before arrivals `+1` on ties), and track max running sum.",
+      "complexity": "Target: O(n log n) time, O(n) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1619.py",
+        "time": "O(n log n)",
+        "space": "O(n)",
+        "note": "Packing events as integers or `(t, delta)` tuples sorts cleanly in C."
+      }
+    }
+  },
+  {
+    "id": "cses-1630",
+    "order": 8,
+    "title": "Tasks and Deadlines",
+    "platform": "CSES",
+    "difficulty": "Medium",
+    "url": "https://cses.fi/problemset/task/1630",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Sorting", "Greedy"],
+    "whyThisProblem": "Tests whether you notice deadlines are purely additive constants—so shortest-duration-first maximizes total reward.",
+    "hints": {
+      "observation": "Write out total reward: `sum(deadlines) - sum(finish_times)`. Deadlines never change regardless of task order!",
+      "pattern": "To minimize total finish time, sort tasks ascending by duration and accumulate the running time.",
+      "complexity": "Target: O(n log n) time, O(1) extra space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/cses-1630.py",
+        "time": "O(n log n)",
+        "space": "O(1)",
+        "note": "Exchange argument: swapping two adjacent tasks always prefers the shorter one first."
+      }
+    }
+  }
+]

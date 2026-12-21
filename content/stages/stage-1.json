@@ -20,7 +20,7 @@
     {
       "slug": "two-pointers-sliding-window",
       "title": "Two Pointers & Sliding Window",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 8,
       "targetCore": 5,
       "prerequisites": ["hashing-prefix-sums"],
@@ -38,7 +38,7 @@
     {
       "slug": "stacks-queues",
       "title": "Stacks & Queues",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 7,
       "targetCore": 4,
       "prerequisites": ["two-pointers-sliding-window"],

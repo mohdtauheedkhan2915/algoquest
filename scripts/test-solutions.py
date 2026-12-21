@@ -261,6 +261,249 @@ def test_cses_1085() -> None:
     assert m.solve([1, 2, 3, 4, 5], 5) == 5
 
 
+# --- Level 4: Arrays, Strings & Simulation ---
+
+def test_abc083_b() -> None:
+    m = load_solution("abc083-b")
+    assert m.solve(20, 2, 5) == 84
+    assert m.solve(10, 1, 2) == 13
+    assert m.solve(100, 4, 16) == 4554
+
+
+def test_abc088_b() -> None:
+    m = load_solution("abc088-b")
+    assert m.solve([3, 1]) == 2
+    assert m.solve([2, 7, 4]) == 5
+    assert m.solve([20, 18, 2, 18]) == 18
+
+
+def test_abc085_b() -> None:
+    m = load_solution("abc085-b")
+    assert m.solve([10, 8, 8, 6]) == 3
+    assert m.solve([15, 15, 15]) == 1
+    assert m.solve([50, 30, 50, 100, 50, 80, 30]) == 4
+
+
+def test_cses_1069() -> None:
+    m = load_solution("cses-1069")
+    assert m.solve("ATTCGGGA") == 3
+    assert m.solve("AAAA") == 4
+    assert m.solve("A") == 1
+    assert m.solve("") == 0
+
+
+def test_cses_1094() -> None:
+    m = load_solution("cses-1094")
+    assert m.solve([3, 2, 5, 1, 7]) == 5
+    assert m.solve([1, 2, 3]) == 0
+    assert m.solve([10]) == 0
+
+
+def test_cses_1070() -> None:
+    m = load_solution("cses-1070")
+    assert m.solve(1) == [1]
+    assert m.solve(2) is None
+    assert m.solve(3) is None
+    for n in (4, 5, 10):
+        perm = m.solve(n)
+        assert perm is not None and sorted(perm) == list(range(1, n + 1))
+        assert all(abs(perm[i] - perm[i - 1]) > 1 for i in range(1, n))
+
+
+def test_cses_1071() -> None:
+    m = load_solution("cses-1071")
+    assert m.solve(2, 3) == 8
+    assert m.solve(1, 1) == 1
+    assert m.solve(4, 2) == 15
+    assert m.solve(3, 1) == 5
+    assert m.solve(10**9, 1) == 10**18
+
+
+def test_abc086_c() -> None:
+    m = load_solution("abc086-c")
+    assert m.solve([(3, 1, 2), (6, 1, 1)]) is True
+    assert m.solve([(2, 100, 100)]) is False
+    assert m.solve([(5, 1, 1), (100, 1, 1)]) is False
+
+
+# --- Level 5: Built-ins, Constraints & Big-O ---
+
+def test_cses_1621() -> None:
+    m = load_solution("cses-1621")
+    assert m.solve([2, 3, 2, 2, 3]) == 2
+    assert m.solve([7]) == 1
+    assert m.solve([]) == 0
+
+
+def test_abc085_c() -> None:
+    m = load_solution("abc085-c")
+    for n, y in [(9, 45000), (1000, 1234000)]:
+        a, b, c = m.solve(n, y)
+        assert a >= 0 and b >= 0 and c >= 0
+        assert a + b + c == n and 10000 * a + 5000 * b + 1000 * c == y
+    assert m.solve(20, 196000) == (-1, -1, -1)
+
+
+def test_abc049_c() -> None:
+    m = load_solution("abc049-c")
+    assert m.solve("erasedream") is True
+    assert m.solve("dreameraser") is True
+    assert m.solve("dreamerer") is False
+    assert m.solve("dreamererase") is True
+
+
+def test_cses_1755() -> None:
+    m = load_solution("cses-1755")
+    res = m.solve("AAAACACBA")
+    assert res == res[::-1] and sorted(res) == sorted("AAAACACBA")
+    assert m.solve("ABC") == "NO SOLUTION"
+    assert m.solve("A") == "A"
+
+
+def test_cses_1084() -> None:
+    m = load_solution("cses-1084")
+    assert m.solve([60, 45, 80, 60], [30, 60, 75], 5) == 2
+    assert m.solve([10, 20], [30, 40], 5) == 0
+
+
+def test_cses_1090() -> None:
+    m = load_solution("cses-1090")
+    assert m.solve([7, 2, 3, 9], 10) == 3
+    assert m.solve([5, 5, 5], 10) == 2
+    assert m.solve([10], 10) == 1
+
+
+def test_cses_1619() -> None:
+    m = load_solution("cses-1619")
+    assert m.solve([(5, 8), (2, 4), (3, 9)]) == 2
+    assert m.solve([(1, 5), (5, 10)]) == 1
+
+
+def test_cses_1630() -> None:
+    m = load_solution("cses-1630")
+    assert m.solve([(6, 10), (8, 15), (5, 12)]) == 2
+    assert m.solve([(3, 10)]) == 7
+
+
+# --- Level 6: Two Pointers & Sliding Window ---
+
+def test_lc_125() -> None:
+    m = load_solution("lc-125")
+    assert m.solve("A man, a plan, a canal: Panama") is True
+    assert m.solve("race a car") is False
+    assert m.solve(" ") is True
+
+
+def test_lc_121() -> None:
+    m = load_solution("lc-121")
+    assert m.solve([7, 1, 5, 3, 6, 4]) == 5
+    assert m.solve([7, 6, 4, 3, 1]) == 0
+    assert m.solve([]) == 0
+
+
+def test_lc_167() -> None:
+    m = load_solution("lc-167")
+    assert m.solve([2, 7, 11, 15], 9) == [1, 2]
+    assert m.solve([2, 3, 4], 6) == [1, 3]
+    assert m.solve([-1, 0], -1) == [1, 2]
+
+
+def test_lc_15() -> None:
+    m = load_solution("lc-15")
+    assert m.solve([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]]
+    assert m.solve([0, 1, 1]) == []
+    assert m.solve([0, 0, 0, 0]) == [[0, 0, 0]]
+
+
+def test_lc_11() -> None:
+    m = load_solution("lc-11")
+    assert m.solve([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+    assert m.solve([1, 1]) == 1
+
+
+def test_lc_3() -> None:
+    m = load_solution("lc-3")
+    assert m.solve("abcabcbb") == 3
+    assert m.solve("bbbbb") == 1
+    assert m.solve("pwwkew") == 3
+    assert m.solve("abba") == 2
+    assert m.solve("") == 0
+
+
+def test_lc_42() -> None:
+    m = load_solution("lc-42")
+    assert m.solve([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) == 6
+    assert m.solve([4, 2, 0, 3, 2, 5]) == 9
+    assert m.solve([1, 2]) == 0
+
+
+def test_lc_76() -> None:
+    m = load_solution("lc-76")
+    assert m.solve("ADOBECODEBANC", "ABC") == "BANC"
+    assert m.solve("a", "a") == "a"
+    assert m.solve("a", "aa") == ""
+
+
+# --- Level 7: Stacks & Queues ---
+
+def test_lc_20() -> None:
+    m = load_solution("lc-20")
+    assert m.solve("()[]{}") is True
+    assert m.solve("([{}])") is True
+    assert m.solve("(]") is False
+    assert m.solve("(((") is False
+
+
+def test_lc_155() -> None:
+    m = load_solution("lc-155")
+    res = m.solve([
+        ("push", -2),
+        ("push", 0),
+        ("push", -3),
+        ("getMin", None),
+        ("pop", None),
+        ("top", None),
+        ("getMin", None),
+    ])
+    assert res == [None, None, None, -3, None, 0, -2]
+
+
+def test_lc_150() -> None:
+    m = load_solution("lc-150")
+    assert m.solve(["2", "1", "+", "3", "*"]) == 9
+    assert m.solve(["4", "13", "5", "/", "+"]) == 6
+    assert m.solve(["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]) == 22
+    assert m.solve(["-3", "2", "/"]) == -1
+
+
+def test_lc_739() -> None:
+    m = load_solution("lc-739")
+    assert m.solve([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+    assert m.solve([30, 40, 50, 60]) == [1, 1, 1, 0]
+    assert m.solve([60, 50, 40]) == [0, 0, 0]
+
+
+def test_lc_853() -> None:
+    m = load_solution("lc-853")
+    assert m.solve(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]) == 3
+    assert m.solve(10, [3], [3]) == 1
+    assert m.solve(100, [0, 2, 4], [4, 2, 1]) == 1
+
+
+def test_cses_1645() -> None:
+    m = load_solution("cses-1645")
+    assert m.solve([2, 5, 1, 4, 8, 3, 2, 5]) == [0, 1, 0, 3, 4, 3, 3, 7]
+    assert m.solve([5, 5, 5]) == [0, 0, 0]
+
+
+def test_lc_84() -> None:
+    m = load_solution("lc-84")
+    assert m.solve([2, 1, 5, 6, 2, 3]) == 10
+    assert m.solve([2, 4]) == 4
+    assert m.solve([0]) == 0
+    assert m.solve([5, 5, 5]) == 15
+
+
 TESTED_SOLUTION_IDS = {
     "hr-py-hello-world",
     "hr-py-if-else",
@@ -289,6 +532,38 @@ TESTED_SOLUTION_IDS = {
     "lc-875",
     "cses-1620",
     "cses-1085",
+    # Wave 1
+    "abc083-b",
+    "abc088-b",
+    "abc085-b",
+    "cses-1069",
+    "cses-1094",
+    "cses-1070",
+    "cses-1071",
+    "abc086-c",
+    "cses-1621",
+    "abc085-c",
+    "abc049-c",
+    "cses-1755",
+    "cses-1084",
+    "cses-1090",
+    "cses-1619",
+    "cses-1630",
+    "lc-125",
+    "lc-121",
+    "lc-167",
+    "lc-15",
+    "lc-11",
+    "lc-3",
+    "lc-42",
+    "lc-76",
+    "lc-20",
+    "lc-155",
+    "lc-150",
+    "lc-739",
+    "lc-853",
+    "cses-1645",
+    "lc-84",
 }
 
 

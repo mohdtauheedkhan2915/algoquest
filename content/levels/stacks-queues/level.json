@@ -1,0 +1,24 @@
+{
+  "slug": "stacks-queues",
+  "stageId": "stage-1",
+  "order": 7,
+  "title": "Stacks & Queues",
+  "subtitle": "Valid parentheses, monotonic stacks/deques, and O(1) queue discipline.",
+  "status": "published",
+  "estimatedHours": 4,
+  "prerequisites": ["two-pointers-sliding-window"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "lc-84",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "deque-vs-list-pop0",
+    "floor-division-negative",
+    "recursion-limit"
+  ],
+  "dailyConcept": {
+    "title": "Monotonic Stacks Answer 'Next Greater / Smaller' in O(N)",
+    "summary": "Each index is pushed onto the stack once and popped at most once—amortized O(1) per item. Whenever a new element resolves waiting indices, pop them right away!",
+    "snippet": "stack: list[int] = []  # store INDICES, not just values\nfor i, x in enumerate(arr):\n    while stack and arr[stack[-1]] < x:\n        j = stack.pop()\n        ans[j] = i - j\n    stack.append(i)"
+  },
+  "patterns": ["Stack", "Monotonic Stack", "Design", "Sorting"]
+}

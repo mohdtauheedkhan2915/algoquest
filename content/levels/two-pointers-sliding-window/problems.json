@@ -1,0 +1,202 @@
+[
+  {
+    "id": "lc-125",
+    "order": 1,
+    "title": "125. Valid Palindrome",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/valid-palindrome/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Two Pointers"],
+    "whyThisProblem": "Cleanest introduction to inward two-pointer scanning with O(1) extra space instead of building a filtered copy.",
+    "hints": {
+      "observation": "You can ignore non-alphanumeric characters on the fly without allocating a cleaned string.",
+      "pattern": "Start `l = 0`, `r = len(s) - 1`; skip non-`.isalnum()` chars, compare `.lower()`, and converge inward.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-125.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "In-place pointer skipping beats filtering into a brand-new list/string."
+      }
+    }
+  },
+  {
+    "id": "lc-121",
+    "order": 2,
+    "title": "121. Best Time to Buy and Sell Stock",
+    "platform": "LeetCode",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Sliding Window", "Greedy"],
+    "whyThisProblem": "Drills resetting the left pointer (`buy`) instantly whenever a strictly cheaper price appears.",
+    "hints": {
+      "observation": "If today's price is cheaper than any prior day, today dominates every previous buy day for all future sells.",
+      "pattern": "Track `min_price` so far (left pointer) and update `best = max(best, price - min_price)`.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-121.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Equivalent to tracking the lowest valley to the left of each peak."
+      }
+    }
+  },
+  {
+    "id": "lc-167",
+    "order": 3,
+    "title": "167. Two Sum II - Input Array Is Sorted",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Two Pointers", "Sorted Array"],
+    "whyThisProblem": "Contrasts Hashing Two Sum with sorted Two Pointers—trading `O(N)` memory down to `O(1)` using monotonicity.",
+    "hints": {
+      "observation": "If `nums[l] + nums[r]` is too large, decreasing `l` is impossible and increasing `l` only makes it larger—so `r` must drop.",
+      "pattern": "Opposite-end pointers returning 1-indexed `[l + 1, r + 1]` on match.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-167.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Remember LeetCode 167 returns 1-indexed positions."
+      }
+    }
+  },
+  {
+    "id": "lc-15",
+    "order": 4,
+    "title": "15. 3Sum",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/3sum/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Two Pointers", "Sorted Array"],
+    "whyThisProblem": "Mastery check for duplicate-free sorting + inner two-pointer sweeping—one of the most frequently asked Mediums.",
+    "hints": {
+      "observation": "Once sorted, fixing `nums[i]` reduces finding `nums[l] + nums[r] == -nums[i]` to Two Sum II.",
+      "pattern": "Sort ascending; skip duplicate `i`, break early if `nums[i] > 0`, and skip duplicate `l`/`r` after recording a triplet.",
+      "complexity": "Target: O(n²) time, O(1) extra space (excluding output)."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-15.py",
+        "time": "O(n^2)",
+        "space": "O(1)",
+        "note": "Breaking when `nums[i] > 0` safely prunes because all remaining values are positive."
+      }
+    }
+  },
+  {
+    "id": "lc-11",
+    "order": 5,
+    "title": "11. Container With Most Water",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/container-with-most-water/",
+    "path": "core",
+    "isBoss": false,
+    "patterns": ["Two Pointers", "Greedy"],
+    "whyThisProblem": "Teaches proving *why* moving the shorter boundary never discards the global optimum.",
+    "hints": {
+      "observation": "Width shrinks by 1 every step, so moving the taller wall can only maintain or lower `min(height[l], height[r])`.",
+      "pattern": "Start at `(0, n - 1)`, compute area, and always move the pointer with the smaller height inward.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-11.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Simple 10-line loop once you prove the shorter-wall bottleneck argument."
+      }
+    }
+  },
+  {
+    "id": "lc-3",
+    "order": 6,
+    "title": "3. Longest Substring Without Repeating Characters",
+    "platform": "LeetCode",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Sliding Window"],
+    "whyThisProblem": "The iconic variable sliding window problem: jumping `left` past the last-seen duplicate index in O(1).",
+    "hints": {
+      "observation": "When `s[right]` was last seen inside the current window (`last[ch] >= left`), jump `left` directly to `last[ch] + 1`.",
+      "pattern": "Maintain `last_seen: dict[str, int]` and track `max(best, right - left + 1)`.",
+      "complexity": "Target: O(n) time, O(σ) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-3.py",
+        "time": "O(n)",
+        "space": "O(sigma)",
+        "note": "Checking `last[ch] >= left` ensures stale indices behind `left` never pull `left` backward."
+      }
+    }
+  },
+  {
+    "id": "lc-42",
+    "order": 7,
+    "title": "42. Trapping Rain Water",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/trapping-rain-water/",
+    "path": "full",
+    "isBoss": false,
+    "patterns": ["Two Pointers", "Greedy"],
+    "whyThisProblem": "Turns the O(N) prefix-max/suffix-max array insight into an O(1)-space two-pointer squeeze.",
+    "hints": {
+      "observation": "Water above `i` is `min(max_left[i], max_right[i]) - height[i]`. Whichever side has the smaller running max determines its own water level immediately!",
+      "pattern": "Track `left_max` and `right_max` with inward pointers `l`, `r`, advancing the smaller max side.",
+      "complexity": "Target: O(n) time, O(1) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-42.py",
+        "time": "O(n)",
+        "space": "O(1)",
+        "note": "Zero extra arrays needed—compare `left_max <= right_max` cleanly."
+      }
+    }
+  },
+  {
+    "id": "lc-76",
+    "order": 8,
+    "title": "76. Minimum Window Substring",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/minimum-window-substring/",
+    "path": "core",
+    "isBoss": true,
+    "patterns": ["Sliding Window"],
+    "whyThisProblem": "The gold-standard sliding-window Hard: combines `need`/`window` dicts, a `formed` counter, and index-only best tracking.",
+    "hints": {
+      "observation": "Track how many *distinct* characters from `t` currently meet their required multiplicity (`formed == required`).",
+      "pattern": "Expand `right` until `formed == required`, then shrink `left` while recording `(best_len, best_l)` until a required char drops below count.",
+      "complexity": "Target: O(|s| + |t|) time, O(|s| + |t|) space."
+    },
+    "solutions": {
+      "python": {
+        "file": "solutions/python/lc-76.py",
+        "time": "O(|s| + |t|)",
+        "space": "O(|s| + |t|)",
+        "note": "Slice `s[best_l : best_l + best_len]` only once at the return statement."
+      }
+    }
+  }
+]

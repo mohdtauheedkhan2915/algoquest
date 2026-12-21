@@ -1,0 +1,24 @@
+{
+  "slug": "two-pointers-sliding-window",
+  "stageId": "stage-1",
+  "order": 5,
+  "title": "Two Pointers & Sliding Window",
+  "subtitle": "Opposite-end squeezing, fixed/variable windows, and monotonic window validity.",
+  "status": "published",
+  "estimatedHours": 4,
+  "prerequisites": ["hashing-prefix-sums"],
+  "visualDiagramId": "prefix-sum",
+  "bossProblemId": "lc-76",
+  "bossTimeLimitMinutes": 45,
+  "featuredGotchaIds": [
+    "slicing-memory",
+    "string-concatenation",
+    "deque-vs-list-pop0"
+  ],
+  "dailyConcept": {
+    "title": "Move Only the Pointer That Guarantees No Missed Answer",
+    "summary": "In opposite-end two pointers, always advance the side that is strictly bottlenecked (like the shorter wall in Container With Most Water). In sliding windows, expand right until invalid/valid, then shrink left while maintaining your count invariant.",
+    "snippet": "left = 0\nfor right, x in enumerate(nums):\n    add(x)\n    while invalid():\n        remove(nums[left])\n        left += 1\n    best = max(best, right - left + 1)"
+  },
+  "patterns": ["Two Pointers", "Sliding Window", "Sorted Array", "Greedy"]
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "builtins-constraints-bigo",
+  "stageId": "stage-0",
+  "order": 3,
+  "title": "Built-ins, Constraints & Big-O",
+  "subtitle": "Reading N ≤ 10⁵ limits, Python ops/sec budgets, sorting keys, and core Python gotchas.",
+  "status": "published",
+  "estimatedHours": 3,
+  "prerequisites": ["arrays-strings-sim"],
+  "visualDiagramId": "logic-budget",
+  "bossProblemId": "cses-1630",
+  "bossTimeLimitMinutes": 35,
+  "featuredGotchaIds": [
+    "string-concatenation",
+    "slicing-memory",
+    "deque-vs-list-pop0"
+  ],
+  "dailyConcept": {
+    "title": "Sort & Sweep Beats O(N²) Every Time",
+    "summary": "Python's Timsort runs in optimized C—sorting 200,000 items takes a fraction of a second and unlocks clean O(N) linear scans and greedy proofs.",
+    "snippet": "# Event sweep (start=+1, end=-1): sort tuples in C!\nevents.sort(key=lambda e: (e[0], e[1]))\ncur = best = 0\nfor _, delta in events:\n    cur += delta\n    if cur > best:\n        best = cur"
+  },
+  "patterns": ["Sorting", "Big-O Reduction", "Counter", "Event Sweep", "Greedy"]
+}

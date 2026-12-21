@@ -20,7 +20,7 @@
     {
       "slug": "arrays-strings-sim",
       "title": "Arrays, Strings & Simulation",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 8,
       "targetCore": 5,
       "prerequisites": ["hello-world-logic"],
@@ -29,7 +29,7 @@
     {
       "slug": "builtins-constraints-bigo",
       "title": "Built-ins, Constraints & Big-O",
-      "status": "planned",
+      "status": "published",
       "targetTotal": 8,
       "targetCore": 5,
       "prerequisites": ["arrays-strings-sim"],
