@@ -1,4 +1,4 @@
-import { allProblems } from '../lib/content';
+import { allProblems, manifest, publishedLevels } from '../lib/content';
 import { RATING_META } from '../lib/sm2';
 import type { PathMode, ProblemProgress } from '../types/progress';
 
@@ -46,7 +46,7 @@ export function ProgressStrip({ progressMap, pathMode }: ProgressStripProps) {
         <div className="min-w-0 flex-1 space-y-2 md:max-w-sm">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-xs font-semibold text-ink">
-              {pathMode === 'core' ? 'Core Path' : 'Full Path'} Progress
+              {pathMode === 'core' ? 'Core' : 'Full'} · Live Slice ({publishedLevels.length}/{manifest.targets.mainLevels})
             </span>
             <span className="font-mono text-xs text-ink-muted">
               <strong className="text-brand">{overallPct}%</strong> · {solved}/{total} solved

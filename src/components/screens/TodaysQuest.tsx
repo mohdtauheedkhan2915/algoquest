@@ -2,16 +2,18 @@ import { useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
 import { canonicalPythonGotchas } from '../../lib/content';
 import { buildDailyQuest } from '../../lib/quest';
-import { daysBetween, RATING_META, toLocalDateKey } from '../../lib/sm2';
+import { daysBetween, RATING_META } from '../../lib/sm2';
 import { getDifficultyBadgeClass, getPlatformDotClass } from '../../lib/styles';
 import type { LoadedProblem } from '../../types/content';
 import type { PathMode, ProblemProgress } from '../../types/progress';
 import { ProgressStrip } from '../ProgressStrip';
+import { PythonCode } from '../PythonCode';
 
 interface TodaysQuestProps {
   progressMap: Record<string, ProblemProgress>;
   pathMode: PathMode;
   mentorOverride: boolean;
+  todayKey: string;
   onOpenProblem: (problem: LoadedProblem) => void;
   onOpenLevelGuide: (levelSlug: string) => void;
   onOpenSkillTree: () => void;
@@ -21,17 +23,16 @@ export function TodaysQuest({
   progressMap,
   pathMode,
   mentorOverride,
+  todayKey,
   onOpenProblem,
   onOpenLevelGuide,
   onOpenSkillTree,
 }: TodaysQuestProps) {
   const [showGotcha, setShowGotcha] = useState(false);
-  const todayKey = toLocalDateKey();
   const quest = buildDailyQuest(progressMap, pathMode, mentorOverride, todayKey);
 
   return (
     <div className="animate-fade-up mx-auto max-w-4xl space-y-7">
-      {/* Header */}
       <header className="space-y-1">
         <p className="font-mono text-xs text-ink-subtle">{todayKey}</p>
         <h1 className="text-2xl font-bold tracking-tight text-ink">
@@ -42,7 +43,6 @@ export function TodaysQuest({
         </p>
       </header>
 
-      {/* Apna College–inspired Overall + Easy/Medium/Hard Progress Strip */}
       <ProgressStrip progressMap={progressMap} pathMode={pathMode} />
 
       {/* New Problems */}
@@ -103,7 +103,7 @@ export function TodaysQuest({
                   </p>
                   <p className="text-xs leading-relaxed text-ink-muted">
                     {prob.isBoss
-                      ? 'Pattern tags stay hidden until attempted.'
+                      ? 'Pattern tags stay hidden until solved.'
                       : prob.whyThisProblem}
                   </p>
                 </div>
@@ -196,6 +196,7 @@ export function TodaysQuest({
           <button
             type="button"
             onClick={() => setShowGotcha((v) => !v)}
+            aria-expanded={showGotcha}
             className="flex w-full items-center justify-between text-left"
           >
             <div>
@@ -214,7 +215,7 @@ export function TodaysQuest({
             <div className="space-y-2 pt-1">
               <p className="text-xs leading-relaxed text-ink-muted">{quest.dailyGotcha.summary}</p>
               <pre className="code-block overflow-x-auto rounded-lg border border-line p-2.5 text-[11px] leading-relaxed">
-                <code>{quest.dailyGotcha.fix}</code>
+                <PythonCode code={quest.dailyGotcha.fix} />
               </pre>
             </div>
           )}

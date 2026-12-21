@@ -36,6 +36,9 @@ jobs:
       - name: Validate curriculum content & DAG
         run: npm run validate
 
+      - name: Run unit tests (SM-2, DAG, Quest, Storage)
+        run: npm run test:unit
+
       - name: Verify Python solutions with pytest
         run: pytest scripts/test-solutions.py -v
 

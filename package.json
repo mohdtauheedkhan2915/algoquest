@@ -11,8 +11,9 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-content.ts",
     "check:links": "tsx scripts/check-links.ts",
+    "test:unit": "tsx --test tests/lib.test.ts",
     "test:solutions": "python3 scripts/test-solutions.py",
-    "check": "npm run validate && npm run test:solutions && npm run typecheck && npm run build"
+    "check": "npm run validate && npm run test:unit && npm run test:solutions && npm run typecheck && npm run build"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

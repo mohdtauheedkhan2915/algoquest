@@ -12,6 +12,14 @@ export interface RatingEvent {
   at: string;
   rating: MasteryRating;
   intervalDays: number;
+  /** Optional snapshot of state BEFORE this event so same-day re-ratings can replace cleanly. */
+  prevSnapshot?: {
+    rating: MasteryRating;
+    ease: number;
+    repetitions: number;
+    intervalDays: number;
+    dueAt: string;
+  } | null;
 }
 
 export interface ProblemProgress {
@@ -22,8 +30,9 @@ export interface ProblemProgress {
   intervalDays: number;
   dueAt: string; // YYYY-MM-DD (local date)
   lastRatedAt: string; // ISO timestamp
-  hintsRevealed: number; // 0..3 max ever used on latest attempt
+  hintsRevealed: number; // 0..3 max used on latest/recorded attempt
   solutionViewed: boolean;
+  tagsRevealed?: boolean;
   history: RatingEvent[];
 }
 
@@ -41,9 +50,6 @@ export interface UserPreferences {
 export interface ProgressStateV1 {
   schemaVersion: 1;
   updatedAt: string;
-  xp: number;
   problems: Record<string, ProblemProgress>;
-  /** Map of local date YYYY-MM-DD -> count of ratings logged */
-  activityByDate: Record<string, number>;
   preferences: UserPreferences;
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, ExternalLink, Lock } from 'lucide-react';
 import { levelBySlug, stages, stubBySlug } from '../../lib/content';
-import { getLevelProgressRatio, getLevelStatus } from '../../lib/dag';
+import { findFrontierLevelSlug, getLevelProgressRatio, getLevelStatus } from '../../lib/dag';
 import { RATING_META } from '../../lib/sm2';
 import { getDifficultyBadgeClass, getPlatformDotClass, getPlatformTextClass } from '../../lib/styles';
 import type { LoadedProblem } from '../../types/content';
@@ -29,9 +29,9 @@ export function SkillTree({
   onOpenLevel,
   onOpenProblem,
 }: SkillTreeProps) {
-  // Apna College DSA Sheet–style collapsible topic accordions (first live topic expanded)
+  // Default-expand the learner's current unlocked frontier level instead of hardcoding Stage 0
   const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(
-    () => new Set(['hello-world-logic'])
+    () => new Set([findFrontierLevelSlug(progressMap, mentorOverride)])
   );
 
   const toggleExpanded = (slug: string) => {
@@ -111,7 +111,7 @@ export function SkillTree({
                   <span className="text-xs text-ink-subtle">
                     {isVault
                       ? 'Beyond standard SWE interview scope'
-                      : `${pathMode === 'core' ? `${stage.targetCore} Core` : `${stage.targetProblems} Full`} target`}
+                      : `${pathMode === 'core' ? `${stage.targetCore} Core` : `${stage.targetProblems} Full`} roadmap target`}
                   </span>
                 </div>
 
@@ -173,6 +173,7 @@ export function SkillTree({
                             type="button"
                             disabled={!info.isPublished}
                             onClick={() => info.isPublished && toggleExpanded(lvl.slug)}
+                            aria-expanded={info.isPublished ? isOpen : undefined}
                             className="flex min-w-0 flex-1 items-start gap-3 text-left disabled:cursor-default"
                           >
                             <span className="mt-0.5 text-ink-subtle">
@@ -254,95 +255,192 @@ export function SkillTree({
                           </div>
                         </div>
 
-                        {/* Apna College DSA Sheet–style inline problems table */}
                         {isOpen && loadedLevel && (
-                          <div className="overflow-x-auto border-t border-line">
-                            <table className="w-full min-w-[620px] text-left text-xs">
-                              <thead className="border-b border-line bg-surface-elevated text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
-                                <tr>
-                                  <th className="w-24 px-5 py-2.5">Status</th>
-                                  <th className="px-3 py-2.5">Problem</th>
-                                  <th className="w-24 px-3 py-2.5">Difficulty</th>
-                                  <th className="w-28 px-3 py-2.5">Platform</th>
-                                  <th className="w-24 px-5 py-2.5 text-right">Action</th>
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-line">
-                                {topicProblems.map((prob) => {
-                                  const prog = progressMap[prob.id];
-                                  const meta = prog ? RATING_META[prog.rating] : null;
-                                  return (
-                                    <tr
-                                      key={prob.id}
-                                      className={`transition hover:bg-surface-elevated ${
-                                        prob.isBoss ? 'border-l-4 border-l-amber-500 bg-amber-50/25 dark:bg-amber-950/10' : ''
-                                      }`}
-                                    >
-                                      <td className="px-5 py-3">
-                                        {meta ? (
-                                          <span
-                                            className={`inline-flex rounded border px-2 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}
-                                          >
-                                            {meta.shortLabel}
-                                          </span>
-                                        ) : (
-                                          <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-line-strong" title="Not attempted" />
-                                        )}
-                                      </td>
-                                      <td className="px-3 py-3">
-                                        <button
-                                          type="button"
-                                          disabled={!interactive}
-                                          onClick={() => onOpenProblem(prob)}
-                                          className="text-left font-medium text-ink hover:text-brand disabled:opacity-50"
-                                        >
-                                          {prob.title}
-                                          {prob.isBoss && (
-                                            <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                                              Boss · Untagged
-                                            </span>
-                                          )}
-                                        </button>
-                                        <p className="mt-0.5 line-clamp-1 text-[11px] text-ink-subtle">
-                                          {prob.isBoss && !prog
-                                            ? 'Tags hidden until attempted — unlocks downstream levels.'
-                                            : prob.whyThisProblem}
-                                        </p>
-                                      </td>
-                                      <td className="px-3 py-3">
+                          <div className="border-t border-line">
+                            {/* Mobile stacked cards (zero horizontal scroll) */}
+                            <div className="divide-y divide-line sm:hidden">
+                              {topicProblems.map((prob) => {
+                                const prog = progressMap[prob.id];
+                                const meta = prog ? RATING_META[prog.rating] : null;
+                                const maskBoss =
+                                  prob.isBoss &&
+                                  !(prog && RATING_META[prog.rating].grantsMasteryCredit);
+                                return (
+                                  <div
+                                    key={prob.id}
+                                    className={`space-y-2 p-4 ${
+                                      prob.isBoss
+                                        ? 'border-l-4 border-l-amber-500 bg-amber-50/25 dark:bg-amber-950/10'
+                                        : ''
+                                    }`}
+                                  >
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      {meta ? (
                                         <span
-                                          className={`inline-flex rounded-md border px-2 py-0.5 text-[11px] font-medium ${getDifficultyBadgeClass(prob.difficulty)}`}
+                                          className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}
                                         >
-                                          {prob.difficulty}
+                                          {meta.shortLabel}
                                         </span>
-                                      </td>
-                                      <td className="px-3 py-3">
-                                        <a
-                                          href={prob.url}
-                                          target="_blank"
-                                          rel="noreferrer"
-                                          className={`inline-flex items-center gap-1.5 font-medium hover:underline ${getPlatformTextClass(prob.platform)}`}
-                                        >
-                                          <span className={`h-2 w-2 rounded-full ${getPlatformDotClass(prob.platform)}`} />
-                                          {prob.platform}
-                                          <ExternalLink className="h-3 w-3 opacity-70" />
-                                        </a>
-                                      </td>
-                                      <td className="px-5 py-3 text-right">
-                                        <button
-                                          type="button"
-                                          disabled={!interactive}
-                                          onClick={() => onOpenProblem(prob)}
-                                          className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-hover disabled:opacity-40 dark:text-black"
-                                        >
-                                          {prob.isBoss ? 'Start' : 'Focus'}
-                                        </button>
-                                      </td>
-                                    </tr>
-                                  );
-                                })}
-                              </tbody>
-                            </table>
+                                      ) : (
+                                        <span className="h-3 w-3 rounded-full border-2 border-line-strong" />
+                                      )}
+                                      <span
+                                        className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${getDifficultyBadgeClass(prob.difficulty)}`}
+                                      >
+                                        {prob.difficulty}
+                                      </span>
+                                      {pathMode === 'full' && prob.path === 'full' && (
+                                        <span className="rounded border border-line px-1.5 py-0.5 text-[10px] text-ink-subtle">
+                                          Extra
+                                        </span>
+                                      )}
+                                      <span
+                                        className={`inline-flex items-center gap-1 text-[11px] font-medium ${getPlatformTextClass(prob.platform)}`}
+                                      >
+                                        <span className={`h-1.5 w-1.5 rounded-full ${getPlatformDotClass(prob.platform)}`} />
+                                        {prob.platform}
+                                      </span>
+                                    </div>
+                                    <p className="text-sm font-medium text-ink">
+                                      {prob.title}
+                                      {prob.isBoss && (
+                                        <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                          Boss
+                                        </span>
+                                      )}
+                                    </p>
+                                    <p className="text-xs text-ink-subtle">
+                                      {maskBoss
+                                        ? 'Tags hidden until solved — unlocks downstream levels.'
+                                        : prob.whyThisProblem}
+                                    </p>
+                                    <div className="flex items-center justify-between pt-1">
+                                      <a
+                                        href={prob.url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-ink"
+                                      >
+                                        External <ExternalLink className="h-3 w-3" />
+                                      </a>
+                                      <button
+                                        type="button"
+                                        disabled={!interactive}
+                                        onClick={() => onOpenProblem(prob)}
+                                        className="rounded-md bg-brand px-3 py-1 text-xs font-semibold text-white disabled:opacity-40 dark:text-black"
+                                      >
+                                        {prob.isBoss ? 'Start' : 'Focus'}
+                                      </button>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {/* Desktop inline sheet table */}
+                            <div className="hidden overflow-x-auto sm:block">
+                              <table className="w-full text-left text-xs">
+                                <thead className="border-b border-line bg-surface-elevated text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
+                                  <tr>
+                                    <th className="w-24 px-5 py-2.5">Status</th>
+                                    <th className="px-3 py-2.5">Problem</th>
+                                    <th className="w-24 px-3 py-2.5">Difficulty</th>
+                                    <th className="w-28 px-3 py-2.5">Platform</th>
+                                    <th className="w-24 px-5 py-2.5 text-right">Action</th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-line">
+                                  {topicProblems.map((prob) => {
+                                    const prog = progressMap[prob.id];
+                                    const meta = prog ? RATING_META[prog.rating] : null;
+                                    const maskBoss =
+                                      prob.isBoss &&
+                                      !(prog && RATING_META[prog.rating].grantsMasteryCredit);
+                                    return (
+                                      <tr
+                                        key={prob.id}
+                                        className={`transition hover:bg-surface-elevated ${
+                                          prob.isBoss
+                                            ? 'border-l-4 border-l-amber-500 bg-amber-50/25 dark:bg-amber-950/10'
+                                            : ''
+                                        }`}
+                                      >
+                                        <td className="px-5 py-3">
+                                          {meta ? (
+                                            <span
+                                              className={`inline-flex rounded border px-2 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}
+                                            >
+                                              {meta.shortLabel}
+                                            </span>
+                                          ) : (
+                                            <span
+                                              className="inline-block h-3.5 w-3.5 rounded-full border-2 border-line-strong"
+                                              title="Not attempted"
+                                            />
+                                          )}
+                                        </td>
+                                        <td className="px-3 py-3">
+                                          <button
+                                            type="button"
+                                            disabled={!interactive}
+                                            onClick={() => onOpenProblem(prob)}
+                                            className="text-left font-medium text-ink hover:text-brand disabled:opacity-50"
+                                          >
+                                            {prob.title}
+                                            {pathMode === 'full' && prob.path === 'full' && (
+                                              <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-[10px] font-normal text-ink-subtle">
+                                                Extra
+                                              </span>
+                                            )}
+                                            {prob.isBoss && (
+                                              <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                                Boss · Untagged
+                                              </span>
+                                            )}
+                                          </button>
+                                          <p className="mt-0.5 line-clamp-1 text-[11px] text-ink-subtle">
+                                            {maskBoss
+                                              ? 'Tags hidden until solved — unlocks downstream levels.'
+                                              : prob.whyThisProblem}
+                                          </p>
+                                        </td>
+                                        <td className="px-3 py-3">
+                                          <span
+                                            className={`inline-flex rounded-md border px-2 py-0.5 text-[11px] font-medium ${getDifficultyBadgeClass(prob.difficulty)}`}
+                                          >
+                                            {prob.difficulty}
+                                          </span>
+                                        </td>
+                                        <td className="px-3 py-3">
+                                          <a
+                                            href={prob.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className={`inline-flex items-center gap-1.5 font-medium hover:underline ${getPlatformTextClass(prob.platform)}`}
+                                          >
+                                            <span
+                                              className={`h-2 w-2 rounded-full ${getPlatformDotClass(prob.platform)}`}
+                                            />
+                                            {prob.platform}
+                                            <ExternalLink className="h-3 w-3 opacity-70" />
+                                          </a>
+                                        </td>
+                                        <td className="px-5 py-3 text-right">
+                                          <button
+                                            type="button"
+                                            disabled={!interactive}
+                                            onClick={() => onOpenProblem(prob)}
+                                            className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-hover disabled:opacity-40 dark:text-black"
+                                          >
+                                            {prob.isBoss ? 'Start' : 'Focus'}
+                                          </button>
+                                        </td>
+                                      </tr>
+                                    );
+                                  })}
+                                </tbody>
+                              </table>
+                            </div>
                           </div>
                         )}
                       </div>

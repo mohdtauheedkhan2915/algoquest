@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import type { GotchaItem } from '../types/content';
+import { PythonCode } from './PythonCode';
 
 interface PythonGotchasCardProps {
   gotchas: GotchaItem[];
@@ -66,7 +67,7 @@ export function PythonGotchasCard({ gotchas, featuredIds = [], compact = false }
               Avoid
             </div>
             <pre className="code-block overflow-x-auto p-3 text-xs leading-relaxed">
-              <code>{active.trap}</code>
+              <PythonCode code={active.trap} />
             </pre>
           </div>
 
@@ -85,7 +86,7 @@ export function PythonGotchasCard({ gotchas, featuredIds = [], compact = false }
               </button>
             </div>
             <pre className="code-block overflow-x-auto p-3 text-xs leading-relaxed">
-              <code>{active.fix}</code>
+              <PythonCode code={active.fix} />
             </pre>
           </div>
         </div>

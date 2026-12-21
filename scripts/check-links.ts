@@ -26,10 +26,74 @@ function collectProblems(): ProblemEntry[] {
   return results;
 }
 
+function extractLeetCodeSlug(url: string): string | null {
+  const m = url.match(/^https:\/\/leetcode\.com\/problems\/([^/?#]+)/);
+  return m?.[1] ?? null;
+}
+
+async function probeLeetCodeFreeStatus(slug: string): Promise<{
+  status: 'ok' | 'waf-protected' | 'broken';
+  detail: string;
+}> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12_000);
+  try {
+    const res = await fetch('https://leetcode.com/graphql', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': USER_AGENT,
+        Referer: `https://leetcode.com/problems/${slug}/`,
+      },
+      body: JSON.stringify({
+        query: 'query questionMeta($titleSlug: String!) { question(titleSlug: $titleSlug) { questionFrontendId title isPaidOnly } }',
+        variables: { titleSlug: slug },
+      }),
+    });
+
+    if (res.status === 403 || res.status === 429) {
+      return {
+        status: 'waf-protected',
+        detail: `GraphQL HTTP ${res.status} (Cloudflare/WAF challenge on automated runner)`,
+      };
+    }
+    if (!res.ok) {
+      return { status: 'broken', detail: `GraphQL HTTP ${res.status}` };
+    }
+    const payload = (await res.json()) as {
+      data?: { question?: { questionFrontendId?: string; title?: string; isPaidOnly?: boolean } | null };
+    };
+    const q = payload.data?.question;
+    if (!q) {
+      return { status: 'broken', detail: `LeetCode slug "${slug}" not found` };
+    }
+    if (q.isPaidOnly) {
+      return { status: 'broken', detail: `LeetCode problem "${slug}" (${q.title}) is PREMIUM (isPaidOnly=true)!` };
+    }
+    return {
+      status: 'ok',
+      detail: `LeetCode #${q.questionFrontendId} "${q.title}" (isPaidOnly=false)`,
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { status: 'broken', detail: `GraphQL fetch error: ${message}` };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function probeUrl(entry: ProblemEntry): Promise<{
   status: 'ok' | 'waf-protected' | 'broken';
   detail: string;
 }> {
+  if (entry.platform === 'LeetCode') {
+    const slug = extractLeetCodeSlug(entry.url);
+    if (slug) {
+      return probeLeetCodeFreeStatus(slug);
+    }
+  }
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12_000);
   try {
@@ -57,7 +121,6 @@ async function probeUrl(entry: ProblemEntry): Promise<{
     if (res.ok || (res.status >= 300 && res.status < 400)) {
       return { status: 'ok', detail: `HTTP ${res.status}` };
     }
-    // Automated CI runners often get Cloudflare/bot-challenge 403 or 429 on LeetCode/HackerRank
     if (res.status === 403 || res.status === 429) {
       return {
         status: 'waf-protected',

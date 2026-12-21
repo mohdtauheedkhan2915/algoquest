@@ -47,13 +47,16 @@ export function TopNav({
           </button>
 
           {/* Desktop Center Nav */}
-          <nav className="hidden h-full items-center gap-1 md:flex">
-            {NAV_ITEMS.map((item) => {
+          <nav className="hidden h-full items-center gap-1 md:flex" aria-label="Primary">
+            {NAV_ITEMS.map((item, idx) => {
               const isActive = activeScreen === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
+                  aria-keyshortcuts={String(idx + 1)}
+                  title={`${item.label} (${idx + 1})`}
                   onClick={() => onSelectScreen(item.id)}
                   className={`relative flex h-full items-center gap-1.5 px-3.5 text-sm transition ${
                     isActive
@@ -116,13 +119,17 @@ export function TopNav({
       </header>
 
       {/* Mobile Bottom Nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface px-2 py-2 md:hidden">
+      <nav
+        aria-label="Primary mobile"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface px-2 py-2 md:hidden"
+      >
         {NAV_ITEMS.map((item) => {
           const isActive = activeScreen === item.id;
           return (
             <button
               key={item.id}
               type="button"
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => onSelectScreen(item.id)}
               className={`rounded-lg py-1.5 text-xs transition ${
                 isActive

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Check, Copy, Info, AlertTriangle } from 'lucide-react';
+import { PythonCode } from './PythonCode';
 import { VisualDiagram } from './VisualDiagrams';
 
 function renderInline(text: string): ReactNode[] {
@@ -69,7 +70,11 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
         </button>
       </div>
       <pre className="code-block overflow-x-auto p-4 text-xs leading-relaxed sm:text-[13px]">
-        <code>{code}</code>
+        {lang.toLowerCase() === 'python' || lang.toLowerCase() === 'py' ? (
+          <PythonCode code={code} />
+        ) : (
+          <code>{code}</code>
+        )}
       </pre>
     </div>
   );

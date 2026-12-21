@@ -8,8 +8,6 @@ export interface RatingMeta {
   creditLabel: string;
   grantsMasteryCredit: boolean;
   clearsBossGate: boolean;
-  baseXp: number;
-  bossBonusXp: number;
   toneClass: string;
   badgeClass: string;
 }
@@ -30,8 +28,6 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     creditLabel: 'Mastered',
     grantsMasteryCredit: true,
     clearsBossGate: true,
-    baseXp: 40,
-    bossBonusXp: 35,
     toneClass:
       'border-teal-300 bg-teal-50 text-teal-900 hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/45 dark:text-teal-200 dark:hover:bg-teal-950/75',
     badgeClass:
@@ -45,8 +41,6 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     creditLabel: 'Assisted',
     grantsMasteryCredit: true,
     clearsBossGate: true,
-    baseXp: 25,
-    bossBonusXp: 20,
     toneClass:
       'border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/45 dark:text-amber-200 dark:hover:bg-amber-950/75',
     badgeClass:
@@ -60,8 +54,6 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     creditLabel: 'Learning',
     grantsMasteryCredit: false,
     clearsBossGate: false,
-    baseXp: 10,
-    bossBonusXp: 0,
     toneClass:
       'border-purple-300 bg-purple-50 text-purple-900 hover:bg-purple-100 dark:border-purple-800 dark:bg-purple-950/45 dark:text-purple-200 dark:hover:bg-purple-950/75',
     badgeClass:
@@ -75,8 +67,6 @@ export const RATING_META: Record<MasteryRating, RatingMeta> = {
     creditLabel: 'Queued',
     grantsMasteryCredit: false,
     clearsBossGate: false,
-    baseXp: 0,
-    bossBonusXp: 0,
     toneClass:
       'border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100 dark:border-rose-800 dark:bg-rose-950/45 dark:text-rose-200 dark:hover:bg-rose-950/75',
     badgeClass:
@@ -89,6 +79,12 @@ export function toLocalDateKey(date: Date = new Date()): string {
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+}
+
+export function isoToLocalDateKey(iso: string): string {
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return iso.slice(0, 10);
+  return toLocalDateKey(dt);
 }
 
 export function addDays(dateKey: string, days: number): string {
@@ -106,14 +102,94 @@ export function daysBetween(fromKey: string, toKey: string): number {
   return Math.round((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24));
 }
 
+export interface Sm2Baseline {
+  ease: number;
+  repetitions: number;
+  intervalDays: number;
+}
+
+/**
+ * Resolves the SM-2 baseline to score against.
+ * If the problem was already rated on `todayKey`, rewind to the pre-today snapshot
+ * so re-rating on the same day replaces today's decision instead of stacking repetitions.
+ */
+export function resolveSm2Baseline(
+  prev: ProblemProgress | undefined,
+  todayKey: string
+): { baseline: Sm2Baseline; replacedToday: boolean; prevSnapshot: ProblemProgress['history'][number]['prevSnapshot'] } {
+  if (!prev) {
+    return {
+      baseline: { ease: 2.5, repetitions: 0, intervalDays: 0 },
+      replacedToday: false,
+      prevSnapshot: null,
+    };
+  }
+
+  const lastDateKey = isoToLocalDateKey(prev.lastRatedAt);
+  if (lastDateKey === todayKey) {
+    const lastEvent = prev.history[prev.history.length - 1];
+    if (lastEvent && 'prevSnapshot' in lastEvent) {
+      const snap = lastEvent.prevSnapshot;
+      if (snap === null) {
+        return {
+          baseline: { ease: 2.5, repetitions: 0, intervalDays: 0 },
+          replacedToday: true,
+          prevSnapshot: null,
+        };
+      }
+      if (snap) {
+        return {
+          baseline: {
+            ease: snap.ease,
+            repetitions: snap.repetitions,
+            intervalDays: snap.intervalDays,
+          },
+          replacedToday: true,
+          prevSnapshot: snap,
+        };
+      }
+    }
+    // Legacy record rated today without prevSnapshot: treat as fresh/neutral rather than stacking
+    return {
+      baseline: { ease: 2.5, repetitions: 0, intervalDays: 0 },
+      replacedToday: true,
+      prevSnapshot: null,
+    };
+  }
+
+  return {
+    baseline: {
+      ease: prev.ease,
+      repetitions: prev.repetitions,
+      intervalDays: prev.intervalDays,
+    },
+    replacedToday: false,
+    prevSnapshot: {
+      rating: prev.rating,
+      ease: prev.ease,
+      repetitions: prev.repetitions,
+      intervalDays: prev.intervalDays,
+      dueAt: prev.dueAt,
+    },
+  };
+}
+
 export function computeSm2Lite(
   prev: ProblemProgress | undefined,
   rating: MasteryRating,
   todayKey: string = toLocalDateKey()
-): { ease: number; repetitions: number; intervalDays: number; dueAt: string } {
-  const prevEase = prev?.ease ?? 2.5;
-  const prevReps = prev?.repetitions ?? 0;
-  const prevInterval = prev?.intervalDays ?? 0;
+): {
+  ease: number;
+  repetitions: number;
+  intervalDays: number;
+  dueAt: string;
+  replacedToday: boolean;
+  prevSnapshot: ProblemProgress['history'][number]['prevSnapshot'];
+} {
+  const { baseline, replacedToday, prevSnapshot } = resolveSm2Baseline(prev, todayKey);
+  const prevEase = baseline.ease;
+  const prevReps = baseline.repetitions;
+  const prevInterval = baseline.intervalDays;
 
   let ease = prevEase;
   let repetitions = prevReps;
@@ -155,10 +231,15 @@ export function computeSm2Lite(
     repetitions,
     intervalDays,
     dueAt: addDays(todayKey, intervalDays),
+    replacedToday,
+    prevSnapshot,
   };
 }
 
-export function previewIntervals(prev: ProblemProgress | undefined, todayKey: string = toLocalDateKey()): Record<MasteryRating, number> {
+export function previewIntervals(
+  prev: ProblemProgress | undefined,
+  todayKey: string = toLocalDateKey()
+): Record<MasteryRating, number> {
   return {
     solved_alone: computeSm2Lite(prev, 'solved_alone', todayKey).intervalDays,
     solved_hint: computeSm2Lite(prev, 'solved_hint', todayKey).intervalDays,
@@ -172,27 +253,20 @@ export function isMastered(progress: ProblemProgress | undefined): boolean {
   return RATING_META[progress.rating].grantsMasteryCredit;
 }
 
-export function isDueForReview(progress: ProblemProgress | undefined, todayKey: string = toLocalDateKey()): boolean {
+export function isDueForReview(
+  progress: ProblemProgress | undefined,
+  todayKey: string = toLocalDateKey()
+): boolean {
   if (!progress) return false;
   return progress.dueAt <= todayKey;
 }
 
-export function computeXpGain(
-  prev: ProblemProgress | undefined,
-  rating: MasteryRating,
-  isBoss: boolean
-): number {
-  const meta = RATING_META[rating];
-  if (!prev) {
-    return meta.baseXp + (isBoss ? meta.bossBonusXp : 0);
-  }
-  const prevMeta = RATING_META[prev.rating];
-  // Reward upgrades cleanly and give small spaced-repetition review XP
-  if (!prevMeta.grantsMasteryCredit && meta.grantsMasteryCredit) {
-    return meta.baseXp + (isBoss ? meta.bossBonusXp : 0);
-  }
-  if (prev.rating === 'solved_hint' && rating === 'solved_alone') {
-    return 20 + (isBoss ? 15 : 0);
-  }
-  return meta.grantsMasteryCredit ? 12 : 5;
+export function recommendRating(meta: {
+  hintsRevealed: number;
+  solutionViewed: boolean;
+  tagsRevealed: boolean;
+}): MasteryRating {
+  if (meta.solutionViewed) return 'read_editorial';
+  if (meta.hintsRevealed > 0 || meta.tagsRevealed) return 'solved_hint';
+  return 'solved_alone';
 }

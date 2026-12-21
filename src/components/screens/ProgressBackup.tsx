@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Download, Upload } from 'lucide-react';
 import { allProblems, manifest, publishedLevels } from '../../lib/content';
-import { addDays, RATING_META, RATING_ORDER, toLocalDateKey } from '../../lib/sm2';
+import { addDays, RATING_META, RATING_ORDER } from '../../lib/sm2';
 import { exportStateAsJson, validateAndMigrateState } from '../../lib/storage';
 import type { LoadedProblem } from '../../types/content';
 import type { ProgressStateV1 } from '../../types/progress';
@@ -9,6 +9,7 @@ import { ProgressStrip } from '../ProgressStrip';
 
 interface ProgressBackupProps {
   state: ProgressStateV1;
+  todayKey: string;
   onImportState: (next: ProgressStateV1) => void;
   onResetState: () => void;
   onOpenProblem: (problem: LoadedProblem) => void;
@@ -23,6 +24,7 @@ const RATING_BAR_COLORS = {
 
 export function ProgressBackup({
   state,
+  todayKey,
   onImportState,
   onResetState,
   onOpenProblem,
@@ -31,7 +33,6 @@ export function ProgressBackup({
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const todayKey = toLocalDateKey();
   const entries = Object.values(state.problems);
 
   const countsByRating = {
@@ -54,9 +55,7 @@ export function ProgressBackup({
   const forecast = Array.from({ length: 22 }, (_, offset) => {
     const dayKey = addDays(todayKey, offset);
     const count =
-      offset === 0
-        ? dueToday
-        : entries.filter((e) => e.dueAt === dayKey).length;
+      offset === 0 ? dueToday : entries.filter((e) => e.dueAt === dayKey).length;
     return { dayKey, label: offset === 0 ? 'Now' : `+${offset}d`, count };
   });
   const maxForecast = Math.max(1, ...forecast.map((f) => f.count));
@@ -129,7 +128,6 @@ export function ProgressBackup({
         </p>
       )}
 
-      {/* Overall + E/M/H Progress Strip */}
       <ProgressStrip progressMap={state.problems} pathMode={state.preferences.pathMode} />
 
       {/* Simple Summary Row */}
@@ -158,13 +156,13 @@ export function ProgressBackup({
         </div>
       </div>
 
-      {/* Breakdown + Forecast */}
-      <div className="grid gap-5 md:grid-cols-2">
-        <section className="space-y-3">
+      {/* Breakdown + Forecast (equal flex-matched heights) */}
+      <div className="grid items-stretch gap-5 md:grid-cols-2">
+        <section className="flex flex-col gap-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
             By rating ({manifest.targets.coreProblems} Core / {manifest.targets.fullProblems} Full roadmap)
           </h2>
-          <div className="space-y-3.5 rounded-xl border border-line bg-surface p-5">
+          <div className="flex flex-1 flex-col justify-center space-y-3.5 rounded-xl border border-line bg-surface p-5">
             {RATING_ORDER.map((id) => {
               const meta = RATING_META[id];
               const count = countsByRating[id];
@@ -189,19 +187,19 @@ export function ProgressBackup({
           </div>
         </section>
 
-        <section className="space-y-3">
+        <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
               21-day review schedule
             </h2>
             <span className="font-mono text-[11px] text-ink-subtle">Today → +21d</span>
           </div>
-          <div className="flex h-[172px] items-end gap-1 rounded-xl border border-line bg-surface p-4">
+          <div className="flex min-h-[168px] flex-1 items-end gap-1 rounded-xl border border-line bg-surface p-4">
             {forecast.map((f, idx) => {
               const hPct = f.count > 0 ? Math.max(20, Math.round((f.count / maxForecast) * 100)) : 5;
               const showLabel = idx === 0 || idx === 5 || idx === 14 || idx === 21;
               return (
-                <div key={f.dayKey} className="flex flex-1 flex-col items-center gap-1">
+                <div key={f.dayKey} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                   <div
                     className={`w-full rounded-t-sm ${
                       idx === 0 && f.count > 0

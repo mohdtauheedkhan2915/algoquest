@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ExternalLink } from 'lucide-react';
-import { canonicalPythonGotchas, levelBySlug, publishedLevels } from '../../lib/content';
+import { ExternalLink, Lock } from 'lucide-react';
+import { canonicalPythonGotchas, levelBySlug, publishedLevels, stubBySlug } from '../../lib/content';
 import { getLevelStatus } from '../../lib/dag';
 import { RATING_META } from '../../lib/sm2';
 import { getDifficultyBadgeClass, getPlatformDotClass, getPlatformTextClass } from '../../lib/styles';
@@ -29,6 +29,7 @@ export function LevelGuide({
   const [subTab, setSubTab] = useState<'guide' | 'gotchas'>('guide');
   const level = levelBySlug.get(activeLevelSlug) ?? publishedLevels[0]!;
   const status = getLevelStatus(level.slug, progressMap, mentorOverride);
+  const isLocked = status.status === 'locked';
 
   const visibleProblems = level.problems.filter((p) =>
     pathMode === 'core' ? p.path === 'core' || p.isBoss : true
@@ -41,18 +42,20 @@ export function LevelGuide({
       {/* Level switcher */}
       <div className="flex flex-wrap gap-2 border-b border-line pb-4">
         {publishedLevels.map((lvl) => {
+          const st = getLevelStatus(lvl.slug, progressMap, mentorOverride);
           const isActive = lvl.slug === level.slug;
           return (
             <button
               key={lvl.slug}
               type="button"
               onClick={() => onSelectLevel(lvl.slug)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                 isActive
                   ? 'border-brand bg-brand text-white dark:text-black'
                   : 'border-line bg-surface-elevated text-ink-muted hover:border-line-strong hover:text-ink'
               }`}
             >
+              {st.status === 'locked' && <Lock className="h-3 w-3 opacity-75" />}
               {lvl.title}
             </button>
           );
@@ -95,11 +98,20 @@ export function LevelGuide({
         </div>
       </header>
 
-      {status.status === 'locked' && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/35 dark:text-amber-200">
-          Locked behind prerequisite Boss Fight ({status.blockingPublishedPrereqs.join(', ')}). Use{' '}
-          <strong>Preview locked levels</strong> in Skill Tree to override.
-        </p>
+      {isLocked && (
+        <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/35 dark:text-amber-200">
+          <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <p>
+            Locked behind Boss Fight in{' '}
+            <strong>
+              {status.blockingPublishedPrereqs
+                .map((slug) => stubBySlug.get(slug)?.title ?? slug)
+                .join(', ')}
+            </strong>
+            . You can preview the guide below, or enable <strong>Preview locked levels</strong> in
+            Skill Tree to unlock problem focus & ratings.
+          </p>
+        </div>
       )}
 
       {subTab === 'guide' ? (
@@ -118,21 +130,78 @@ export function LevelGuide({
         </div>
       )}
 
-      {/* Sheet Table */}
+      {/* Problem List */}
       <section className="space-y-3">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
           Problems ({regularProblems.length} + 1 Boss Fight)
         </h2>
 
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
-          <table className="w-full min-w-[620px] text-left text-xs">
+        {/* Mobile stacked rows */}
+        <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface sm:hidden">
+          {regularProblems.map((prob) => {
+            const prog = progressMap[prob.id];
+            const meta = prog ? RATING_META[prog.rating] : null;
+            return (
+              <div key={prob.id} className="space-y-2 p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  {meta ? (
+                    <span
+                      className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${meta.badgeClass}`}
+                    >
+                      {meta.shortLabel}
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[11px] text-ink-subtle">
+                      {String(prob.order).padStart(2, '0')}
+                    </span>
+                  )}
+                  <span
+                    className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${getDifficultyBadgeClass(prob.difficulty)}`}
+                  >
+                    {prob.difficulty}
+                  </span>
+                  {pathMode === 'full' && prob.path === 'full' && (
+                    <span className="rounded border border-line px-1.5 py-0.5 text-[10px] text-ink-subtle">
+                      Extra
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm font-medium text-ink">{prob.title}</p>
+                <p className="text-xs text-ink-subtle">{prob.whyThisProblem}</p>
+                <div className="flex items-center justify-between pt-1">
+                  <a
+                    href={prob.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-1 text-xs font-medium ${getPlatformTextClass(prob.platform)}`}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full ${getPlatformDotClass(prob.platform)}`} />
+                    {prob.platform} <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <button
+                    type="button"
+                    disabled={isLocked}
+                    onClick={() => onOpenProblem(prob)}
+                    className="rounded-md bg-brand px-3 py-1 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 dark:text-black"
+                  >
+                    {isLocked ? 'Locked' : 'Focus'}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop sheet table */}
+        <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface sm:block">
+          <table className="w-full text-left text-xs">
             <thead className="border-b border-line bg-surface-elevated text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
               <tr>
                 <th className="w-24 px-5 py-2.5">Status</th>
                 <th className="px-3 py-2.5">Problem</th>
                 <th className="w-24 px-3 py-2.5">Difficulty</th>
                 <th className="w-28 px-3 py-2.5">Platform</th>
-                <th className="w-20 px-5 py-2.5 text-right">Action</th>
+                <th className="w-24 px-5 py-2.5 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -157,10 +226,16 @@ export function LevelGuide({
                     <td className="px-3 py-3">
                       <button
                         type="button"
+                        disabled={isLocked}
                         onClick={() => onOpenProblem(prob)}
-                        className="text-left font-medium text-ink hover:text-brand"
+                        className="text-left font-medium text-ink hover:text-brand disabled:cursor-not-allowed disabled:opacity-55"
                       >
                         {prob.title}
+                        {pathMode === 'full' && prob.path === 'full' && (
+                          <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-[10px] font-normal text-ink-subtle">
+                            Extra
+                          </span>
+                        )}
                       </button>
                       <p className="mt-0.5 text-[11px] text-ink-subtle">{prob.whyThisProblem}</p>
                     </td>
@@ -186,10 +261,11 @@ export function LevelGuide({
                     <td className="px-5 py-3 text-right">
                       <button
                         type="button"
+                        disabled={isLocked}
                         onClick={() => onOpenProblem(prob)}
-                        className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-hover dark:text-black"
+                        className="rounded-md bg-brand px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-40 dark:text-black"
                       >
-                        Focus
+                        {isLocked ? 'Locked' : 'Focus'}
                       </button>
                     </td>
                   </tr>
@@ -218,25 +294,28 @@ export function LevelGuide({
                       : 'text-amber-800 dark:text-amber-300'
                   }`}
                 >
-                  {cleared ? 'Boss Fight cleared' : `Untagged Boss Fight · ${level.bossTimeLimitMinutes} min`}
+                  {cleared
+                    ? 'Boss Fight cleared'
+                    : `Untagged Boss Fight · ${level.bossTimeLimitMinutes} min`}
                 </p>
                 <h3 className="text-sm font-semibold text-ink">{bossProblem.title}</h3>
                 <p className="text-xs text-ink-muted">
                   {cleared
                     ? bossProblem.whyThisProblem
-                    : 'Tags stay hidden until attempted. Rate Solved Alone or w/ Hint to unlock the next level.'}
+                    : 'Tags stay hidden until solved. Rate Solved Alone or w/ Hint to unlock the next level.'}
                 </p>
               </div>
               <button
                 type="button"
+                disabled={isLocked}
                 onClick={() => onOpenProblem(bossProblem)}
-                className={`shrink-0 rounded-lg px-4 py-2 text-xs font-semibold text-white transition dark:text-black ${
+                className={`shrink-0 rounded-lg px-4 py-2 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40 dark:text-black ${
                   cleared
                     ? 'bg-teal-600 hover:bg-teal-700 dark:bg-teal-400'
                     : 'bg-brand hover:bg-brand-hover'
                 }`}
               >
-                {cleared ? 'Review' : 'Start Boss Fight'}
+                {isLocked ? 'Locked' : cleared ? 'Review' : 'Start Boss Fight'}
               </button>
             </div>
           );
