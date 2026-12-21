@@ -125,27 +125,27 @@
     }
   },
   {
-    "id": "cses-1629",
+    "id": "gfg-activity-selection",
     "order": 6,
-    "title": "Movie Festival",
-    "platform": "CSES",
+    "title": "Activity Selection",
+    "platform": "GeeksforGeeks",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1629",
+    "url": "https://www.geeksforgeeks.org/problems/activity-selection-1587115620/1",
     "path": "full",
     "isBoss": false,
     "patterns": ["Intervals", "Greedy"],
-    "whyThisProblem": "The textbook Activity Selection exchange argument at CSES scale (`N ≤ 2×10⁵`).",
+    "whyThisProblem": "The textbook GeeksforGeeks greedy scheduling problem: always pick the earliest-finishing compatible activity.",
     "hints": {
-      "observation": "Picking the movie that finishes earliest always leaves a superset of remaining options.",
-      "pattern": "Sort by end time `e`; keep movie whenever `s >= last_end` and update `last_end = e`.",
+      "observation": "Picking the activity that ends earliest leaves the largest remaining window for future activities.",
+      "pattern": "Pair `(finish, start)`, sort ascending, and count every activity with `start > last_finish`.",
       "complexity": "Target: O(n log n) time, O(n) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1629.py",
+        "file": "solutions/python/gfg-activity-selection.py",
         "time": "O(n log n)",
         "space": "O(n)",
-        "note": "Sorting tuples `(end, start)` avoids Python lambda call overhead on 2×10⁵ items."
+        "note": "GFG Activity Selection requires strictly `start > last_finish`."
       }
     }
   },

@@ -158,7 +158,9 @@ export function LevelGuide({
                   rel="noreferrer"
                   className="inline-flex w-20 shrink-0 items-center justify-end gap-1 text-xs text-ink-muted hover:text-ink"
                 >
-                  <span className="hidden sm:inline">{prob.platform}</span>
+                  <span className="hidden sm:inline">
+                    {prob.platform === 'GeeksforGeeks' ? 'GFG' : 'LeetCode'}
+                  </span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

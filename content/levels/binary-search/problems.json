@@ -175,52 +175,52 @@
     }
   },
   {
-    "id": "cses-1620",
+    "id": "lc-1011",
     "order": 8,
-    "title": "Factory Machines",
-    "platform": "CSES",
+    "title": "1011. Capacity To Ship Packages Within D Days",
+    "platform": "LeetCode",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1620",
+    "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
     "path": "full",
     "isBoss": false,
     "patterns": ["BS on Answer"],
-    "whyThisProblem": "Light-CP upgrade on BS-on-Answer: forces disciplined upper bounds up to 10¹⁸ and early-exit summing inside the feasibility check.",
+    "whyThisProblem": "Classic SWE interview Binary Search on Answer—pairs `[max(weights), sum(weights)]` bounds with a clean greedy packer.",
     "hints": {
-      "observation": "In `mid` seconds, machine `m` produces `mid // m` items. Total output rises monotonically with `mid`.",
-      "pattern": "First True binary search on time in `[1, min(machines) * target]`. Break out early once `made >= target`.",
-      "complexity": "Target: O(n log(min(machines) · target)) time, O(1) space."
+      "observation": "If capacity `cap` ships all packages in `<= days`, every larger capacity succeeds too.",
+      "pattern": "First True binary search on `cap` in `[max(weights), sum(weights)]` using a greedy day-counter helper.",
+      "complexity": "Target: O(n log(sum(weights))) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1620.py",
-        "time": "O(n log(min_m * t))",
+        "file": "solutions/python/lc-1011.py",
+        "time": "O(n log S)",
         "space": "O(1)",
-        "note": "Early `if made >= target: return True` keeps the check fast and avoids unnecessary huge integers in C++/Java."
+        "note": "Starting `lo = max(weights)` ensures the heaviest single package fits on its own day."
       }
     }
   },
   {
-    "id": "cses-1085",
+    "id": "lc-410",
     "order": 9,
-    "title": "Array Division",
-    "platform": "CSES",
-    "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1085",
+    "title": "410. Split Array Largest Sum",
+    "platform": "LeetCode",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/split-array-largest-sum/",
     "path": "core",
     "isBoss": true,
     "patterns": ["BS on Answer"],
-    "whyThisProblem": "Identical core to LeetCode 410 (Split Array Largest Sum)—a classic Hard interview favorite disguised cleanly in CSES light-CP style.",
+    "whyThisProblem": "The iconic Binary Search on Answer Hard: turn a minimization problem into a monotonic greedy feasibility check.",
     "hints": {
-      "observation": "Ask the inverse decision question: given a max allowed subarray sum `limit`, can you greedily cut the array into at most `k` contiguous parts?",
-      "pattern": "First True binary search on `limit` in `[max(nums), sum(nums)]` with a greedy left-to-right packer.",
+      "observation": "Ask the inverse question: given a max allowed subarray sum `limit`, can you greedily partition into at most `k` contiguous parts?",
+      "pattern": "First True binary search on `limit` in `[max(nums), sum(nums)]` with a left-to-right greedy packer.",
       "complexity": "Target: O(n log(sum(nums))) time, O(1) extra space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1085.py",
+        "file": "solutions/python/lc-410.py",
         "time": "O(n log S)",
         "space": "O(1)",
-        "note": "Starting `lo = max(nums)` guarantees every single element fits inside its own subarray."
+        "note": "Starting `lo = max(nums)` guarantees every element fits inside its own subarray."
       }
     }
   }

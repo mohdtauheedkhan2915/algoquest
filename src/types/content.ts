@@ -68,7 +68,7 @@ export interface Problem {
   id: string;
   order: number;
   title: string;
-  platform: 'HackerRank' | 'AtCoder' | 'CSES' | 'LeetCode';
+  platform: 'LeetCode' | 'GeeksforGeeks';
   difficulty: 'Warmup' | 'Easy' | 'Medium' | 'Hard';
   url: string;
   path: 'core' | 'full';

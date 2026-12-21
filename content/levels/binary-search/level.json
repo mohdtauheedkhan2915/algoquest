@@ -8,7 +8,7 @@
   "estimatedHours": 5,
   "prerequisites": ["hashing-prefix-sums", "arrays-strings-sim"],
   "visualDiagramId": "binary-search",
-  "bossProblemId": "cses-1085",
+  "bossProblemId": "lc-410",
   "bossTimeLimitMinutes": 40,
   "featuredGotchaIds": [
     "slicing-memory",

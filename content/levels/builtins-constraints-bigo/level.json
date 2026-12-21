@@ -8,7 +8,7 @@
   "estimatedHours": 3,
   "prerequisites": ["arrays-strings-sim"],
   "visualDiagramId": "logic-budget",
-  "bossProblemId": "cses-1630",
+  "bossProblemId": "lc-179",
   "bossTimeLimitMinutes": 35,
   "featuredGotchaIds": [
     "string-concatenation",

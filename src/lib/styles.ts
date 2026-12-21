@@ -43,12 +43,8 @@ export function getPlatformDotClass(platform: Problem['platform']): string {
   switch (platform) {
     case 'LeetCode':
       return 'bg-amber-500';
-    case 'CSES':
-      return 'bg-teal-600 dark:bg-teal-400';
-    case 'AtCoder':
-      return 'bg-sky-600 dark:bg-sky-400';
-    case 'HackerRank':
-      return 'bg-lime-600 dark:bg-lime-400';
+    case 'GeeksforGeeks':
+      return 'bg-emerald-600 dark:bg-emerald-400';
   }
 }
 
@@ -56,11 +52,7 @@ export function getPlatformTextClass(platform: Problem['platform']): string {
   switch (platform) {
     case 'LeetCode':
       return 'text-amber-700 dark:text-amber-300';
-    case 'CSES':
-      return 'text-teal-700 dark:text-teal-300';
-    case 'AtCoder':
-      return 'text-sky-700 dark:text-sky-300';
-    case 'HackerRank':
-      return 'text-lime-700 dark:text-lime-300';
+    case 'GeeksforGeeks':
+      return 'text-emerald-700 dark:text-emerald-300';
   }
 }

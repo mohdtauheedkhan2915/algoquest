@@ -3,7 +3,7 @@
 A **$0/month, free, static, local-first** gamified DSA mastery web app that takes learners from *"Hello World"* to job-ready interviews with light-CP rigor—avoiding both shallow cheat sheets and bloated 450-problem lists.
 
 - **No auth, no backend/DB, no monetization, no in-browser code judge.**
-- **Strictly free external problem links:** AtCoder ABC, HackerRank, and CSES for Stage 0 warmups; free LeetCode and CSES for Stages 1–2. Zero Premium links (enforced by CI validator).
+- **Strictly free external problem links:** 136 free LeetCode + 4 GeeksforGeeks Practice problems (`140` total: `82` Core / `140` Full). Zero Premium links (enforced by CI validator + live GraphQL check).
 - **Python 3–first instruction:** 1-page interactive visual mental models, a dedicated **Python DSA Gotchas** card covering all 7 canonical traps (`deque` vs `list.pop(0)`, min-only `heapq`, `[[0]*m]*n` shared rows, negative `//`, string `+=` concatenation, slicing copies, recursion limit), spoiler-safe 3-step hint ladders (`Observation → Pattern/Data Structure → Target Time/Space`), 1-sentence `whyThisProblem` notes, and spoiler-locked canonical solutions under `solutions/python/`.
 - **Multi-language ready:** Adding one optional second language later (**C++20** for light-CP/systems, **Java** for enterprise/campus placements, or **JS/TS** for web) only requires dropping files under `content/levels/<slug>/solutions/<lang>/` and registering it as `"status": "active"` in `content/manifest.json`—zero refactoring.
 - **4-state mastery + SM-2 lite spaced repetition:**
@@ -17,7 +17,7 @@ A **$0/month, free, static, local-first** gamified DSA mastery web app that take
 
 ## Curriculum Status
 
-All **16/16 main levels** are published and tested (**140 verified free problems**: **82 Core / 140 Full**, 140 Python 3 solutions verified by unit tests and live link/GraphQL free-tier checks):
+All **16/16 main levels** are published and tested (**140 verified free problems — LeetCode & GeeksforGeeks only**: **82 Core / 140 Full**, 140 Python 3 solutions verified by unit tests and live link/GraphQL free-tier checks):
 
 - **Stage 0 · Foundations (3 levels, 25 Full / 16 Core):** `hello-world-logic`, `arrays-strings-sim`, `builtins-constraints-bigo`
 - **Stage 1 · Core Patterns (10 levels, 80 Full / 49 Core):** `hashing-prefix-sums`, `two-pointers-sliding-window`, `binary-search`, `stacks-queues`, `linked-lists`, `recursion-backtracking`, `trees-bst`, `heaps-priority-queues`, `graphs-core`, `dynamic-programming`

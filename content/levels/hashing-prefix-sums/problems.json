@@ -75,27 +75,27 @@
     }
   },
   {
-    "id": "cses-1646",
+    "id": "lc-303",
     "order": 4,
-    "title": "Static Range Sum Queries",
-    "platform": "CSES",
+    "title": "303. Range Sum Query - Immutable",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://cses.fi/problemset/task/1646",
+    "url": "https://leetcode.com/problems/range-sum-query-immutable/",
     "path": "core",
     "isBoss": false,
     "patterns": ["Prefix Sum"],
-    "whyThisProblem": "Drills clean 1-indexed prefix arrays under real light-CP scale (N, Q ≤ 2×10⁵) where slicing would immediately TLE.",
+    "whyThisProblem": "Drills clean 0-padded prefix arrays so every `sumRange(left, right)` query runs in exact O(1) time without slicing.",
     "hints": {
-      "observation": "Each query asks for the sum of an unchanged array slice [a, b] (1-indexed), repeated up to 200,000 times.",
-      "pattern": "Build `pref` of length `n + 1` with `pref[0] = 0` and `pref[i] = pref[i-1] + nums[i-1]`. Answer each query in O(1) as `pref[b] - pref[a - 1]`.",
-      "complexity": "Target: O(n + q) time, O(n) space."
+      "observation": "Each query asks for the sum of an immutable slice `[left, right]` repeated many times.",
+      "pattern": "Build `pref` of length `n + 1` with `pref[0] = 0` and `pref[i+1] = pref[i] + nums[i]`. Answer as `pref[right + 1] - pref[left]`.",
+      "complexity": "Target: O(n) build, O(1) per query, O(n) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1646.py",
-        "time": "O(n + q)",
+        "file": "solutions/python/lc-303.py",
+        "time": "O(n) / O(1)",
         "space": "O(n)",
-        "note": "In CP scripts, pair with `sys.stdin.buffer.read()` so reading 4×10⁵ ints finishes well under 1s."
+        "note": "Leading `0` in `pref` removes any `if left == 0` special case."
       }
     }
   },
@@ -175,27 +175,27 @@
     }
   },
   {
-    "id": "cses-1662",
+    "id": "lc-974",
     "order": 8,
-    "title": "Subarray Divisibility",
-    "platform": "CSES",
+    "title": "974. Subarray Sums Divisible by K",
+    "platform": "LeetCode",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1662",
+    "url": "https://leetcode.com/problems/subarray-sums-divisible-by-k/",
     "path": "full",
     "isBoss": false,
     "patterns": ["Prefix Sum", "Modulo Hashing"],
-    "whyThisProblem": "Applies modular equivalence classes to prefix sums and leverages Python's always-non-negative `% n` on negative array values.",
+    "whyThisProblem": "Applies modular equivalence classes to prefix sums and leverages Python's non-negative `% k` even on negative values.",
     "hints": {
-      "observation": "A subarray sum `pref[r] - pref[l]` is divisible by `n` iff `pref[r] % n == pref[l] % n`.",
-      "pattern": "Keep a remainder frequency array `freq` of size `n` initialized with `freq[0] = 1`. Accumulate `ans += freq[rem]` then `freq[rem] += 1`.",
-      "complexity": "Target: O(n) time, O(n) space."
+      "observation": "A subarray sum `pref[r] - pref[l]` is divisible by `k` iff `pref[r] % k == pref[l] % k`.",
+      "pattern": "Maintain `freq = [0] * k` with `freq[0] = 1`; for each `rem = prefix % k`, add `freq[rem]` then increment `freq[rem]`.",
+      "complexity": "Target: O(n) time, O(k) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1662.py",
+        "file": "solutions/python/lc-974.py",
         "time": "O(n)",
-        "space": "O(n)",
-        "note": "Using a list `freq = [0] * n` instead of a dict is both faster and immune to anti-hash collisions!"
+        "space": "O(k)",
+        "note": "In Python, `-1 % 5 == 4` automatically—no `+ k` normalization needed like C++/Java."
       }
     }
   },

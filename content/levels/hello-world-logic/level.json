@@ -8,7 +8,7 @@
   "estimatedHours": 2,
   "prerequisites": [],
   "visualDiagramId": "logic-budget",
-  "bossProblemId": "cses-1083",
+  "bossProblemId": "lc-9",
   "bossTimeLimitMinutes": 25,
   "featuredGotchaIds": [
     "floor-division-negative",

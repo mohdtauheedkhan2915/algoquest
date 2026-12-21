@@ -25,27 +25,27 @@
     }
   },
   {
-    "id": "cses-1192",
+    "id": "lc-695",
     "order": 2,
-    "title": "Counting Rooms",
-    "platform": "CSES",
+    "title": "695. Max Area of Island",
+    "platform": "LeetCode",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1192",
+    "url": "https://leetcode.com/problems/max-area-of-island/",
     "path": "full",
     "isBoss": false,
     "patterns": ["Grid BFS/DFS"],
-    "whyThisProblem": "CSES scale upgrade to Number of Islands (up to 1000×1000 grids) proving why iterative DFS/BFS beats recursion in Python.",
+    "whyThisProblem": "Extends Number of Islands by measuring component size with an iterative explicit stack (zero RecursionError risk).",
     "hints": {
-      "observation": "Identical connected-components problem, except recursion depth can easily exceed CPython's 1000 limit.",
-      "pattern": "Iterative explicit-stack flood fill replacing visited `'.'` cells with `'#'`.",
+      "observation": "Every unvisited `1` cell launches a flood fill whose popped count equals its island area.",
+      "pattern": "Run iterative DFS/BFS clearing visited `1`s to `0` and tracking `max_area`.",
       "complexity": "Target: O(m · n) time, O(m · n) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1192.py",
+        "file": "solutions/python/lc-695.py",
         "time": "O(m * n)",
         "space": "O(m * n)",
-        "note": "Iterative `stack.pop()` guarantees zero `RecursionError` on 10⁶-cell grids."
+        "note": "Mark cells `0` when pushing onto the stack, not when popping, to avoid duplicate pushes."
       }
     }
   },
@@ -100,27 +100,27 @@
     }
   },
   {
-    "id": "cses-1667",
+    "id": "lc-1091",
     "order": 5,
-    "title": "Message Route",
-    "platform": "CSES",
+    "title": "1091. Shortest Path in Binary Matrix",
+    "platform": "LeetCode",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1667",
+    "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
     "path": "full",
     "isBoss": false,
-    "patterns": ["Graph BFS/DFS"],
-    "whyThisProblem": "Canonical unweighted shortest-path **with path reconstruction** using a `parent[]` array.",
+    "patterns": ["Grid BFS/DFS"],
+    "whyThisProblem": "Canonical 8-directional unweighted shortest-path BFS using `collections.deque` (and checking blocked start/end cells).",
     "hints": {
-      "observation": "BFS visits vertices in non-decreasing edge distance from node `1`.",
-      "pattern": "Record `parent[v] = u` upon first discovery, then walk `parent` backward from `n` to `1` and reverse.",
-      "complexity": "Target: O(V + E) time, O(V + E) space."
+      "observation": "Every move has equal cost 1, so the first time BFS reaches `(n - 1, n - 1)` is guaranteed shortest.",
+      "pattern": "Check `grid[0][0] == 0 and grid[-1][-1] == 0`, then BFS with 8 directions and `(r, c, dist)` entries.",
+      "complexity": "Target: O(n²) time, O(n²) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1667.py",
-        "time": "O(V + E)",
-        "space": "O(V + E)",
-        "note": "Unweighted shortest path reconstruction is a staple interview follow-up."
+        "file": "solutions/python/lc-1091.py",
+        "time": "O(n^2)",
+        "space": "O(n^2)",
+        "note": "Return `-1` immediately if start or destination is blocked (`1`)."
       }
     }
   },

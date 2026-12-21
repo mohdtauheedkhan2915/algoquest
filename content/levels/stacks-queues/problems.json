@@ -125,27 +125,27 @@
     }
   },
   {
-    "id": "cses-1645",
+    "id": "gfg-previous-smaller-element",
     "order": 6,
-    "title": "Nearest Smaller Values",
-    "platform": "CSES",
+    "title": "Previous Smaller Element",
+    "platform": "GeeksforGeeks",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1645",
+    "url": "https://www.geeksforgeeks.org/problems/previous-smaller-element/1",
     "path": "full",
     "isBoss": false,
     "patterns": ["Monotonic Stack"],
-    "whyThisProblem": "Light-CP twin of Daily Temperatures (strictly smaller to the left, 1-indexed) at N = 2×10⁵ scale.",
+    "whyThisProblem": "Classic GFG monotonic-stack template (strictly smaller value to the left)—directly unlocks Histogram boundaries.",
     "hints": {
-      "observation": "Any earlier element `>= current` can never be the nearest strictly smaller value for current OR any future element.",
-      "pattern": "Maintain a strictly increasing stack of `(value, 1_based_idx)` pairs, popping `>= x` before reading top.",
+      "observation": "Any earlier element `>= current` can never be the nearest strictly smaller value for current or any future element.",
+      "pattern": "Maintain a strictly increasing stack; pop while `stack[-1] >= x`, record top or `-1`, then push `x`.",
       "complexity": "Target: O(n) time, O(n) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1645.py",
+        "file": "solutions/python/gfg-previous-smaller-element.py",
         "time": "O(n)",
         "space": "O(n)",
-        "note": "Note the strict `<` condition: equal values must be popped too!"
+        "note": "Use `>=` when popping so strictly smaller values remain on top."
       }
     }
   },

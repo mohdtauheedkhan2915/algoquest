@@ -1,226 +1,226 @@
 [
   {
-    "id": "hr-py-hello-world",
+    "id": "gfg-start-coding",
     "order": 1,
-    "title": "Say \"Hello, World!\" With Python",
-    "platform": "HackerRank",
+    "title": "Start Coding",
+    "platform": "GeeksforGeeks",
     "difficulty": "Warmup",
-    "url": "https://www.hackerrank.com/challenges/py-hello-world/problem",
+    "url": "https://www.geeksforgeeks.org/problems/start-coding-1/1",
     "path": "core",
     "isBoss": false,
     "patterns": ["I/O"],
-    "whyThisProblem": "Confirms your exact stdout muscle memory—case, punctuation, and zero stray debug prints—before touching judge submissions.",
+    "whyThisProblem": "Verifies basic Python `print()` output formatting on GeeksforGeeks Practice before starting logic problems.",
     "hints": {
-      "observation": "Online judges compare your printed text character-for-character against the expected output.",
-      "pattern": "Call Python's built-in print() with the exact literal string required.",
+      "observation": "The platform checks exact printed text including capitalization and spacing.",
+      "pattern": "Call `print(\"Hello World\")` inside the provided function stub.",
       "complexity": "Target: O(1) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/hr-py-hello-world.py",
+        "file": "solutions/python/gfg-start-coding.py",
         "time": "O(1)",
         "space": "O(1)",
-        "note": "Exact string literals matter on automated judges."
+        "note": "Exact casing matters when automated judges compare stdout strings."
       }
     }
   },
   {
-    "id": "hr-py-if-else",
+    "id": "lc-2235",
     "order": 2,
-    "title": "Python If-Else",
-    "platform": "HackerRank",
+    "title": "2235. Add Two Integers",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://www.hackerrank.com/challenges/py-if-else/problem",
+    "url": "https://leetcode.com/problems/add-two-integers/",
     "path": "core",
     "isBoss": false,
-    "patterns": ["Conditionals", "Parity"],
-    "whyThisProblem": "Builds airtight if/elif/else branch ordering so overlapping numeric ranges never misclassify boundary values like 6 or 20.",
+    "patterns": ["Arithmetic"],
+    "whyThisProblem": "Gets you comfortable with LeetCode's Python `class Solution` signature and returning values cleanly.",
     "hints": {
-      "observation": "Check parity first: every odd integer immediately produces the same answer, so only even integers need range checks.",
-      "pattern": "Use chained comparisons (6 <= n <= 20) inside an if / elif / else ladder.",
+      "observation": "LeetCode methods expect a returned integer rather than `print()`.",
+      "pattern": "Simply return `num1 + num2`.",
       "complexity": "Target: O(1) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/hr-py-if-else.py",
+        "file": "solutions/python/lc-2235.py",
         "time": "O(1)",
         "space": "O(1)",
-        "note": "Python's chained comparison `6 <= n <= 20` avoids duplicating `n`."
+        "note": "Negative numbers work natively because Python ints have arbitrary precision."
       }
     }
   },
   {
-    "id": "hr-python-loops",
+    "id": "lc-412",
     "order": 3,
-    "title": "Loops",
-    "platform": "HackerRank",
+    "title": "412. Fizz Buzz",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://www.hackerrank.com/challenges/python-loops/problem",
+    "url": "https://leetcode.com/problems/fizz-buzz/",
     "path": "core",
     "isBoss": false,
-    "patterns": ["Loops"],
-    "whyThisProblem": "Drills half-open range(n) iteration, ensuring you never suffer off-by-one bugs printing 0² through (n-1)².",
+    "patterns": ["Conditionals", "Loops"],
+    "whyThisProblem": "The classic branch-ordering drill: check divisibility by 15 (`3` and `5`) *before* `3` or `5` alone.",
     "hints": {
-      "observation": "The sequence starts at 0 and stops strictly before n.",
-      "pattern": "Iterate `for i in range(n)` and collect or print `i * i`.",
-      "complexity": "Target: O(n) time, O(1) auxiliary space (O(n) if returning a list)."
+      "observation": "Numbers divisible by both 3 and 5 must emit `\"FizzBuzz\"`, not just `\"Fizz\"`.",
+      "pattern": "Loop `i` from `1` to `n`; check `i % 15 == 0` first (or build the string from `i % 3 == 0` and `i % 5 == 0`).",
+      "complexity": "Target: O(n) time, O(n) output space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/hr-python-loops.py",
+        "file": "solutions/python/lc-412.py",
         "time": "O(n)",
         "space": "O(n)",
-        "note": "Use `i * i` instead of floating-point pow() for exact integer squares."
+        "note": "Checking `i % 15 == 0` first eliminates overlapping branch bugs."
       }
     }
   },
   {
-    "id": "abc086-a",
+    "id": "lc-2469",
     "order": 4,
-    "title": "ABC086A — Product",
-    "platform": "AtCoder",
+    "title": "2469. Convert the Temperature",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://atcoder.jp/contests/abs/tasks/abc086_a",
+    "url": "https://leetcode.com/problems/convert-the-temperature/",
     "path": "core",
     "isBoss": false,
-    "patterns": ["Parity", "Conditionals"],
-    "whyThisProblem": "Introduces AtCoder's famous Beginners Selection and shows how a product's parity reduces to a single modulo check.",
+    "patterns": ["Arithmetic"],
+    "whyThisProblem": "Clean practice with float formulas (`celsius + 273.15` and `celsius * 1.80 + 32.00`) and returning lists.",
     "hints": {
-      "observation": "A product a × b is even if and only if at least one of a or b is even (or `(a * b) % 2 == 0`).",
-      "pattern": "Simple parity conditional using `% 2 == 0`.",
+      "observation": "Both outputs are direct linear functions of `celsius`.",
+      "pattern": "Return `[celsius + 273.15, celsius * 1.8 + 32.0]`.",
       "complexity": "Target: O(1) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/abc086-a.py",
+        "file": "solutions/python/lc-2469.py",
         "time": "O(1)",
         "space": "O(1)",
-        "note": "In languages with fixed-width ints, checking `a % 2 == 0 or b % 2 == 0` avoids overflow too."
+        "note": "Keep floating-point output unrounded so LeetCode's `1e-5` tolerance passes cleanly."
       }
     }
   },
   {
-    "id": "abc081-a",
+    "id": "lc-1480",
     "order": 5,
-    "title": "ABC081A — Placing Marbles",
-    "platform": "AtCoder",
+    "title": "1480. Running Sum of 1d Array",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://atcoder.jp/contests/abs/tasks/abc081_a",
+    "url": "https://leetcode.com/problems/running-sum-of-1d-array/",
     "path": "full",
     "isBoss": false,
-    "patterns": ["I/O", "Loops"],
-    "whyThisProblem": "Shows the beauty of reading digits as a string and using Python's built-in `.count()` instead of manual digit extraction.",
+    "patterns": ["Loops", "Accumulator"],
+    "whyThisProblem": "Introduces the running accumulator pattern that later evolves into prefix sums and Kadane's algorithm.",
     "hints": {
-      "observation": "You don't need integer division to inspect each of the three squares—keep the input as a string.",
-      "pattern": "Count occurrences of the character '1' with `s.count('1')`.",
-      "complexity": "Target: O(len(s)) time, O(1) space."
+      "observation": "Element `i` of the output is simply the running total up to index `i`.",
+      "pattern": "Maintain `total = 0`, add each `x`, and append `total` to `out`.",
+      "complexity": "Target: O(n) time, O(n) output space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/abc081-a.py",
+        "file": "solutions/python/lc-1480.py",
         "time": "O(n)",
-        "space": "O(1)",
-        "note": "`str.count` runs in optimized C inside CPython."
+        "space": "O(n)",
+        "note": "Avoid mutating the input list unless an interviewer explicitly asks for in-place."
       }
     }
   },
   {
-    "id": "abc081-b",
+    "id": "lc-1342",
     "order": 6,
-    "title": "ABC081B — Shift only",
-    "platform": "AtCoder",
+    "title": "1342. Number of Steps to Reduce a Number to Zero",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://atcoder.jp/contests/abs/tasks/abc081_b",
+    "url": "https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/",
     "path": "core",
     "isBoss": false,
-    "patterns": ["Simulation", "Loops"],
-    "whyThisProblem": "Teaches clean while-loop simulation and reveals a sneaky O(N) shortcut: the answer is the minimum trailing-zero count across all numbers.",
+    "patterns": ["While Loop", "Simulation"],
+    "whyThisProblem": "Drills clean `while num > 0` simulation with exact integer division `// 2` and parity checks.",
     "hints": {
-      "observation": "Every operation halves ALL elements simultaneously, so the first element to turn odd stops the entire process.",
-      "pattern": "Either simulate rounds with `all(x % 2 == 0 for x in nums)` or take `min` of how many times each element is divisible by 2.",
-      "complexity": "Target: O(n log M) time, O(1) extra space (M = max value)."
+      "observation": "Every step strictly shrinks `num` until it hits `0`.",
+      "pattern": "Loop `while num > 0`: divide by `2` with `//=` if even, else subtract `1`.",
+      "complexity": "Target: O(log n) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/abc081-b.py",
-        "time": "O(n log M)",
+        "file": "solutions/python/lc-1342.py",
+        "time": "O(log n)",
         "space": "O(1)",
-        "note": "Counting trailing factors of 2 per number avoids mutating the input list and never allocates copies."
+        "note": "Always use `//` rather than `/` so `num` stays an exact integer."
       }
     }
   },
   {
-    "id": "abc087-b",
+    "id": "lc-1672",
     "order": 7,
-    "title": "ABC087B — Coins",
-    "platform": "AtCoder",
+    "title": "1672. Richest Customer Wealth",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://atcoder.jp/contests/abs/tasks/abc087_b",
+    "url": "https://leetcode.com/problems/richest-customer-wealth/",
     "path": "full",
     "isBoss": false,
-    "patterns": ["Loops", "Math"],
-    "whyThisProblem": "Trains constraint-driven thinking: knowing when to enumerate cleanly and how one line of algebra collapses a 3D loop to 2D.",
+    "patterns": ["Nested Loops", "Built-ins"],
+    "whyThisProblem": "Bridges nested loops to clean Pythonic `max(sum(row) for row in accounts)` generator expressions.",
     "hints": {
-      "observation": "Once you pick the counts of 500-yen and 100-yen coins, the remaining amount uniquely determines whether enough 50-yen coins exist.",
-      "pattern": "Nested loops over `(i, j)` with an algebraic check on `rem = x - 500*i - 100*j` (divisible by 50 and `0 <= rem // 50 <= c`).",
-      "complexity": "Target: O(a · b) time, O(1) space."
+      "observation": "Each inner list represents one customer's total wealth.",
+      "pattern": "Compute `max(sum(row) for row in accounts)` (no intermediate list allocated!).",
+      "complexity": "Target: O(m · n) time, O(1) extra space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/abc087-b.py",
-        "time": "O(a * b)",
+        "file": "solutions/python/lc-1672.py",
+        "time": "O(m * n)",
         "space": "O(1)",
-        "note": "Eliminating the innermost loop cuts worst-case work from 51³ to 51²."
+        "note": "Generator expression inside `max()` uses O(1) memory instead of creating a list of sums."
       }
     }
   },
   {
-    "id": "cses-1068",
+    "id": "lc-231",
     "order": 8,
-    "title": "Weird Algorithm",
-    "platform": "CSES",
+    "title": "231. Power of Two",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://cses.fi/problemset/task/1068",
+    "url": "https://leetcode.com/problems/power-of-two/",
     "path": "full",
     "isBoss": false,
-    "patterns": ["Simulation", "Math"],
-    "whyThisProblem": "Classic CSES opener: reinforces exact `//` integer halving and showcases why Python's arbitrary-precision ints dodge 32-bit overflow traps.",
+    "patterns": ["Conditionals", "Bit Manipulation"],
+    "whyThisProblem": "Teaches boundary validation (`n <= 0` returns `False`) and the classic `n & (n - 1) == 0` invariant.",
     "hints": {
-      "observation": "Even when n ≤ 10⁶, the Collatz path temporarily spikes past 32-bit integer limits (> 2³¹ - 1).",
-      "pattern": "While loop simulation: divide by 2 using `//` when even, otherwise set `n = 3 * n + 1`, stopping when `n == 1`.",
-      "complexity": "Target: O(steps) time, O(1) auxiliary space (O(steps) to store the output sequence)."
+      "observation": "Powers of two are strictly positive and have exactly one `1`-bit in binary.",
+      "pattern": "Check `n > 0 and (n & (n - 1)) == 0` (or divide by 2 while even and check `n == 1`).",
+      "complexity": "Target: O(1) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1068.py",
-        "time": "O(steps)",
-        "space": "O(steps)",
-        "note": "Using `//` keeps `n` an exact int instead of a lossy float."
+        "file": "solutions/python/lc-231.py",
+        "time": "O(1)",
+        "space": "O(1)",
+        "note": "Never forget `n > 0` because `0 & -1 == 0`."
       }
     }
   },
   {
-    "id": "cses-1083",
+    "id": "lc-9",
     "order": 9,
-    "title": "Missing Number",
-    "platform": "CSES",
+    "title": "9. Palindrome Number",
+    "platform": "LeetCode",
     "difficulty": "Easy",
-    "url": "https://cses.fi/problemset/task/1083",
+    "url": "https://leetcode.com/problems/palindrome-number/",
     "path": "core",
     "isBoss": true,
-    "patterns": ["Math", "Parity"],
-    "whyThisProblem": "Forces an O(N) time, O(1) extra-space invariant instead of naive O(N²) membership checks or sorting.",
+    "patterns": ["Math", "Loops"],
+    "whyThisProblem": "Iconic Boss warmup: reverse only the *second half* of the digits using `divmod(x, 10)` with zero string conversion.",
     "hints": {
-      "observation": "You know the exact set of integers that *should* appear: 1, 2, ..., n. Only one value is absent.",
-      "pattern": "Subtract the actual sum from the Gauss sum `n * (n + 1) // 2` (or XOR all indices 1..n with all input numbers).",
-      "complexity": "Target: O(n) time, O(1) auxiliary space."
+      "observation": "Negative numbers and non-zero numbers ending in `0` can never be palindromes.",
+      "pattern": "Pop digits from `x` into `rev = rev * 10 + x % 10` while `x > rev`; compare `x == rev or x == rev // 10`.",
+      "complexity": "Target: O(log₁₀ n) time, O(1) space."
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1083.py",
-        "time": "O(n)",
+        "file": "solutions/python/lc-9.py",
+        "time": "O(log n)",
         "space": "O(1)",
-        "note": "Gauss formula beats sorting (O(n log n)) and hash sets (O(n) extra memory)."
+        "note": "Reversing only half handles both even and odd digit lengths cleanly."
       }
     }
   }

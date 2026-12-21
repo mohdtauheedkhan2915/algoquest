@@ -150,16 +150,16 @@
     }
   },
   {
-    "id": "cses-1145",
+    "id": "lc-300",
     "order": 7,
-    "title": "Increasing Subsequence",
-    "platform": "CSES",
+    "title": "300. Longest Increasing Subsequence",
+    "platform": "LeetCode",
     "difficulty": "Medium",
-    "url": "https://cses.fi/problemset/task/1145",
+    "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
     "path": "full",
     "isBoss": false,
     "patterns": ["LIS"],
-    "whyThisProblem": "CSES scale (`N ≤ 2×10⁵`) forces upgrading O(N²) LIS DP to the elegant O(N log N) `bisect_left` patience-sorting algorithm.",
+    "whyThisProblem": "The iconic LIS problem—master both O(n²) DP intuition and the O(n log n) `bisect_left` patience-sorting upgrade.",
     "hints": {
       "observation": "To maximize future extensions of length `k`, always keep the *smallest possible* ending value `tails[k-1]`.",
       "pattern": "For each `x`, find `idx = bisect_left(tails, x)`; replace `tails[idx] = x` or append if `idx == len(tails)`.",
@@ -167,7 +167,7 @@
     },
     "solutions": {
       "python": {
-        "file": "solutions/python/cses-1145.py",
+        "file": "solutions/python/lc-300.py",
         "time": "O(n log n)",
         "space": "O(n)",
         "note": "Use `bisect_left` for strictly increasing, `bisect_right` for non-decreasing."

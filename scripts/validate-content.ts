@@ -96,7 +96,7 @@ const ProblemSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   order: z.number().int().positive(),
   title: z.string().min(1),
-  platform: z.enum(['HackerRank', 'AtCoder', 'CSES', 'LeetCode']),
+  platform: z.enum(['LeetCode', 'GeeksforGeeks']),
   difficulty: z.enum(['Warmup', 'Easy', 'Medium', 'Hard']),
   url: z.string().url(),
   path: z.enum(['core', 'full']),

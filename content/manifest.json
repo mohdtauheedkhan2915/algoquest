@@ -28,11 +28,9 @@
     "stage-3"
   ],
   "allowedFreeDomains": [
-    "atcoder.jp",
-    "www.hackerrank.com",
-    "hackerrank.com",
-    "cses.fi",
-    "leetcode.com"
+    "leetcode.com",
+    "www.geeksforgeeks.org",
+    "geeksforgeeks.org"
   ],
   "targets": {
     "coreProblems": 82,

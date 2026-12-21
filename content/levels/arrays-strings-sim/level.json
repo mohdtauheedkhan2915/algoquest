@@ -8,7 +8,7 @@
   "estimatedHours": 3,
   "prerequisites": ["hello-world-logic"],
   "visualDiagramId": "logic-budget",
-  "bossProblemId": "abc086-c",
+  "bossProblemId": "lc-189",
   "bossTimeLimitMinutes": 30,
   "featuredGotchaIds": [
     "shallow-copy-2d-grid",
