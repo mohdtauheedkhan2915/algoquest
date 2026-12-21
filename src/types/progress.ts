@@ -4,6 +4,10 @@ export type MasteryRating =
   | 'read_editorial'
   | 'revisit_later';
 
+export type ConceptRating = 'got_it' | 'fuzzy' | 'forgot';
+
+export type DailyGoal = 1 | 2 | 3 | 4 | 5;
+
 export type PathMode = 'core' | 'full';
 
 export type ScreenId = 'quest' | 'tree' | 'guide' | 'progress';
@@ -36,13 +40,37 @@ export interface ProblemProgress {
   history: RatingEvent[];
 }
 
+export interface ConceptRatingEvent {
+  at: string;
+  rating: ConceptRating;
+  intervalDays: number;
+  prevSnapshot?: {
+    rating: ConceptRating;
+    ease: number;
+    repetitions: number;
+    intervalDays: number;
+    dueAt: string;
+  } | null;
+}
+
+export interface ConceptProgress {
+  levelSlug: string;
+  rating: ConceptRating;
+  ease: number;
+  repetitions: number;
+  intervalDays: number;
+  dueAt: string; // YYYY-MM-DD (local date)
+  lastRatedAt: string; // ISO timestamp
+  history: ConceptRatingEvent[];
+}
+
 export interface UserPreferences {
   pathMode: PathMode;
   selectedLanguage: string;
   mentorOverride: boolean;
   /** Tracks whether the user explicitly toggled lock gates (defaults to open-all for solo study). */
   gatesExplicit?: boolean;
-  dailyGoal: 1 | 2 | 3;
+  dailyGoal: DailyGoal;
   theme: 'dark' | 'light';
   /** Tracks whether the user explicitly toggled theme (defaults to crisp white). */
   themeExplicit?: boolean;
@@ -54,5 +82,6 @@ export interface ProgressStateV1 {
   schemaVersion: 1;
   updatedAt: string;
   problems: Record<string, ProblemProgress>;
+  concepts: Record<string, ConceptProgress>;
   preferences: UserPreferences;
 }

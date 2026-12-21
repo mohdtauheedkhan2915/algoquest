@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Download, Upload } from 'lucide-react';
-import { allProblems } from '../../lib/content';
+import { allProblems, levelBySlug } from '../../lib/content';
 import { RATING_META, RATING_ORDER } from '../../lib/sm2';
 import { exportStateAsJson, validateAndMigrateState } from '../../lib/storage';
 import { getRatingDotClass } from '../../lib/styles';
@@ -27,6 +27,7 @@ export function ProgressBackup({
   const [confirmReset, setConfirmReset] = useState(false);
 
   const entries = Object.values(state.problems);
+  const conceptEntries = Object.values(state.concepts);
   const activePathTotal = allProblems.filter((p) =>
     state.preferences.pathMode === 'core' ? p.path === 'core' : true
   ).length;
@@ -37,7 +38,8 @@ export function ProgressBackup({
     revisit_later: entries.filter((e) => e.rating === 'revisit_later').length,
   };
   const masteredCount = counts.solved_alone + counts.solved_hint;
-  const dueToday = entries.filter((e) => e.dueAt <= todayKey).length;
+  const dueProblemsToday = entries.filter((e) => e.dueAt <= todayKey).length;
+  const dueConceptsToday = conceptEntries.filter((e) => e.dueAt <= todayKey).length;
 
   const handleImportFile = async (file: File) => {
     setFeedback(null);
@@ -110,7 +112,13 @@ export function ProgressBackup({
           <span className="font-semibold text-ink">
             {masteredCount} / {activePathTotal} mastered
           </span>
-          <span className="font-mono text-xs text-ink-muted">{dueToday} due today</span>
+          <span className="font-mono text-xs text-ink-muted">
+            {dueProblemsToday} problem{dueProblemsToday === 1 ? '' : 's'}
+            {conceptEntries.length > 0
+              ? ` · ${dueConceptsToday} concept${dueConceptsToday === 1 ? '' : 's'}`
+              : ''}{' '}
+            due today
+          </span>
         </div>
 
         <div className="grid grid-cols-2 gap-4 rounded-xl border border-line p-4 sm:grid-cols-4">
@@ -126,28 +134,59 @@ export function ProgressBackup({
         </div>
       </section>
 
-      {entries.length > 0 && (
+      {(entries.length > 0 || conceptEntries.length > 0) && (
         <section className="space-y-2">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
             Upcoming reviews
           </h2>
           <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
-            {[...entries]
+            {[
+              ...entries.map((entry) => ({
+                kind: 'problem' as const,
+                key: `p-${entry.problemId}`,
+                id: entry.problemId,
+                dueAt: entry.dueAt,
+              })),
+              ...conceptEntries.map((entry) => ({
+                kind: 'concept' as const,
+                key: `c-${entry.levelSlug}`,
+                id: entry.levelSlug,
+                dueAt: entry.dueAt,
+              })),
+            ]
               .sort((a, b) => a.dueAt.localeCompare(b.dueAt))
-              .slice(0, 10)
-              .map((entry) => {
-                const prob = allProblems.find((p) => p.id === entry.problemId);
+              .slice(0, 12)
+              .map((item) => {
+                if (item.kind === 'concept') {
+                  const lvl = levelBySlug.get(item.id);
+                  if (!lvl) return null;
+                  return (
+                    <div
+                      key={item.key}
+                      className="flex w-full items-center justify-between gap-4 px-4 py-2.5 text-left text-sm"
+                    >
+                      <span className="truncate text-ink">
+                        {lvl.dailyConcept.title}
+                        <span className="ml-2 text-xs text-ink-subtle">Concept</span>
+                      </span>
+                      <span className="shrink-0 font-mono text-xs text-ink-subtle">
+                        {item.dueAt}
+                      </span>
+                    </div>
+                  );
+                }
+                const prob = allProblems.find((p) => p.id === item.id);
                 if (!prob) return null;
                 return (
                   <button
-                    key={entry.problemId}
+                    key={item.key}
                     type="button"
                     onClick={() => onOpenProblem(prob)}
                     className="flex w-full items-center justify-between gap-4 px-4 py-2.5 text-left text-sm transition hover:bg-surface-elevated"
                   >
                     <span className="truncate text-ink">{prob.title}</span>
                     <span className="shrink-0 font-mono text-xs text-ink-subtle">
-                      {entry.dueAt}
+                      {item.dueAt}
                     </span>
                   </button>
                 );

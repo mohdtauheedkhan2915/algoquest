@@ -7,7 +7,9 @@ import {
 } from '../src/lib/dag-core';
 import { buildDailyQuestFromData } from '../src/lib/quest-core';
 import {
+  computeConceptSm2Lite,
   computeSm2Lite,
+  isConceptDueForReview,
   isDueForReview,
   isMastered,
   recommendRating,
@@ -17,7 +19,7 @@ import {
   validateAndMigrateStateWithConfig,
 } from '../src/lib/storage-core';
 import type { GotchaItem, LoadedLevel, LoadedProblem } from '../src/types/content';
-import type { ProblemProgress } from '../src/types/progress';
+import type { ConceptProgress, ProblemProgress } from '../src/types/progress';
 
 function makeProblem(
   id: string,
@@ -365,8 +367,97 @@ describe('Daily Quest generator', () => {
       },
     };
     const qWithReviews = buildDailyQuestFromData(progressMap, 'full', false, '2026-12-21', levels, gotchas, dag);
+    assert.equal(qWithReviews.dueReviews.length, 2);
     assert.deepEqual(qWithReviews.dueReviews.map((p) => p.id), ['p1-boss', 'p1-a']);
     assert.deepEqual(qWithReviews.newProblems.map((p) => p.id), ['p1-extra']);
+  });
+
+  it('counts down remainingProblemCount instead of refilling after dailyGoal is met', () => {
+    const { levels, dag, gotchas } = makeDagFixture();
+    const today = '2026-12-22';
+    const ts = new Date(2026, 11, 22, 10, 0, 0).toISOString();
+
+    const qStart = buildDailyQuestFromData({}, 'full', true, today, levels, gotchas, dag, 2);
+    assert.equal(qStart.remainingProblemCount, 2);
+    assert.deepEqual(qStart.newProblems.map((p) => p.id), ['p1-a', 'p1-extra']);
+    assert.equal(qStart.forecast.length, 7);
+
+    // Solve 2 new problems today -> remainingProblemCount drops to 0 (no refill)
+    const progressMap: Record<string, ProblemProgress> = {
+      'p1-a': {
+        problemId: 'p1-a',
+        rating: 'solved_alone',
+        ease: 2.6,
+        repetitions: 1,
+        intervalDays: 14,
+        dueAt: '2027-01-05',
+        lastRatedAt: ts,
+        hintsRevealed: 0,
+        solutionViewed: false,
+        history: [{ at: ts, rating: 'solved_alone', intervalDays: 14, prevSnapshot: null }],
+      },
+      'p1-extra': {
+        problemId: 'p1-extra',
+        rating: 'revisit_later',
+        ease: 2.5,
+        repetitions: 0,
+        intervalDays: 1,
+        dueAt: '2026-12-23',
+        lastRatedAt: ts,
+        hintsRevealed: 0,
+        solutionViewed: false,
+        history: [{ at: ts, rating: 'revisit_later', intervalDays: 1, prevSnapshot: null }],
+      },
+    };
+    const qDone = buildDailyQuestFromData(progressMap, 'full', true, today, levels, gotchas, dag, 2);
+    assert.equal(qDone.newProblems.length, 0);
+    assert.equal(qDone.completedNewToday.length, 2);
+    assert.equal(qDone.remainingProblemCount, 0);
+    // Tomorrow's forecast shows the revisit_later problem scheduled on 2026-12-23
+    assert.deepEqual(qDone.forecast[1]!.dueProblems.map((p) => p.id), ['p1-extra']);
+    assert.equal(qDone.forecast[1]!.newProblemsTarget, 2);
+    // Only 3 unseen remain across fixture -> day 2 tapers to 1 new, day 3 to 0
+    assert.equal(qDone.forecast[2]!.newProblemsTarget, 1);
+    assert.equal(qDone.forecast[3]!.newProblemsTarget, 0);
+  });
+
+  it('schedules concept spaced repetition and avoids stacking same-day ratings', () => {
+    const { levels, dag, gotchas } = makeDagFixture();
+    const today = '2026-12-22';
+    const ts = new Date(2026, 11, 22, 9, 0, 0).toISOString();
+
+    const c1 = computeConceptSm2Lite(undefined, 'got_it', today);
+    assert.equal(c1.intervalDays, 14);
+    assert.equal(c1.replacedToday, false);
+
+    const conceptMap: Record<string, ConceptProgress> = {
+      'lvl-1': {
+        levelSlug: 'lvl-1',
+        rating: 'got_it',
+        ease: c1.ease,
+        repetitions: c1.repetitions,
+        intervalDays: c1.intervalDays,
+        dueAt: c1.dueAt,
+        lastRatedAt: ts,
+        history: [{ at: ts, rating: 'got_it', intervalDays: 14, prevSnapshot: null }],
+      },
+    };
+
+    const reRated = computeConceptSm2Lite(conceptMap['lvl-1'], 'forgot', today);
+    assert.equal(reRated.replacedToday, true);
+    assert.equal(reRated.intervalDays, 2);
+
+    const nextCycle = computeConceptSm2Lite(conceptMap['lvl-1'], 'got_it', '2027-01-05');
+    assert.equal(nextCycle.replacedToday, false);
+    assert.equal(nextCycle.intervalDays, 21);
+
+    assert.equal(isConceptDueForReview(conceptMap['lvl-1'], '2027-01-05'), true);
+    assert.equal(isConceptDueForReview(conceptMap['lvl-1'], '2027-01-04'), false);
+
+    // Day 1 reviewed lvl-1 concept -> moves to completedConceptsToday, no longer due today
+    const q = buildDailyQuestFromData({}, 'core', true, today, levels, gotchas, dag, 2, conceptMap);
+    assert.equal(q.dueConcepts.length, 0);
+    assert.deepEqual(q.completedConceptsToday.map((l) => l.slug), ['lvl-1']);
   });
 });
 
@@ -414,8 +505,44 @@ describe('Storage validation & migration', () => {
       assert.equal(res.state.preferences.pathMode, 'full');
       assert.equal(res.state.preferences.activeLevelSlug, 'lvl-2');
       assert.equal(res.state.problems['p1-a']?.rating, 'solved_alone');
+      assert.deepEqual(res.state.concepts, {});
       assert.equal('xp' in res.state, false);
     }
+  });
+
+  it('validates concepts and expanded dailyGoal (1-5)', () => {
+    const base = createDefaultStateWithConfig(cfg);
+    const res = validateAndMigrateStateWithConfig(
+      {
+        ...base,
+        concepts: {
+          'lvl-1': {
+            levelSlug: 'lvl-1',
+            rating: 'fuzzy',
+            ease: 2.38,
+            repetitions: 1,
+            intervalDays: 5,
+            dueAt: '2026-12-27',
+            lastRatedAt: '2026-12-22T08:00:00Z',
+            history: [{ at: '2026-12-22T08:00:00Z', rating: 'fuzzy', intervalDays: 5, prevSnapshot: null }],
+          },
+        },
+        preferences: { ...base.preferences, dailyGoal: 5 },
+      },
+      cfg
+    );
+    assert.equal(res.ok, true);
+    if (res.ok) {
+      assert.equal(res.state.preferences.dailyGoal, 5);
+      assert.equal(res.state.concepts['lvl-1']?.rating, 'fuzzy');
+      assert.equal(res.state.concepts['lvl-1']?.intervalDays, 5);
+    }
+
+    const badConcept = validateAndMigrateStateWithConfig(
+      { ...base, concepts: { 'lvl-1': { rating: 'nope', dueAt: '2026-12-27' } } },
+      cfg
+    );
+    assert.equal(badConcept.ok, false);
   });
 
   it('rejects unsupported schema versions and invalid ratings', () => {

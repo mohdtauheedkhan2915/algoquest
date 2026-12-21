@@ -1,4 +1,4 @@
-import type { MasteryRating, ProblemProgress } from '../types/progress';
+import type { ConceptProgress, ConceptRating, MasteryRating, ProblemProgress } from '../types/progress';
 
 export interface RatingMeta {
   id: MasteryRating;
@@ -269,4 +269,138 @@ export function recommendRating(meta: {
   if (meta.solutionViewed) return 'read_editorial';
   if (meta.hintsRevealed > 0 || meta.tagsRevealed) return 'solved_hint';
   return 'solved_alone';
+}
+
+export interface ConceptRatingMeta {
+  id: ConceptRating;
+  label: string;
+  mappedRating: MasteryRating;
+  toneClass: string;
+}
+
+export const CONCEPT_RATING_ORDER: ConceptRating[] = ['got_it', 'fuzzy', 'forgot'];
+
+export const CONCEPT_RATING_META: Record<ConceptRating, ConceptRatingMeta> = {
+  got_it: {
+    id: 'got_it',
+    label: 'Got it',
+    mappedRating: 'solved_alone',
+    toneClass: RATING_META.solved_alone.toneClass,
+  },
+  fuzzy: {
+    id: 'fuzzy',
+    label: 'Fuzzy',
+    mappedRating: 'solved_hint',
+    toneClass: RATING_META.solved_hint.toneClass,
+  },
+  forgot: {
+    id: 'forgot',
+    label: 'Forgot',
+    mappedRating: 'read_editorial',
+    toneClass: RATING_META.read_editorial.toneClass,
+  },
+};
+
+function conceptToProblemProxy(prev: ConceptProgress | undefined): ProblemProgress | undefined {
+  if (!prev) return undefined;
+  return {
+    problemId: prev.levelSlug,
+    rating: CONCEPT_RATING_META[prev.rating].mappedRating,
+    ease: prev.ease,
+    repetitions: prev.repetitions,
+    intervalDays: prev.intervalDays,
+    dueAt: prev.dueAt,
+    lastRatedAt: prev.lastRatedAt,
+    hintsRevealed: 0,
+    solutionViewed: false,
+    history: prev.history.map((h) => ({
+      at: h.at,
+      rating: CONCEPT_RATING_META[h.rating].mappedRating,
+      intervalDays: h.intervalDays,
+      ...(h.prevSnapshot !== undefined
+        ? {
+            prevSnapshot: h.prevSnapshot
+              ? {
+                  rating: CONCEPT_RATING_META[h.prevSnapshot.rating].mappedRating,
+                  ease: h.prevSnapshot.ease,
+                  repetitions: h.prevSnapshot.repetitions,
+                  intervalDays: h.prevSnapshot.intervalDays,
+                  dueAt: h.prevSnapshot.dueAt,
+                }
+              : null,
+          }
+        : {}),
+    })),
+  };
+}
+
+export function computeConceptSm2Lite(
+  prev: ConceptProgress | undefined,
+  rating: ConceptRating,
+  todayKey: string = toLocalDateKey()
+): {
+  ease: number;
+  repetitions: number;
+  intervalDays: number;
+  dueAt: string;
+  replacedToday: boolean;
+  prevSnapshot: ConceptProgress['history'][number]['prevSnapshot'];
+} {
+  const mapped = CONCEPT_RATING_META[rating].mappedRating;
+  const proxy = conceptToProblemProxy(prev);
+  const res = computeSm2Lite(proxy, mapped, todayKey);
+
+  let prevSnapshot: ConceptProgress['history'][number]['prevSnapshot'] = null;
+  if (prev) {
+    const lastDateKey = isoToLocalDateKey(prev.lastRatedAt);
+    if (lastDateKey === todayKey) {
+      const lastEvent = prev.history[prev.history.length - 1];
+      prevSnapshot = lastEvent && 'prevSnapshot' in lastEvent ? (lastEvent.prevSnapshot ?? null) : null;
+    } else {
+      prevSnapshot = {
+        rating: prev.rating,
+        ease: prev.ease,
+        repetitions: prev.repetitions,
+        intervalDays: prev.intervalDays,
+        dueAt: prev.dueAt,
+      };
+    }
+  }
+
+  return {
+    ease: res.ease,
+    repetitions: res.repetitions,
+    intervalDays: res.intervalDays,
+    dueAt: res.dueAt,
+    replacedToday: res.replacedToday,
+    prevSnapshot,
+  };
+}
+
+export function previewConceptIntervals(
+  prev: ConceptProgress | undefined,
+  todayKey: string = toLocalDateKey()
+): Record<ConceptRating, number> {
+  return {
+    got_it: computeConceptSm2Lite(prev, 'got_it', todayKey).intervalDays,
+    fuzzy: computeConceptSm2Lite(prev, 'fuzzy', todayKey).intervalDays,
+    forgot: computeConceptSm2Lite(prev, 'forgot', todayKey).intervalDays,
+  };
+}
+
+export function isConceptDueForReview(
+  progress: ConceptProgress | undefined,
+  todayKey: string = toLocalDateKey()
+): boolean {
+  if (!progress) return false;
+  return progress.dueAt <= todayKey;
+}
+
+export function formatScheduleDayLabel(dateKey: string, todayKey: string): string {
+  const diff = daysBetween(todayKey, dateKey);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(y ?? 2026, (m ?? 1) - 1, d ?? 1);
+  return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 }

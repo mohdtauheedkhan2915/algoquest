@@ -6,10 +6,22 @@ import { ProgressBackup } from './components/screens/ProgressBackup';
 import { SkillTree } from './components/screens/SkillTree';
 import { TodaysQuest } from './components/screens/TodaysQuest';
 import { problemById } from './lib/content';
-import { computeSm2Lite, isDueForReview, RATING_META, toLocalDateKey } from './lib/sm2';
+import { buildDailyQuest } from './lib/quest';
+import {
+  computeConceptSm2Lite,
+  computeSm2Lite,
+  RATING_META,
+  toLocalDateKey,
+} from './lib/sm2';
 import { createDefaultState, loadState, saveState } from './lib/storage';
 import type { LoadedProblem } from './types/content';
-import type { MasteryRating, PathMode, ProgressStateV1, ScreenId } from './types/progress';
+import type {
+  ConceptRating,
+  MasteryRating,
+  PathMode,
+  ProgressStateV1,
+  ScreenId,
+} from './types/progress';
 
 export function App() {
   const [state, setState] = useState<ProgressStateV1>(() => loadState());
@@ -80,9 +92,24 @@ export function App() {
     }, 2400);
   }, []);
 
-  const dueCount = useMemo(
-    () => Object.values(state.problems).filter((p) => isDueForReview(p, todayKey)).length,
-    [state.problems, todayKey]
+  const dailySchedule = useMemo(
+    () =>
+      buildDailyQuest(
+        state.problems,
+        state.preferences.pathMode,
+        state.preferences.mentorOverride,
+        todayKey,
+        state.preferences.dailyGoal,
+        state.concepts
+      ),
+    [
+      state.problems,
+      state.concepts,
+      state.preferences.pathMode,
+      state.preferences.mentorOverride,
+      state.preferences.dailyGoal,
+      todayKey,
+    ]
   );
 
   const focusedProblem = focusedProblemId ? problemById.get(focusedProblemId) ?? null : null;
@@ -185,6 +212,65 @@ export function App() {
     showToast('Rating cleared');
   };
 
+  const handleRateConcept = (levelSlug: string, rating: ConceptRating) => {
+    const now = new Date().toISOString();
+    const dayKey = toLocalDateKey();
+    setTodayKey(dayKey);
+
+    const existing = state.concepts[levelSlug];
+    const sm2 = computeConceptSm2Lite(existing, rating, dayKey);
+
+    setState((prev) => {
+      const prevEntry = prev.concepts[levelSlug];
+      const computed = computeConceptSm2Lite(prevEntry, rating, dayKey);
+      const historyBase = prevEntry?.history ?? [];
+      const nextHistory =
+        computed.replacedToday && historyBase.length > 0
+          ? [
+              ...historyBase.slice(0, -1),
+              {
+                at: now,
+                rating,
+                intervalDays: computed.intervalDays,
+                prevSnapshot: computed.prevSnapshot,
+              },
+            ]
+          : [
+              ...historyBase,
+              {
+                at: now,
+                rating,
+                intervalDays: computed.intervalDays,
+                prevSnapshot: computed.prevSnapshot,
+              },
+            ];
+
+      return {
+        ...prev,
+        updatedAt: now,
+        concepts: {
+          ...prev.concepts,
+          [levelSlug]: {
+            levelSlug,
+            rating,
+            ease: computed.ease,
+            repetitions: computed.repetitions,
+            intervalDays: computed.intervalDays,
+            dueAt: computed.dueAt,
+            lastRatedAt: now,
+            history: nextHistory,
+          },
+        },
+      };
+    });
+
+    showToast(
+      sm2.replacedToday
+        ? `Concept updated · Next review in ${sm2.intervalDays}d`
+        : `Concept saved · Next review in ${sm2.intervalDays}d`
+    );
+  };
+
   const handleChangePathMode = (pathMode: PathMode) => {
     setState((prev) => ({
       ...prev,
@@ -211,15 +297,16 @@ export function App() {
         onSelectScreen={setActiveScreen}
         theme={state.preferences.theme}
         onToggleTheme={handleToggleTheme}
-        dueCount={dueCount}
+        todayProblemCount={dailySchedule.remainingProblemCount}
+        dueReviewCount={dailySchedule.dueReviews.length}
       />
 
       <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
         {activeScreen === 'quest' && (
           <TodaysQuest
+            quest={dailySchedule}
             progressMap={state.problems}
-            pathMode={state.preferences.pathMode}
-            mentorOverride={state.preferences.mentorOverride}
+            conceptProgressMap={state.concepts}
             dailyGoal={state.preferences.dailyGoal}
             onChangeDailyGoal={(dailyGoal) =>
               setState((prev) => ({
@@ -230,6 +317,7 @@ export function App() {
             todayKey={todayKey}
             onOpenProblem={handleOpenProblem}
             onOpenLevelGuide={handleOpenLevelGuide}
+            onRateConcept={handleRateConcept}
             onOpenSkillTree={() => setActiveScreen('tree')}
           />
         )}

@@ -7,12 +7,13 @@ interface TopNavProps {
   onSelectScreen: (screen: ScreenId) => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
-  dueCount: number;
+  todayProblemCount: number;
+  dueReviewCount: number;
 }
 
-const NAV_ITEMS: { id: ScreenId; label: string }[] = [
+const NAV_ITEMS: { id: ScreenId; label: string; shortLabel?: string }[] = [
   { id: 'tree', label: 'Sheet' },
-  { id: 'quest', label: 'Today' },
+  { id: 'quest', label: "Today's Schedule", shortLabel: 'Schedule' },
   { id: 'progress', label: 'Backup' },
 ];
 
@@ -21,11 +22,12 @@ export function TopNav({
   onSelectScreen,
   theme,
   onToggleTheme,
-  dueCount,
+  todayProblemCount,
+  dueReviewCount,
 }: TopNavProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         <button
           type="button"
           onClick={() => onSelectScreen('tree')}
@@ -35,31 +37,53 @@ export function TopNav({
           {manifest.appName}
         </button>
 
-        <nav className="flex h-full items-center gap-1" aria-label="Primary">
+        <nav className="flex h-full items-center gap-0.5 sm:gap-1" aria-label="Primary">
           {NAV_ITEMS.map((item, idx) => {
             const isActive =
               activeScreen === item.id || (item.id === 'tree' && activeScreen === 'guide');
+            const isSchedule = item.id === 'quest';
+            const badgeColor =
+              todayProblemCount === 0
+                ? 'text-teal-ink'
+                : dueReviewCount > 0
+                  ? 'text-rose-600 dark:text-rose-400'
+                  : 'text-brand';
             return (
               <button
                 key={item.id}
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 aria-keyshortcuts={String(idx + 1)}
+                aria-label={
+                  isSchedule
+                    ? `${item.label}, ${todayProblemCount} problem${todayProblemCount === 1 ? '' : 's'} to solve`
+                    : item.label
+                }
                 onClick={() => onSelectScreen(item.id)}
-                className={`relative flex h-full items-center gap-1.5 px-3 text-sm transition ${
+                className={`relative flex h-full items-center gap-1.5 whitespace-nowrap px-2 text-[13px] transition sm:px-3 sm:text-sm ${
                   isActive
                     ? 'font-semibold text-ink'
                     : 'font-normal text-ink-muted hover:text-ink'
                 }`}
               >
-                <span>{item.label}</span>
-                {item.id === 'quest' && dueCount > 0 && (
-                  <span className="font-mono text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-                    {dueCount}
+                {item.shortLabel ? (
+                  <>
+                    <span className="hidden sm:inline">{item.label}</span>
+                    <span className="sm:hidden">{item.shortLabel}</span>
+                  </>
+                ) : (
+                  <span>{item.label}</span>
+                )}
+                {isSchedule && (
+                  <span
+                    className={`font-mono text-[11px] font-semibold tabular-nums ${badgeColor}`}
+                    title={`${todayProblemCount} problem${todayProblemCount === 1 ? '' : 's'} to solve today`}
+                  >
+                    {todayProblemCount}
                   </span>
                 )}
                 {isActive && (
-                  <span className="absolute inset-x-3 bottom-0 h-0.5 bg-brand" />
+                  <span className="absolute inset-x-2 bottom-0 h-0.5 bg-brand sm:inset-x-3" />
                 )}
               </button>
             );
