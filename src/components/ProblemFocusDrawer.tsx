@@ -1,14 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, ExternalLink, Pause, Play, RotateCcw, X } from 'lucide-react';
 import { manifest } from '../lib/content';
-import {
-  previewIntervals,
-  RATING_META,
-  RATING_ORDER,
-  recommendRating,
-  toLocalDateKey,
-} from '../lib/sm2';
-import { getDifficultyBadgeClass, getPlatformDotClass } from '../lib/styles';
+import { previewIntervals, RATING_META, RATING_ORDER, toLocalDateKey } from '../lib/sm2';
+import { getDifficultyTextClass } from '../lib/styles';
 import type { LoadedProblem } from '../types/content';
 import type { MasteryRating, ProblemProgress } from '../types/progress';
 import { PythonCode } from './PythonCode';
@@ -29,9 +23,9 @@ interface ProblemFocusDrawerProps {
 }
 
 const HINT_STEPS = [
-  { key: 'observation', label: '1. Observation' },
-  { key: 'pattern', label: '2. Pattern / Data Structure' },
-  { key: 'complexity', label: '3. Target Time / Space' },
+  { key: 'observation', label: 'Hint 1 · Observation' },
+  { key: 'pattern', label: 'Hint 2 · Pattern' },
+  { key: 'complexity', label: 'Hint 3 · Complexity' },
 ] as const;
 
 export function ProblemFocusDrawer({
@@ -55,7 +49,6 @@ export function ProblemFocusDrawer({
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
 
-  // Restore saved disclosure state on same-day reopen (don't silently erase used hints)
   useEffect(() => {
     if (!problem) return;
     const isSameDay = progress
@@ -70,14 +63,12 @@ export function ProblemFocusDrawer({
     setTimerSecondsLeft(problem.bossTimeLimitMinutes * 60);
   }, [problem?.id, problem?.bossTimeLimitMinutes]);
 
-  // Body scroll lock + focus trap entry/restore for dialog accessibility
   useEffect(() => {
     if (!problem) return;
     openerRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtnRef.current?.focus();
-
     return () => {
       document.body.style.overflow = prevOverflow;
       openerRef.current?.focus?.();
@@ -125,8 +116,6 @@ export function ProblemFocusDrawer({
     solutionViewed: solutionUnlocked,
     tagsRevealed,
   };
-  const suggestedRating = recommendRating(disclosureMeta);
-  const usedHelp = hintsRevealed > 0 || solutionUnlocked || tagsRevealed;
 
   const mins = Math.floor(timerSecondsLeft / 60);
   const secs = timerSecondsLeft % 60;
@@ -148,42 +137,30 @@ export function ProblemFocusDrawer({
         type="button"
         aria-label="Close problem drawer"
         onClick={onClose}
-        className="fixed inset-0 bg-black/40 dark:bg-black/75"
+        className="fixed inset-0 bg-black/35 dark:bg-black/75"
       />
 
       <aside
         role="dialog"
         aria-modal="true"
         aria-labelledby="focus-drawer-title"
-        className="animate-drawer relative z-10 flex h-full w-full max-w-xl flex-col overflow-hidden border-l border-line bg-surface"
+        className="animate-drawer relative z-10 flex h-full w-full max-w-lg flex-col overflow-hidden border-l border-line bg-surface"
       >
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-line bg-surface-elevated px-6 py-5">
-          <div className="min-w-0 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${getDifficultyBadgeClass(problem.difficulty)}`}
-              >
-                {problem.difficulty}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-ink-muted">
-                <span className={`h-2 w-2 rounded-full ${getPlatformDotClass(problem.platform)}`} />
-                {problem.platform} · Free
-              </span>
-              {problem.isBoss && (
-                <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                  Untagged Boss Fight
-                </span>
-              )}
-            </div>
-            <h2
-              id="focus-drawer-title"
-              className="text-lg font-bold tracking-tight text-ink"
-            >
+        <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
+          <div className="min-w-0 space-y-1">
+            <h2 id="focus-drawer-title" className="text-lg font-bold tracking-tight text-ink">
               {problem.title}
             </h2>
+            <p className="text-xs text-ink-muted">
+              <span className={`font-medium ${getDifficultyTextClass(problem.difficulty)}`}>
+                {problem.difficulty === 'Warmup' ? 'Easy' : problem.difficulty}
+              </span>
+              {' · '}
+              {problem.platform}
+              {' · '}
+              {problem.levelTitle}
+            </p>
           </div>
-
           <button
             ref={closeBtnRef}
             type="button"
@@ -195,9 +172,7 @@ export function ProblemFocusDrawer({
           </button>
         </div>
 
-        {/* Body */}
         <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
-          {/* External Link + optional Boss Timer */}
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={problem.url}
@@ -205,21 +180,17 @@ export function ProblemFocusDrawer({
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-hover dark:text-black"
             >
-              Open on {problem.platform}
-              <ExternalLink className="h-3.5 w-3.5" />
+              Open Problem <ExternalLink className="h-3.5 w-3.5" />
             </a>
 
             {problem.isBoss && (
-              <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 dark:border-amber-900 dark:bg-amber-950/40">
-                <span className="font-mono text-xs font-semibold tabular-nums text-amber-900 dark:text-amber-200">
-                  {timerFormatted}
-                </span>
+              <div className="flex items-center gap-2 text-xs text-ink-muted">
+                <span className="font-mono tabular-nums">{timerFormatted}</span>
                 <button
                   type="button"
                   onClick={() => setTimerRunning((r) => !r)}
-                  className="text-amber-700 hover:text-amber-900 dark:text-amber-300"
-                  title={timerRunning ? 'Pause timer' : 'Start timer'}
                   aria-label={timerRunning ? 'Pause timer' : 'Start timer'}
+                  className="hover:text-ink"
                 >
                   {timerRunning ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 </button>
@@ -229,9 +200,8 @@ export function ProblemFocusDrawer({
                     setTimerRunning(false);
                     setTimerSecondsLeft(problem.bossTimeLimitMinutes * 60);
                   }}
-                  className="text-amber-700 hover:text-amber-900 dark:text-amber-300"
-                  title="Reset timer"
                   aria-label="Reset timer"
+                  className="hover:text-ink"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -239,67 +209,38 @@ export function ProblemFocusDrawer({
             )}
           </div>
 
-          {/* Why this problem */}
-          <div className="space-y-2 border-t border-line pt-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                Why this problem
-              </h3>
-              {problem.isBoss && !bossSolved && (
+          <div className="space-y-1.5 border-t border-line pt-5">
+            {hideSpoilers ? (
+              <div className="flex items-center justify-between text-xs text-ink-muted">
+                <span>Pattern hidden for untagged practice.</span>
                 <button
                   type="button"
-                  onClick={() => setTagsRevealed((v) => !v)}
-                  className="text-xs font-medium text-brand hover:underline"
+                  onClick={() => setTagsRevealed(true)}
+                  className="font-medium text-brand hover:underline"
                 >
-                  {tagsRevealed ? 'Hide tags' : 'Reveal tags'}
+                  Reveal
                 </button>
-              )}
-            </div>
-
-            {hideSpoilers ? (
-              <p className="rounded-lg border border-dashed border-amber-300 bg-amber-50/50 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/25 dark:text-amber-200">
-                Pattern tags and rationale stay hidden until you solve it (or reveal early).
-              </p>
+              </div>
             ) : (
               <>
                 <p className="text-sm leading-relaxed text-ink-muted">{problem.whyThisProblem}</p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {problem.patterns.map((pat) => (
-                    <span
-                      key={pat}
-                      className="rounded-md border border-purple-200 bg-purple-50 px-2 py-0.5 font-mono text-[11px] text-purple-800 dark:border-purple-900 dark:bg-purple-950/40 dark:text-purple-300"
-                    >
-                      {pat}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-xs text-ink-subtle">{problem.patterns.join(' · ')}</p>
               </>
             )}
           </div>
 
-          {/* 3-Step Hint Ladder */}
-          <section className="space-y-2.5 border-t border-line pt-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                Hints
-              </h3>
-              <span className="font-mono text-xs text-amber-700 dark:text-amber-300">
-                {hintsRevealed}/3
-              </span>
-            </div>
-
-            <div className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+          {/* Hints */}
+          <section className="space-y-2 border-t border-line pt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+              Hints
+            </h3>
+            <div className="divide-y divide-line overflow-hidden rounded-lg border border-line">
               {HINT_STEPS.map((step, idx) => {
                 const isRevealed = idx < hintsRevealed;
                 const isNext = idx === hintsRevealed;
                 return isRevealed ? (
-                  <div
-                    key={step.key}
-                    className="space-y-1 bg-amber-50/60 px-4 py-3 dark:bg-amber-950/25"
-                  >
-                    <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
-                      {step.label}
-                    </p>
+                  <div key={step.key} className="space-y-1 bg-surface-elevated px-4 py-3">
+                    <p className="text-xs font-medium text-ink">{step.label}</p>
                     <p className="text-sm leading-relaxed text-ink-muted">
                       {problem.hints[step.key]}
                     </p>
@@ -310,11 +251,11 @@ export function ProblemFocusDrawer({
                     type="button"
                     disabled={!isNext}
                     onClick={() => setHintsRevealed(idx + 1)}
-                    className="flex w-full items-center justify-between px-4 py-3 text-left text-xs transition hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex w-full items-center justify-between px-4 py-2.5 text-left text-xs transition hover:bg-surface-elevated disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    <span className="font-medium text-ink">{step.label}</span>
-                    <span className={isNext ? 'font-semibold text-brand' : 'text-ink-subtle'}>
-                      {isNext ? 'Reveal' : 'Locked'}
+                    <span className="text-ink">{step.label}</span>
+                    <span className={isNext ? 'font-medium text-brand' : 'text-ink-subtle'}>
+                      {isNext ? 'Show' : 'Locked'}
                     </span>
                   </button>
                 );
@@ -322,32 +263,25 @@ export function ProblemFocusDrawer({
             </div>
           </section>
 
-          {/* Reference Solution */}
-          <section className="space-y-2.5 border-t border-line pt-5">
+          {/* Solution */}
+          <section className="space-y-2 border-t border-line pt-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                Solution ({activeLangSpec?.label ?? 'Python 3'})
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
+                {activeLangSpec?.label ?? 'Python 3'} Solution
               </h3>
               {manifest.languages.length > 1 && (
                 <div className="flex gap-2 text-xs">
-                  {manifest.languages.map((lang) => {
-                    const hasSol = Boolean(problem.solutions[lang.id]);
-                    return (
-                      <button
-                        key={lang.id}
-                        type="button"
-                        disabled={!hasSol}
-                        onClick={() => onChangeLanguage(lang.id)}
-                        className={
-                          activeLangId === lang.id
-                            ? 'font-semibold text-teal-ink'
-                            : 'text-ink-subtle disabled:opacity-50'
-                        }
-                      >
-                        {lang.label}
-                      </button>
-                    );
-                  })}
+                  {manifest.languages.map((lang) => (
+                    <button
+                      key={lang.id}
+                      type="button"
+                      disabled={!problem.solutions[lang.id]}
+                      onClick={() => onChangeLanguage(lang.id)}
+                      className={activeLangId === lang.id ? 'font-semibold text-ink' : 'text-ink-subtle'}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -356,20 +290,20 @@ export function ProblemFocusDrawer({
               <button
                 type="button"
                 onClick={() => setSolutionUnlocked(true)}
-                className="w-full rounded-xl border border-dashed border-line-strong bg-surface-elevated px-4 py-3.5 text-center text-xs font-medium text-ink-muted transition hover:border-teal-400 hover:text-teal-ink"
+                className="w-full rounded-lg border border-dashed border-line-strong py-3 text-xs font-medium text-ink-muted transition hover:border-brand hover:text-ink"
               >
-                Click to reveal Python 3 solution
+                Show solution
               </button>
             ) : (
-              <div className="overflow-hidden rounded-xl border border-teal-200 dark:border-teal-900">
-                <div className="flex items-center justify-between border-b border-teal-200 bg-teal-50 px-3.5 py-2 text-xs dark:border-teal-900 dark:bg-teal-950/45">
-                  <span className="font-mono font-medium text-teal-800 dark:text-teal-300">
+              <div className="overflow-hidden rounded-lg border border-line">
+                <div className="flex items-center justify-between border-b border-line bg-surface-elevated px-3.5 py-2 text-xs text-ink-muted">
+                  <span className="font-mono">
                     {solutionRef?.time} time · {solutionRef?.space} space
                   </span>
                   <button
                     type="button"
                     onClick={handleCopySolution}
-                    className="inline-flex items-center gap-1 text-teal-700 hover:underline dark:text-teal-300"
+                    className="inline-flex items-center gap-1 hover:text-ink"
                   >
                     {copiedSol ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copiedSol ? 'Copied' : 'Copy'}
@@ -379,7 +313,7 @@ export function ProblemFocusDrawer({
                   <PythonCode code={solutionSource} />
                 </pre>
                 {solutionRef?.note && (
-                  <p className="border-t border-line bg-surface-elevated px-4 py-2.5 text-xs text-ink-muted">
+                  <p className="border-t border-line bg-surface-elevated px-3.5 py-2 text-xs text-ink-muted">
                     {solutionRef.note}
                   </p>
                 )}
@@ -388,28 +322,21 @@ export function ProblemFocusDrawer({
           </section>
 
           {progress && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs">
-              <p className="font-mono text-ink-subtle">
-                Last rated:{' '}
-                <span className="font-semibold text-ink">{RATING_META[progress.rating].label}</span>{' '}
-                · Due {progress.dueAt} · ease {progress.ease.toFixed(2)}
-              </p>
-
+            <div className="flex items-center justify-between border-t border-line pt-4 text-xs text-ink-subtle">
+              <span>
+                {RATING_META[progress.rating].label} · review {progress.dueAt}
+              </span>
               {!confirmClear ? (
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="text-ink-muted underline underline-offset-4 hover:text-rose-600 dark:hover:text-rose-400"
+                  className="hover:text-rose-600 dark:hover:text-rose-400"
                 >
                   Clear rating
                 </button>
               ) : (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmClear(false)}
-                    className="text-ink-subtle hover:text-ink"
-                  >
+                <span className="flex items-center gap-3">
+                  <button type="button" onClick={() => setConfirmClear(false)} className="hover:text-ink">
                     Cancel
                   </button>
                   <button
@@ -422,43 +349,25 @@ export function ProblemFocusDrawer({
                   >
                     Confirm
                   </button>
-                </div>
+                </span>
               )}
             </div>
           )}
         </div>
 
-        {/* Footer: 4-state SM-2 rating */}
         <div className="border-t border-line bg-surface-elevated px-6 py-4">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1 text-xs">
-            <p className="font-medium text-ink-muted">
-              Rate recall
-              {problem.isBoss ? ' (Alone or w/ Hint unlocks next level)' : ''}
-            </p>
-            {usedHelp && (
-              <span className="text-[11px] text-amber-700 dark:text-amber-300">
-                Suggested: <strong>{RATING_META[suggestedRating].label}</strong>
-              </span>
-            )}
-          </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {RATING_ORDER.map((ratingId) => {
               const meta = RATING_META[ratingId];
-              const days = intervals[ratingId];
-              const isRecommended = usedHelp && ratingId === suggestedRating;
               return (
                 <button
                   key={ratingId}
                   type="button"
                   onClick={() => onRate(problem, ratingId, disclosureMeta)}
-                  className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition ${meta.toneClass} ${
-                    isRecommended ? 'ring-2 ring-current/45' : ''
-                  }`}
+                  className={`flex flex-col items-start rounded-lg border px-3 py-2 text-left transition ${meta.toneClass}`}
                 >
-                  <span className="text-xs font-semibold">{meta.label}</span>
-                  <span className="font-mono text-[11px] opacity-85">
-                    {days}d{!meta.grantsMasteryCredit && ratingId === 'read_editorial' ? ' · 0cr' : ''}
-                  </span>
+                  <span className="text-xs font-semibold">{meta.shortLabel}</span>
+                  <span className="font-mono text-[11px] opacity-80">{intervals[ratingId]}d</span>
                 </button>
               );
             })}

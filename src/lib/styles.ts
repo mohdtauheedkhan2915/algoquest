@@ -13,6 +13,32 @@ export function getDifficultyBadgeClass(diff: Problem['difficulty']): string {
   }
 }
 
+export function getDifficultyTextClass(diff: Problem['difficulty']): string {
+  switch (diff) {
+    case 'Warmup':
+      return 'text-sky-700 dark:text-sky-400';
+    case 'Easy':
+      return 'text-teal-700 dark:text-teal-400';
+    case 'Medium':
+      return 'text-amber-700 dark:text-amber-400';
+    case 'Hard':
+      return 'text-rose-700 dark:text-rose-400';
+  }
+}
+
+export function getRatingDotClass(rating: 'solved_alone' | 'solved_hint' | 'read_editorial' | 'revisit_later'): string {
+  switch (rating) {
+    case 'solved_alone':
+      return 'bg-teal-600 dark:bg-teal-400';
+    case 'solved_hint':
+      return 'bg-amber-500';
+    case 'read_editorial':
+      return 'bg-purple-600 dark:bg-purple-400';
+    case 'revisit_later':
+      return 'bg-rose-600 dark:bg-rose-400';
+  }
+}
+
 export function getPlatformDotClass(platform: Problem['platform']): string {
   switch (platform) {
     case 'LeetCode':

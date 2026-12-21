@@ -13,7 +13,7 @@ import type { MasteryRating, PathMode, ProgressStateV1, ScreenId } from './types
 
 export function App() {
   const [state, setState] = useState<ProgressStateV1>(() => loadState());
-  const [activeScreen, setActiveScreen] = useState<ScreenId>('quest');
+  const [activeScreen, setActiveScreen] = useState<ScreenId>('tree');
   const [focusedProblemId, setFocusedProblemId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [todayKey, setTodayKey] = useState<string>(() => toLocalDateKey());
@@ -61,10 +61,9 @@ export function App() {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (focusedProblemId) return;
-      if (e.key === '1') setActiveScreen('quest');
-      if (e.key === '2') setActiveScreen('tree');
-      if (e.key === '3') setActiveScreen('guide');
-      if (e.key === '4') setActiveScreen('progress');
+      if (e.key === '1') setActiveScreen('tree');
+      if (e.key === '2') setActiveScreen('quest');
+      if (e.key === '3') setActiveScreen('progress');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -210,14 +209,12 @@ export function App() {
       <TopNav
         activeScreen={activeScreen}
         onSelectScreen={setActiveScreen}
-        pathMode={state.preferences.pathMode}
-        onChangePathMode={handleChangePathMode}
         theme={state.preferences.theme}
         onToggleTheme={handleToggleTheme}
         dueCount={dueCount}
       />
 
-      <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-7 sm:px-6 md:pb-16 md:pt-9">
+      <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
         {activeScreen === 'quest' && (
           <TodaysQuest
             progressMap={state.problems}
@@ -241,6 +238,7 @@ export function App() {
           <SkillTree
             progressMap={state.problems}
             pathMode={state.preferences.pathMode}
+            onChangePathMode={handleChangePathMode}
             mentorOverride={state.preferences.mentorOverride}
             bonusVaultExpanded={state.preferences.bonusVaultExpanded}
             onToggleBonusVault={() =>
@@ -270,12 +268,7 @@ export function App() {
         {activeScreen === 'guide' && (
           <LevelGuide
             activeLevelSlug={state.preferences.activeLevelSlug}
-            onSelectLevel={(slug) =>
-              setState((prev) => ({
-                ...prev,
-                preferences: { ...prev.preferences, activeLevelSlug: slug },
-              }))
-            }
+            onBack={() => setActiveScreen('tree')}
             progressMap={state.problems}
             pathMode={state.preferences.pathMode}
             mentorOverride={state.preferences.mentorOverride}
